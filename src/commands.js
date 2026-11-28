@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
+const { builds } = JSON.parse(readFileSync(new URL('../data/wiki.json', import.meta.url), 'utf8'))
 const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
 const guidePage = wiki + encodeURIComponent('攻略')
@@ -81,7 +82,11 @@ export function replyToCommand (message) {
   if (action === '攻略') {
     if (character.guideCard) {
       return {
-        card: createCard('guide', character.name, { character, build: character.guideCard })
+        card: createCard('guide', character.name, {
+          character,
+          build: character.guideCard,
+          options: builds[character.name]
+        })
       }
     }
 

@@ -266,6 +266,30 @@
           {{/each}}
         </div>
       </section>
+      {{if options}}
+      <section class="build-section">
+        <h2>养成备选</h2>
+        <div class="rotation">
+          {{each options.weapons item}}{{if item.tier === '次选'}}
+          <article><strong>武器次选</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
+          {{/if}}{{/each}}
+          {{each options.spirits item}}{{if item.tier === '已有可用'}}
+          <article><strong>灵子备选</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
+          {{/if}}{{/each}}
+          {{each options.equipment item}}
+          <article><strong>{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
+          {{/each}}
+        </div>
+      </section>
+      <section class="build-section">
+        <h2>替代配队</h2>
+        <div class="rotation">
+          {{each options.teams team index}}{{if index > 0}}
+          <article><strong>{{team.tier}}</strong><div><h3>{{team.members.join(' · ')}}</h3><p>{{team.detail}}</p></div></article>
+          {{/if}}{{/each}}
+        </div>
+      </section>
+      {{/if}}
       <footer>{{build.sourceLabel}}<br>立绘与图标来源：蓝色星原 BWIKI</footer>
     </div>
     {{else}}

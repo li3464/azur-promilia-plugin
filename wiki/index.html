@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="蓝色星原旅谣的角色资料、武器、灵子、装备与配队参考。">
+  <title>星原 Wiki · 蓝色星原旅谣</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#characters"><span aria-hidden="true">✧</span> 星原 Wiki</a>
+      <nav aria-label="主导航">
+        <a href="#characters">角色</a><a href="#equipment">配装图鉴</a><a href="#teams">配队</a>
+      </nav>
+      <label class="search"><span>搜索图鉴</span><input id="search" type="search" placeholder="角色、装备或队伍" autocomplete="off"></label>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-portrait" id="hero-portrait" alt="" referrerpolicy="no-referrer">
+      <div class="hero-copy">
+        <p class="eyebrow">蓝色星原：旅谣</p>
+        <h1 id="hero-title">星原养成图鉴</h1>
+        <p>选角色、对比配装，找到手上阵容能用的替代方案。</p>
+        <a class="primary" href="#equipment">查看小玉配装</a>
+      </div>
+    </section>
+    <section id="characters" class="section">
+      <div class="section-head"><h2>角色</h2><span id="character-status"></span></div>
+      <div class="characters" id="character-list"></div>
+    </section>
+    <section id="equipment" class="section">
+      <div class="section-head"><h2>配装图鉴</h2><span id="equipment-character"></span></div>
+      <p id="build-summary" class="summary"></p>
+      <div class="filters" id="filters" aria-label="配装分类">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="weapons" aria-pressed="false">武器</button>
+        <button type="button" data-filter="spirits" aria-pressed="false">灵子</button>
+        <button type="button" data-filter="equipment" aria-pressed="false">装备</button>
+      </div>
+      <div id="equipment-list"></div>
+    </section>
+    <section id="teams" class="section">
+      <div class="section-head"><h2>配队方案</h2><span id="team-character"></span></div>
+      <div class="teams" id="team-list"></div>
+    </section>
+    <section id="sources" class="section source-section">
+      <h2>资料来源</h2>
+      <p id="build-note">攻略随游戏版本变化，请以客户端显示为准。</p>
+      <ul id="source-list"></ul>
+    </section>
+    <p id="load-error" role="alert" hidden>图鉴数据加载失败，请重新加载此页。</p>
+  </main>
+</body>
+</html>

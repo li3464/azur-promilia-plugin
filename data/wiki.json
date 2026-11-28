@@ -1,0 +1,34 @@
+{
+  "sources": [
+    { "label": "涂山小玉角色资料 · BWIKI", "url": "https://wiki.biligame.com/ap/涂山小玉" },
+    { "label": "涂山小玉推荐配置 · CBT3 Wiki", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
+    { "label": "风光超限队 · TapTap", "url": "https://www.taptap.cn/moment/874717324563711817" },
+    { "label": "有米砂和无米砂两套阵容 · TapTap", "url": "https://www.taptap.cn/moment/875383756343479576" }
+  ],
+  "builds": {
+    "涂山小玉": {
+      "summary": "五星风、光猛攻角色。平时用队友铺印记，再切小玉集中释放星决技和强化重击。武器、灵子和防具分别选，缺一件也可以用同栏过渡。",
+      "weapons": [
+        { "name": "云啸风吟", "tier": "首选", "detail": "围绕风伤与超限强度配置，适合频繁打出风光超限的阵容。", "url": "https://wiki.biligame.com/ap/云啸风吟" },
+        { "name": "雾追者", "tier": "次选", "detail": "已经有成型的英雄品质武器时可用，社区综合指南将它列作替代。", "url": "https://tlnd.cc/blog/zh/azure-promilia/dosan-sook" },
+        { "name": "逐风惊岚", "tier": "开荒过渡", "detail": "还没拿到首选武器时可先强化使用。", "url": "https://wiki.biligame.com/ap/逐风惊岚" }
+      ],
+      "spirits": [
+        { "name": "花之舞", "tier": "首选", "detail": "技能效果覆盖风光超限与超限会心，适合配合星鸣技、星决技集中输出。", "url": "https://wiki.biligame.com/ap/花之舞" },
+        { "name": "折纸寄情", "tier": "次选", "detail": "通过普攻、重击和技能叠风伤。适合前期还没有花之舞的风伤配置。", "url": "https://wiki.biligame.com/ap/折纸寄情" },
+        { "name": "猛攻对决", "tier": "已有可用", "detail": "三测图鉴列为可选的超限强度灵子。已经培养过时，可以先用再与前两项实战比较。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" }
+      ],
+      "equipment": [
+        { "name": "长空协奏四件", "tier": "成套首选", "detail": "上装星云同声、下装心之回响、头饰翠华响、手饰琉璃卷云。四件效果围绕消耗印记后的超限输出。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
+        { "name": "长空协奏两件＋现有散件", "tier": "未成套时", "detail": "先用两件套的超限强度，空缺部位换手头已经强化的散件。凑齐四件后再替换。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
+        { "name": "历战勇士散件", "tier": "初期过渡", "detail": "没有长空协奏时，可先用已有的历战勇士铠、裳、耳饰和戒指，逐步更换。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" }
+      ],
+      "teams": [
+        { "name": "风光超限队", "tier": "有米砂", "members": ["涂山小玉", "枫糖", "米砂"], "detail": "米砂聚怪、补风和治疗；枫糖补光和增益；小玉接手打星决技与强化重击。", "url": "https://www.taptap.cn/moment/875383756343479576" },
+        { "name": "星临者过渡队", "tier": "有枫糖", "members": ["涂山小玉", "枫糖", "星临者"], "detail": "星临者先上增益，可用音霸蛙补风。枫糖配合驮驮龙补光，小玉拿齐印记再开爆发。", "url": "https://www.taptap.cn/moment/874717324563711817" },
+        { "name": "莉莉替代队", "tier": "无米砂", "members": ["涂山小玉", "莉莉", "艾妮丝"], "detail": "莉莉用星决技和音霸蛙补风，艾妮丝保生存并搭配可补光的奇波。光印不齐时先打风系强化重击。", "url": "https://www.taptap.cn/moment/875383756343479576" }
+      ],
+      "note": "配装取舍与部分机制参考三测、开服社区攻略。具体词条、数值和角色技能以当前客户端为准。"
+    }
+  }
+}
