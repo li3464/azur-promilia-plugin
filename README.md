@@ -12,7 +12,7 @@
 git clone --depth=1 https://github.com/li3464/azur-promilia-plugin.git plugins/azur-promilia-plugin
 ```
 
-仓库目前为私有，克隆时需要使用有读取权限的 GitHub 账号。克隆完成后重启 Miao-Yunzai，在 QQ 发送 `#星原帮助` 验证安装。
+克隆完成后重启 Miao-Yunzai，在 QQ 发送 `#星原帮助` 验证安装。
 
 ### 更新插件
 
