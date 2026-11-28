@@ -70,10 +70,6 @@
       font-size: 17px;
     }
     .note { margin-top: 16px; color: #c2d5e2; line-height: 1.55; font-size: 16px; }
-    .guide-sections { display: grid; gap: 12px; margin-top: 16px; }
-    .guide-sections .tile { padding: 16px 19px; }
-    .guide-sections .tile h2 { color: #f5e1aa; font-size: 20px; margin-bottom: 5px; }
-    .guide-sections .tile p { color: #e0edf4; line-height: 1.65; font-size: 19px; }
     .section-title { margin-bottom: 22px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .tile { padding: 19px; border: 1px solid #4b6d83; border-radius: 13px; background: #25465c88; }
@@ -84,10 +80,195 @@
                  border-radius: 10px; background: radial-gradient(circle at top, #537c8d, #223951); }
     .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
     footer { margin-top: 18px; color: #adcad9; font-size: 15px; }
+    #container.build {
+      padding: 0 0 26px;
+      background: radial-gradient(ellipse at 0 48%, #294541, transparent 39%),
+                  radial-gradient(ellipse at 100% 67%, #3a2f44, transparent 42%), #17292e;
+      color: #fff6e8;
+    }
+    .build-hero {
+      position: relative;
+      min-height: 490px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 78% 32%, #fbd2c4, #d59aa7 38%, #704f6c 76%);
+      border-bottom: 3px solid #d7a98d;
+    }
+    .build-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #172527 3%, #21272c00 52%),
+                  linear-gradient(90deg, #3b2c43a6, transparent 58%);
+    }
+    .build-portrait {
+      position: absolute;
+      width: 89%;
+      height: 113%;
+      right: -6%;
+      top: -6%;
+      object-fit: contain;
+      object-position: center right;
+    }
+    .build-brand, .build-title { position: absolute; left: 38px; z-index: 1; }
+    .build-brand {
+      top: 32px;
+      background: #291e34b3;
+      border: 1px solid #f2c7ae88;
+      border-radius: 3px;
+      padding: 7px 13px;
+      font-size: 17px;
+    }
+    .build-title { bottom: 31px; }
+    .build-title p { font-size: 20px; color: #fad6c3; margin-bottom: 4px; }
+    .build-title h1 {
+      font-family: "Microsoft YaHei", "Noto Serif CJK SC", serif;
+      font-size: 75px;
+      letter-spacing: .055em;
+      text-shadow: 0 4px 22px #23182c;
+    }
+    .build-title .chips { margin-top: 13px; }
+    .build-title .chips span { background: #242735bd; border-color: #daa797aa; color: #ffe7da; }
+    .build-content { padding: 24px 35px 0; }
+    .build-intro, .build-note {
+      border-left: 3px solid #dbac91;
+      background: #0c191c99;
+      padding: 12px 16px;
+      color: #e0e9dc;
+      font-size: 18px;
+      line-height: 1.58;
+    }
+    .build-section { margin-top: 27px; }
+    .build-section > h2 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffdcc7;
+      font-size: 30px;
+      letter-spacing: .1em;
+      margin-bottom: 13px;
+    }
+    .build-section > h2::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: #e0ad9a;
+      transform: rotate(45deg);
+      margin-left: 4px;
+    }
+    .build-section > h2::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, #d1a78a, #d1a78a12);
+    }
+    .gear-grid, .team-grid { display: grid; gap: 11px; }
+    .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gear-item, .team-member {
+      overflow: hidden;
+      border: 1px solid #b7897977;
+      border-radius: 8px;
+      background: #233b3f;
+    }
+    .gear-item { display: grid; grid-template-columns: 95px 1fr; align-items: center; padding: 12px; gap: 10px; }
+    .gear-visual {
+      height: 86px;
+      background: radial-gradient(circle, #b18f8f, #37464d);
+      border-radius: 5px;
+    }
+    .gear-visual img { width: 100%; height: 100%; object-fit: contain; }
+    .gear-item h3, .team-member h3 { margin: 3px 0; font-size: 23px; }
+    .gear-item p, .team-member p { color: #c7ddd5; font-size: 16px; }
+    .gear-item small, .team-member small { color: #ffd2bc; font-size: 15px; font-weight: bold; }
+    .team-member { position: relative; min-height: 222px; display: flex; align-items: flex-end; }
+    .team-member::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #14272b 1%, #1a2932e0 23%, #27344300 72%);
+    }
+    .team-member.lead { background: #80576e; }
+    .team-member img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .team-member div { position: relative; z-index: 1; padding: 12px; }
+    .build-note { margin-top: 10px; font-size: 16px; }
+    .rotation { display: grid; gap: 8px; }
+    .rotation article {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 13px;
+      align-items: center;
+      padding: 13px 15px;
+      background: #26343d;
+      border-radius: 6px;
+    }
+    .rotation strong { color: #fbd8c2; border-right: 1px solid #c19b88; font-size: 18px; padding-right: 8px; }
+    .rotation h3 { margin: 0 0 4px; font-size: 21px; }
+    .rotation p { color: #d2e4df; font-size: 17px; line-height: 1.45; }
+    .build footer { color: #b5c8be; line-height: 1.55; }
   </style>
 </head>
 <body>
-  <main id="container">
+  <main id="container" class="{{if build}}build{{/if}}">
+    {{if build}}
+    <div class="build-hero">
+      {{if character.portrait}}
+      <img class="build-portrait" src="{{character.portrait}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
+      {{/if}}
+      <div class="build-brand">蓝色星原：旅谣</div>
+      <div class="build-title">
+        <p>{{build.subtitle}}</p>
+        <h1>{{heading}}</h1>
+        <div class="chips">
+          <span>{{character.rarity}} 星</span>
+          {{each character.elements element}}<span>{{element}}</span>{{/each}}
+          <span>{{character.role}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="build-content">
+      <p class="build-intro">{{build.overview}}</p>
+      <section class="build-section">
+        <h2>战前配装</h2>
+        <div class="gear-grid">
+          {{each build.gear item}}
+          <article class="gear-item">
+            <div class="gear-visual"><img src="{{item.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+            <div><small>{{item.label}} · 推荐</small><h3>{{item.name}}</h3><p>过渡：{{item.alternative}}</p></div>
+          </article>
+          {{/each}}
+        </div>
+        <p class="build-note">{{build.gearNote}}</p>
+      </section>
+      <section class="build-section">
+        <h2>配队推荐</h2>
+        <div class="team-grid">
+          {{each build.team member}}
+          <article class="team-member {{if member.lead}}lead{{/if}}">
+            <img src="{{member.lead ? character.portrait : member.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
+            <div><small>{{member.role}}</small><h3>{{member.name}}</h3><p>{{member.detail}}</p></div>
+          </article>
+          {{/each}}
+        </div>
+        <p class="build-note">{{build.teamNote}}</p>
+      </section>
+      <section class="build-section">
+        <h2>实战手法</h2>
+        <div class="rotation">
+          {{each build.steps step}}
+          <article><strong>{{step.tag}}</strong><div><h3>{{step.heading}}</h3><p>{{step.body}}</p></div></article>
+          {{/each}}
+        </div>
+      </section>
+      <footer>{{build.sourceLabel}}<br>立绘与图标来源：蓝色星原 BWIKI</footer>
+    </div>
+    {{else}}
     <header>
       <span>蓝色星原：旅谣</span>
       {{if kind === 'help'}}<span>帮助</span>
@@ -102,10 +283,10 @@
       <img class="portrait" src="{{character.portrait}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
       {{/if}}
       <div class="details">
-        {{if kind === 'guide' && !sections}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
+        {{if kind === 'guide'}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
         <h1>{{heading}}</h1>
         {{if kind === 'guide'}}
-        <p class="note">{{subtitle || note}}</p>
+        <p class="note">{{note}}</p>
         {{else}}
         <p class="stars">{{character.rarity}} 星</p>
         <div class="chips">
@@ -115,16 +296,6 @@
         {{/if}}
       </div>
     </section>
-    {{if sections}}
-    <div class="guide-sections">
-      {{each sections section}}
-      <article class="tile">
-        <h2>{{section.heading}}</h2>
-        <p>{{section.body}}</p>
-      </article>
-      {{/each}}
-    </div>
-    {{/if}}
     {{else if kind === 'roster'}}
     <h1 class="section-title">{{heading}}</h1>
     <div class="grid">
@@ -153,8 +324,8 @@
       {{/each}}
     </div>
     {{/if}}
-    {{if sourceLabel}}<footer>{{sourceLabel}} · 立绘来源：蓝色星原 BWIKI</footer>
-    {{else if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
+    {{if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
+    {{/if}}
   </main>
 </body>
 </html>

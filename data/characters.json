@@ -7,22 +7,25 @@
     "role": "猛攻",
     "guide": "涂山小玉一图流",
     "guideCard": {
-      "subtitle": "风光超限 · 开荒配队",
-      "sections": [
-        {
-          "heading": "推荐阵容",
-          "body": "涂山小玉站场输出，枫糖负责补光和增益。有米砂就用她补风、聚怪和治疗；开荒也可以先用星临者。"
-        },
-        {
-          "heading": "出手顺序",
-          "body": "辅助先布置增益和印记，再切小玉输出。风、光印记备齐后开星决技，接强化重击。"
-        },
-        {
-          "heading": "过渡配装",
-          "body": "开荒可先用逐风惊岚和折纸寄情。根据手上的装备和印记覆盖调整，优先保证一轮能顺畅打完。"
-        }
+      "subtitle": "风光超限 · 站场主攻",
+      "overview": "靠队友补光印记，让小玉在增益覆盖内打完星决技和强化重击。队伍搭起来后，优先练顺出手循环。",
+      "gear": [
+        { "label": "双刀", "name": "云啸风吟", "alternative": "逐风惊岚", "image": "https://patchwiki.biligame.com/images/ap/1/1b/5fwi83c2exns3r9sh4l8a8k2f8yu5mo.png" },
+        { "label": "灵子", "name": "花之舞", "alternative": "折纸寄情", "image": "https://patchwiki.biligame.com/images/ap/a/a9/mp58sf3sei8h1pivztwtu1bs4p57ao6.png" }
       ],
-      "sourceLabel": "配队与配装参考 · TapTap 社区攻略",
+      "gearNote": "开荒装备可先凑紫色长空协奏。图中展示的是过渡武器与灵子。",
+      "team": [
+        { "name": "涂山小玉", "role": "站场输出", "detail": "风光超限", "lead": true },
+        { "name": "枫糖", "role": "补光增益", "detail": "提前铺光印记", "image": "https://patchwiki.biligame.com/images/ap/thumb/3/37/lh0m81m5f51oihvpqosf24uzxzfzoj3.png/1160px-Tex_icon_hero_get_199008.png" },
+        { "name": "米砂", "role": "补风续航", "detail": "聚怪与治疗", "image": "https://patchwiki.biligame.com/images/ap/thumb/7/71/478mjciilnmrx4o51wwxt1pghft9lbt.png/1160px-Tex_icon_hero_get_107002.png" }
+      ],
+      "teamNote": "缺米砂时可尝试莉莉补风、艾妮丝保生存，再用合适的光奇波补光印记。",
+      "steps": [
+        { "tag": "米砂", "heading": "先铺风与续航", "body": "接战先聚怪、补风。生存压力大时，给小玉留出可以完整输出的窗口。" },
+        { "tag": "枫糖", "heading": "再补光和增益", "body": "补光印记，在增益有效时切回小玉。" },
+        { "tag": "涂山小玉", "heading": "星决技 → 强化重击", "body": "风、光印记备齐后开星决技，接强化重击。打完再轮换回辅助补印记。" }
+      ],
+      "sourceLabel": "配队参考：TapTap 社区攻略 · 装备效果以当前游戏内为准",
       "sourceUrl": "https://www.taptap.cn/moment/875383756343479576"
     },
     "portrait": "https://patchwiki.biligame.com/images/ap/thumb/1/19/rr36wodc1zzvx15k93tgk3f1kgqo9kq.png/1160px-Tex_icon_hero_get_101010.png"

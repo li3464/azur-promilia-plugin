@@ -80,9 +80,8 @@ export function replyToCommand (message) {
 
   if (action === '攻略') {
     if (character.guideCard) {
-      const { subtitle, sections, sourceLabel } = character.guideCard
       return {
-        card: createCard('guide', character.name, { character, subtitle, sections, sourceLabel })
+        card: createCard('guide', character.name, { character, build: character.guideCard })
       }
     }
 
