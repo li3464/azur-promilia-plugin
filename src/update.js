@@ -55,10 +55,9 @@ export async function updatePlugin (reloadCommands) {
     }
 
     pendingReload = false
-    const version = after.slice(0, 7)
     return restartRequired
-      ? `星原插件已更新到 ${version}，指令和数据已重载。插件加载入口变更需重启 Miao-Yunzai 后生效。`
-      : `星原插件已更新到 ${version}，指令和数据已生效。`
+      ? '更新成功。插件加载入口变更需重启 Miao-Yunzai 后生效。'
+      : '更新成功'
   } catch {
     return '星原插件更新失败。请检查服务器上的 Git、网络连接及插件的 origin 分支。'
   } finally {
