@@ -6,8 +6,10 @@ import { promisify } from 'node:util'
 const run = promisify(execFile)
 const pluginDirectory = fileURLToPath(new URL('../', import.meta.url))
 let updating = false
+let pendingReload = false
+let restartRequired = false
 
-export async function updatePlugin () {
+export async function updatePlugin (reloadCommands) {
   if (updating) return '星原插件正在更新，请稍后再试。'
   if (!existsSync(new URL('../.git', import.meta.url))) {
     return '当前是手动安装的版本，请重新下载插件更新。'
@@ -34,8 +36,29 @@ export async function updatePlugin () {
     const before = await git('rev-parse', 'HEAD')
     await git('pull', '--ff-only', '--no-rebase', 'origin', 'main')
     const after = await git('rev-parse', 'HEAD')
-    if (before === after) return '星原插件已是最新版本。'
-    return `星原插件已更新到 ${after.slice(0, 7)}，重启 Miao-Yunzai 后生效。`
+    if (before !== after) {
+      pendingReload = true
+      const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js')
+      restartRequired ||= Boolean(changed)
+    }
+    if (!pendingReload) {
+      return restartRequired
+        ? '星原插件已是最新版本。插件加载入口变更仍需重启 Miao-Yunzai 后生效。'
+        : '星原插件已是最新版本。'
+    }
+
+    try {
+      await reloadCommands()
+    } catch (error) {
+      console.error('[azur-promilia-plugin] 热重载失败', error)
+      return '新版文件已下载，但热重载失败。当前继续使用上一版指令，请查看服务器日志。'
+    }
+
+    pendingReload = false
+    const version = after.slice(0, 7)
+    return restartRequired
+      ? `星原插件已更新到 ${version}，指令和数据已重载。插件加载入口变更需重启 Miao-Yunzai 后生效。`
+      : `星原插件已更新到 ${version}，指令和数据已生效。`
   } catch {
     return '星原插件更新失败。请检查服务器上的 Git、网络连接及插件的 origin 分支。'
   } finally {

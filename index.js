@@ -1,5 +1,5 @@
 import plugin from '../../lib/plugins/plugin.js'
-import { commands, replyToCommand } from './src/commands.js'
+import { reloadCommands, replyToCommand } from './src/runtime.js'
 import { updatePlugin } from './src/update.js'
 
 export class AzurPromilia extends plugin {
@@ -11,13 +11,15 @@ export class AzurPromilia extends plugin {
       priority: 100,
       rule: [
         { reg: '^#?星原\\s*更新$', fnc: 'update' },
-        ...commands.map(reg => ({ reg, fnc: 'query' }))
+        { reg: '^#?星原.*$', fnc: 'query' }
       ]
     })
   }
 
   async query (e) {
-    await e.reply(replyToCommand(e.msg))
+    const reply = replyToCommand(e.msg)
+    if (reply === undefined) return false
+    await e.reply(reply)
     return true
   }
 
@@ -28,7 +30,7 @@ export class AzurPromilia extends plugin {
       return true
     }
 
-    await e.reply(await updatePlugin())
+    await e.reply(await updatePlugin(reloadCommands))
     return true
   }
 }
