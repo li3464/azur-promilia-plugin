@@ -2,9 +2,29 @@
 
 适配 Miao-Yunzai 的《蓝色星原：旅谣》查询插件。首版收录涂山小玉和寒悠悠，提供文本图鉴、角色列表和 BWIKI 攻略链接。回复由本地数据生成，无需额外安装依赖或启动网页服务。
 
-## 安装
+## 安装与更新
 
-需要 Node.js 18 或更高版本，以及已经运行的 Miao-Yunzai。将此仓库放在 Miao-Yunzai 根目录下的 `plugins/azur-promilia-plugin`，确认 `index.js` 直接位于该目录中，然后重启机器人。
+### 使用 Git 安装（推荐）
+
+需要已经运行的 Miao-Yunzai 和 Node.js 18 或更高版本。在 **Miao-Yunzai 根目录**打开终端，执行：
+
+```bash
+git clone --depth=1 https://github.com/li3464/azur-promilia-plugin.git plugins/azur-promilia-plugin
+```
+
+仓库目前为私有，克隆时需要使用有读取权限的 GitHub 账号。克隆完成后重启 Miao-Yunzai，在 QQ 发送 `#星原帮助` 验证安装。
+
+### 更新插件
+
+在 Miao-Yunzai 根目录执行以下命令，然后重启机器人：
+
+```bash
+git -C plugins/azur-promilia-plugin pull --ff-only
+```
+
+### 手动安装
+
+在 GitHub 仓库页面下载 ZIP，将解压后的目录改名为 `azur-promilia-plugin`，放进 Miao-Yunzai 的 `plugins` 目录。确认插件目录下直接包含 `index.js`，然后重启 Miao-Yunzai。手动安装的版本需要重新下载以更新。
 
 ## QQ 指令
 
