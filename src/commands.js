@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs'
+import { basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
+const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
 const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
@@ -21,6 +24,24 @@ const helpEntries = [
   { title: '插件更新 · 机器人主人', command: '#星原更新' }
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
+
+export async function handleQuery (event) {
+  const reply = replyToCommand(event.msg)
+  if (!reply) return false
+
+  let image
+  if (reply.card && event.runtime?.render) {
+    try {
+      const saveId = encodeURIComponent(`${reply.card.kind}-${reply.card.title}`)
+      image = await event.runtime.render(pluginName, 'card', { ...reply.card, saveId }, { retType: 'base64' })
+    } catch (error) {
+      console.warn('[azur-promilia-plugin] 图片渲染失败', error)
+    }
+  }
+
+  await event.reply(image ? (reply.link ? [image, '\n' + reply.link] : image) : reply.text)
+  return true
+}
 
 export function replyToCommand (message) {
   if (new RegExp(help).test(message)) {
