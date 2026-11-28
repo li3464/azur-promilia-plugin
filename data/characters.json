@@ -5,7 +5,8 @@
     "rarity": 5,
     "elements": ["风", "光"],
     "role": "猛攻",
-    "guide": "涂山小玉一图流"
+    "guide": "涂山小玉一图流",
+    "portrait": "https://patchwiki.biligame.com/images/ap/thumb/1/19/rr36wodc1zzvx15k93tgk3f1kgqo9kq.png/1160px-Tex_icon_hero_get_101010.png"
   },
   {
     "name": "寒悠悠",
@@ -13,6 +14,7 @@
     "rarity": 4,
     "elements": ["火", "木"],
     "role": "增幅",
-    "guide": "寒悠悠一图流"
+    "guide": "寒悠悠一图流",
+    "portrait": "https://patchwiki.biligame.com/images/ap/thumb/4/4f/9kebr14fp4vj120kpvwftrm6xde4wey.png/1160px-Tex_icon_hero_get_101003.png"
   }
 ]

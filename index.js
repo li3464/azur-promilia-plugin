@@ -1,6 +1,10 @@
+import { basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import plugin from '../../lib/plugins/plugin.js'
 import { reloadCommands, replyToCommand } from './src/runtime.js'
 import { updatePlugin } from './src/update.js'
+
+const pluginName = basename(fileURLToPath(new URL('.', import.meta.url)))
 
 export class AzurPromilia extends plugin {
   constructor () {
@@ -19,7 +23,18 @@ export class AzurPromilia extends plugin {
   async query (e) {
     const reply = replyToCommand(e.msg)
     if (reply === undefined) return false
-    await e.reply(reply)
+
+    let image
+    if (reply.card && e.runtime?.render) {
+      try {
+        const saveId = encodeURIComponent(`${reply.card.kind}-${reply.card.title}`)
+        image = await e.runtime.render(pluginName, 'card', { ...reply.card, saveId }, { retType: 'base64' })
+      } catch (error) {
+        console.warn('[azur-promilia-plugin] 图片渲染失败', error)
+      }
+    }
+
+    await e.reply(image ? (reply.link ? [image, '\n' + reply.link] : image) : reply.text)
     return true
   }
 

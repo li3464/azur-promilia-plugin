@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · 蓝色星原</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 760px;
+      margin: 0;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      color: #f0f8ff;
+      background: #0d2035;
+    }
+    #container {
+      padding: 34px;
+      background: radial-gradient(ellipse at top right, #2b5870, transparent 64%),
+                  linear-gradient(145deg, #0e243a, #101d32 70%);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 19px;
+      font-weight: bold;
+      color: #b9e8fc;
+    }
+    header span:last-child { color: #8db3c7; font-size: 16px; font-weight: normal; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 46px; line-height: 1.18; overflow-wrap: anywhere; }
+    .feature {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 342px;
+      overflow: hidden;
+      border: 1px solid #4f7691;
+      border-radius: 19px;
+      background: radial-gradient(circle at 77% 37%, #487589, #172e48 67%);
+    }
+    .feature.guide { background: radial-gradient(circle at 77% 37%, #785c72, #24344f 70%); }
+    .feature::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, #102137 8%, #102137f0 30%, #10213700 78%),
+                  linear-gradient(0deg, #10213775, transparent 37%);
+    }
+    .portrait {
+      position: absolute;
+      inset: 0 0 0 32%;
+      width: 68%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right center;
+    }
+    .details { z-index: 2; position: relative; width: 54%; padding: 32px; }
+    .eyebrow { margin-bottom: 8px; color: #a7dbed; font-size: 17px; }
+    .stars { color: #ffe1a1; font-weight: bold; }
+    .details .stars { margin-top: 12px; font-size: 23px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .chips span {
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #c5edff17;
+      border: 1px solid #c5edff55;
+      font-size: 17px;
+    }
+    .note { margin-top: 16px; color: #c2d5e2; line-height: 1.55; font-size: 16px; }
+    .section-title { margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tile { padding: 19px; border: 1px solid #4b6d83; border-radius: 13px; background: #25465c88; }
+    .tile h2 { margin-bottom: 8px; font-size: 21px; overflow-wrap: anywhere; }
+    .tile p { color: #c0e8fa; line-height: 1.5; font-size: 17px; overflow-wrap: anywhere; }
+    .roster-tile { display: flex; align-items: center; gap: 13px; }
+    .thumbnail { position: relative; overflow: hidden; width: 77px; height: 77px; flex: 0 0 77px;
+                 border-radius: 10px; background: radial-gradient(circle at top, #537c8d, #223951); }
+    .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+    footer { margin-top: 18px; color: #adcad9; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main id="container">
+    <header>
+      <span>蓝色星原：旅谣</span>
+      {{if kind === 'help'}}<span>帮助</span>
+      {{else if kind === 'roster'}}<span>角色列表</span>
+      {{else if kind === 'guide'}}<span>攻略索引</span>
+      {{else}}<span>角色图鉴</span>{{/if}}
+    </header>
+
+    {{if kind === 'character' || kind === 'guide'}}
+    <section class="feature {{kind}}">
+      {{if character.portrait}}
+      <img class="portrait" src="{{character.portrait}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
+      {{/if}}
+      <div class="details">
+        {{if kind === 'guide'}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
+        <h1>{{title}}</h1>
+        {{if kind === 'guide'}}
+        <p class="note">{{note}}</p>
+        {{else}}
+        <p class="stars">{{character.rarity}} 星</p>
+        <div class="chips">
+          {{each character.elements element}}<span>{{element}}</span>{{/each}}
+          <span>{{character.role}}</span>
+        </div>
+        {{/if}}
+      </div>
+    </section>
+    {{else if kind === 'roster'}}
+    <h1 class="section-title">{{title}}</h1>
+    <div class="grid">
+      {{each entries character}}
+      <article class="tile roster-tile">
+        <div class="thumbnail">
+          {{if character.portrait}}
+          <img src="{{character.portrait}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
+          {{/if}}
+        </div>
+        <div>
+          <h2>{{character.name}}</h2>
+          <p><span class="stars">{{character.rarity}} 星</span> · {{character.role}}</p>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    {{else}}
+    <h1 class="section-title">{{title}}</h1>
+    <div class="grid">
+      {{each entries entry}}
+      <article class="tile">
+        <h2>{{entry.title}}</h2>
+        <p>{{entry.command}}</p>
+      </article>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
+  </main>
+</body>
+</html>

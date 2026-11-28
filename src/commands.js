@@ -14,19 +14,28 @@ const lookup = new Map(characters.flatMap(character =>
   [character.name, ...character.aliases].map(name => [name, character])
 ))
 
+const helpEntries = [
+  { title: '角色列表', command: '#星原角色列表' },
+  { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
+  { title: '角色攻略', command: '#星原小玉攻略' },
+  { title: '插件更新 · 机器人主人', command: '#星原更新' }
+]
+const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
+
 export function replyToCommand (message) {
   if (new RegExp(help).test(message)) {
-    return [
-      '蓝色星原：旅谣',
-      '#星原角色列表',
-      '#星原涂山小玉图鉴',
-      '#星原涂山小玉攻略',
-      '#星原更新（机器人主人）'
-    ].join('\n')
+    return {
+      text: ['蓝色星原：旅谣', ...helpEntries.map(entry => entry.command)].join('\n'),
+      card: { kind: 'help', title: '指令手册', entries: helpEntries }
+    }
   }
 
   if (new RegExp(roster).test(message)) {
-    return ['已收录角色', characters.map(character => character.name).join('、'), '完整角色图鉴', listPage].join('\n')
+    return {
+      text: ['已收录角色', characters.map(character => character.name).join('、'), '完整角色图鉴', listPage].join('\n'),
+      card: { kind: 'roster', title: '角色名录', entries: characters },
+      link: listPage
+    }
   }
 
   const match = new RegExp(query).exec(message)
@@ -36,22 +45,32 @@ export function replyToCommand (message) {
   const name = requestedName.trim()
   const character = lookup.get(name)
   if (!character) {
-    return [`暂未收录「${name}」。`, '可以发送 #星原角色列表，或查看完整角色图鉴。', listPage].join('\n')
+    return { text: [`暂未收录「${name}」。`, '可以发送 #星原角色列表，或查看完整角色图鉴。', listPage].join('\n') }
   }
 
   if (action === '攻略') {
     if (!character.guide) {
-      return [`${character.name} 暂未收录专属攻略。`, 'BWIKI 攻略目录', guidePage].join('\n')
+      return { text: [`${character.name} 暂未收录专属攻略。`, 'BWIKI 攻略目录', guidePage].join('\n') }
     }
 
-    return [`${character.name}｜BWIKI 攻略`, wiki + encodeURIComponent(character.guide), '攻略可能基于旧版本，请以游戏内数据为准。'].join('\n')
+    const link = wiki + encodeURIComponent(character.guide)
+    return {
+      text: [`${character.name}｜BWIKI 攻略`, link, guideNote].join('\n'),
+      card: { kind: 'guide', title: character.name, character, note: guideNote },
+      link
+    }
   }
 
-  return [
-    `${character.name}｜${character.rarity} 星`,
-    `元素：${character.elements.join('、')}`,
-    `职业：${character.role}`,
-    '完整资料见 BWIKI',
-    wiki + encodeURIComponent(character.name)
-  ].join('\n')
+  const link = wiki + encodeURIComponent(character.name)
+  return {
+    text: [
+      `${character.name}｜${character.rarity} 星`,
+      `元素：${character.elements.join('、')}`,
+      `职业：${character.role}`,
+      '完整资料见 BWIKI',
+      link
+    ].join('\n'),
+    card: { kind: 'character', title: character.name, character },
+    link
+  }
 }
