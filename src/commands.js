@@ -78,6 +78,15 @@ export function replyToCommand (message) {
   }
 
   if (action === '攻略') {
+    if (character.guideCard) {
+      const { subtitle, sections, sourceLabel } = character.guideCard
+      return {
+        text: [`${character.name}｜${subtitle}`,
+          ...sections.map(section => `${section.heading}：${section.body}`), sourceLabel].join('\n'),
+        card: createCard('guide', character.name, { character, subtitle, sections, sourceLabel })
+      }
+    }
+
     if (!character.guide) {
       return { text: [`${character.name} 暂未收录专属攻略。`, 'BWIKI 攻略目录', guidePage].join('\n') }
     }

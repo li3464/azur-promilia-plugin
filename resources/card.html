@@ -70,6 +70,10 @@
       font-size: 17px;
     }
     .note { margin-top: 16px; color: #c2d5e2; line-height: 1.55; font-size: 16px; }
+    .guide-sections { display: grid; gap: 12px; margin-top: 16px; }
+    .guide-sections .tile { padding: 16px 19px; }
+    .guide-sections .tile h2 { color: #f5e1aa; font-size: 20px; margin-bottom: 5px; }
+    .guide-sections .tile p { color: #e0edf4; line-height: 1.65; font-size: 19px; }
     .section-title { margin-bottom: 22px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .tile { padding: 19px; border: 1px solid #4b6d83; border-radius: 13px; background: #25465c88; }
@@ -88,7 +92,7 @@
       <span>蓝色星原：旅谣</span>
       {{if kind === 'help'}}<span>帮助</span>
       {{else if kind === 'roster'}}<span>角色列表</span>
-      {{else if kind === 'guide'}}<span>攻略索引</span>
+      {{else if kind === 'guide'}}<span>角色攻略</span>
       {{else}}<span>角色图鉴</span>{{/if}}
     </header>
 
@@ -98,10 +102,10 @@
       <img class="portrait" src="{{character.portrait}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
       {{/if}}
       <div class="details">
-        {{if kind === 'guide'}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
+        {{if kind === 'guide' && !sections}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
         <h1>{{heading}}</h1>
         {{if kind === 'guide'}}
-        <p class="note">{{note}}</p>
+        <p class="note">{{subtitle || note}}</p>
         {{else}}
         <p class="stars">{{character.rarity}} 星</p>
         <div class="chips">
@@ -111,6 +115,16 @@
         {{/if}}
       </div>
     </section>
+    {{if sections}}
+    <div class="guide-sections">
+      {{each sections section}}
+      <article class="tile">
+        <h2>{{section.heading}}</h2>
+        <p>{{section.body}}</p>
+      </article>
+      {{/each}}
+    </div>
+    {{/if}}
     {{else if kind === 'roster'}}
     <h1 class="section-title">{{heading}}</h1>
     <div class="grid">
@@ -139,7 +153,8 @@
       {{/each}}
     </div>
     {{/if}}
-    {{if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
+    {{if sourceLabel}}<footer>{{sourceLabel}} · 立绘来源：蓝色星原 BWIKI</footer>
+    {{else if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
   </main>
 </body>
 </html>

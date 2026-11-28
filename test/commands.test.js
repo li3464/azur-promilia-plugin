@@ -13,7 +13,7 @@ test('星原专属命令可带 #，不匹配原神或旧插件的命令', () => 
   }
 })
 
-test('图鉴支持别名和错字，攻略提供已核实的链接', () => {
+test('图鉴支持别名和错字，小玉攻略直接出图', () => {
   assert.match(replyToCommand('#星原凃山小玉图鉴').text, /^涂山小玉｜5 星/)
   const character = replyToCommand('#星原小玉图鉴')
   assert.equal(character.card.kind, 'character')
@@ -23,6 +23,9 @@ test('图鉴支持别名和错字，攻略提供已核实的链接', () => {
   assert.match(character.text, /风、光/)
   const guide = replyToCommand('#星原小玉攻略')
   assert.equal(guide.card.kind, 'guide')
-  assert.equal(decodeURIComponent(guide.link), 'https://wiki.biligame.com/ap/涂山小玉一图流')
+  assert.deepEqual(guide.card.sections.map(section => section.heading), ['推荐阵容', '出手顺序', '过渡配装'])
+  assert.equal(guide.link, undefined)
+  assert.doesNotMatch(guide.text, /https?:/)
+  assert.equal(decodeURIComponent(replyToCommand('#星原寒悠悠攻略').link), 'https://wiki.biligame.com/ap/寒悠悠一图流')
   assert.match(replyToCommand('#星原陌生角色攻略').text, /暂未收录/)
 })
