@@ -17,6 +17,8 @@ test('图鉴支持别名和错字，攻略提供已核实的链接', () => {
   assert.match(replyToCommand('#星原凃山小玉图鉴').text, /^涂山小玉｜5 星/)
   const character = replyToCommand('#星原小玉图鉴')
   assert.equal(character.card.kind, 'character')
+  assert.equal(character.card.heading, '涂山小玉')
+  assert.match(encodeURIComponent(`${character.card.kind}-${character.card.title}`), /^[a-z0-9-]+$/)
   assert.match(character.card.character.portrait, /^https:\/\/patchwiki\.biligame\.com\//)
   assert.match(character.text, /风、光/)
   const guide = replyToCommand('#星原小玉攻略')

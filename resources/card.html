@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} · 蓝色星原</title>
+  <title>{{heading}} · 蓝色星原</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -99,7 +99,7 @@
       {{/if}}
       <div class="details">
         {{if kind === 'guide'}}<p class="eyebrow">BWIKI 一图流</p>{{/if}}
-        <h1>{{title}}</h1>
+        <h1>{{heading}}</h1>
         {{if kind === 'guide'}}
         <p class="note">{{note}}</p>
         {{else}}
@@ -112,7 +112,7 @@
       </div>
     </section>
     {{else if kind === 'roster'}}
-    <h1 class="section-title">{{title}}</h1>
+    <h1 class="section-title">{{heading}}</h1>
     <div class="grid">
       {{each entries character}}
       <article class="tile roster-tile">
@@ -129,7 +129,7 @@
       {{/each}}
     </div>
     {{else}}
-    <h1 class="section-title">{{title}}</h1>
+    <h1 class="section-title">{{heading}}</h1>
     <div class="grid">
       {{each entries entry}}
       <article class="tile">

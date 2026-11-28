@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,6 +26,13 @@ const helpEntries = [
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
 
+function createCard (kind, heading, details) {
+  // Miao-Yunzai's file URL treats percent signs in screenshot filenames as escapes.
+  // Keep title safe for the saveId construction in older running plugin versions, too.
+  const title = createHash('sha256').update(heading).digest('hex').slice(0, 12)
+  return { kind, title, heading, ...details }
+}
+
 export async function handleQuery (event) {
   const reply = replyToCommand(event.msg)
   if (!reply) return false
@@ -32,7 +40,7 @@ export async function handleQuery (event) {
   let image
   if (reply.card && event.runtime?.render) {
     try {
-      const saveId = encodeURIComponent(`${reply.card.kind}-${reply.card.title}`)
+      const saveId = `${reply.card.kind}-${reply.card.title}`
       image = await event.runtime.render(pluginName, 'card', { ...reply.card, saveId }, { retType: 'base64' })
     } catch (error) {
       console.warn('[azur-promilia-plugin] 图片渲染失败', error)
@@ -47,14 +55,14 @@ export function replyToCommand (message) {
   if (new RegExp(help).test(message)) {
     return {
       text: ['蓝色星原：旅谣', ...helpEntries.map(entry => entry.command)].join('\n'),
-      card: { kind: 'help', title: '指令手册', entries: helpEntries }
+      card: createCard('help', '指令手册', { entries: helpEntries })
     }
   }
 
   if (new RegExp(roster).test(message)) {
     return {
       text: ['已收录角色', characters.map(character => character.name).join('、'), '完整角色图鉴', listPage].join('\n'),
-      card: { kind: 'roster', title: '角色名录', entries: characters },
+      card: createCard('roster', '角色名录', { entries: characters }),
       link: listPage
     }
   }
@@ -77,7 +85,7 @@ export function replyToCommand (message) {
     const link = wiki + encodeURIComponent(character.guide)
     return {
       text: [`${character.name}｜BWIKI 攻略`, link, guideNote].join('\n'),
-      card: { kind: 'guide', title: character.name, character, note: guideNote },
+      card: createCard('guide', character.name, { character, note: guideNote }),
       link
     }
   }
@@ -91,7 +99,7 @@ export function replyToCommand (message) {
       '完整资料见 BWIKI',
       link
     ].join('\n'),
-    card: { kind: 'character', title: character.name, character },
+    card: createCard('character', character.name, { character }),
     link
   }
 }
