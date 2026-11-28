@@ -56,8 +56,8 @@ export async function updatePlugin (reloadCommands) {
 
     pendingReload = false
     return restartRequired
-      ? '更新成功。插件加载入口变更需重启 Miao-Yunzai 后生效。'
-      : '更新成功'
+      ? '星原更新成功。插件加载入口变更需重启 Miao-Yunzai 后生效。'
+      : '星原更新成功'
   } catch {
     return '星原插件更新失败。请检查服务器上的 Git、网络连接及插件的 origin 分支。'
   } finally {
