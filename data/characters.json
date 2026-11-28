@@ -1,29 +1,72 @@
 [
   {
     "name": "涂山小玉",
-    "aliases": ["小玉", "凃山小玉"],
+    "aliases": [
+      "小玉",
+      "凃山小玉"
+    ],
     "rarity": 5,
-    "elements": ["风", "光"],
+    "elements": [
+      "风",
+      "光"
+    ],
     "role": "猛攻",
     "guide": "涂山小玉一图流",
     "guideCard": {
       "subtitle": "风光超限 · 站场主攻",
       "overview": "靠队友补光印记，让小玉在增益覆盖内打完星决技和强化重击。队伍搭起来后，优先练顺出手循环。",
       "gear": [
-        { "label": "双刀", "name": "云啸风吟", "alternative": "逐风惊岚", "image": "https://patchwiki.biligame.com/images/ap/1/1b/5fwi83c2exns3r9sh4l8a8k2f8yu5mo.png" },
-        { "label": "灵子", "name": "花之舞", "alternative": "折纸寄情", "image": "https://patchwiki.biligame.com/images/ap/a/a9/mp58sf3sei8h1pivztwtu1bs4p57ao6.png" }
+        {
+          "label": "双刀",
+          "name": "云啸风吟",
+          "alternative": "逐风惊岚",
+          "image": "https://patchwiki.biligame.com/images/ap/1/1b/5fwi83c2exns3r9sh4l8a8k2f8yu5mo.png"
+        },
+        {
+          "label": "灵子",
+          "name": "花之舞",
+          "alternative": "折纸寄情",
+          "image": "https://patchwiki.biligame.com/images/ap/a/a9/mp58sf3sei8h1pivztwtu1bs4p57ao6.png"
+        }
       ],
       "gearNote": "开荒装备可先凑紫色长空协奏。图中展示的是过渡武器与灵子。",
       "team": [
-        { "name": "涂山小玉", "role": "站场输出", "detail": "风光超限", "lead": true },
-        { "name": "枫糖", "role": "补光增益", "detail": "提前铺光印记", "image": "https://patchwiki.biligame.com/images/ap/thumb/3/37/lh0m81m5f51oihvpqosf24uzxzfzoj3.png/1160px-Tex_icon_hero_get_199008.png" },
-        { "name": "米砂", "role": "补风续航", "detail": "聚怪与治疗", "image": "https://patchwiki.biligame.com/images/ap/thumb/7/71/478mjciilnmrx4o51wwxt1pghft9lbt.png/1160px-Tex_icon_hero_get_107002.png" }
+        {
+          "name": "涂山小玉",
+          "role": "站场输出",
+          "detail": "风光超限",
+          "lead": true
+        },
+        {
+          "name": "枫糖",
+          "role": "补光增益",
+          "detail": "提前铺光印记",
+          "image": "https://patchwiki.biligame.com/images/ap/thumb/3/37/lh0m81m5f51oihvpqosf24uzxzfzoj3.png/1160px-Tex_icon_hero_get_199008.png"
+        },
+        {
+          "name": "米砂",
+          "role": "补风续航",
+          "detail": "聚怪与治疗",
+          "image": "https://patchwiki.biligame.com/images/ap/thumb/7/71/478mjciilnmrx4o51wwxt1pghft9lbt.png/1160px-Tex_icon_hero_get_107002.png"
+        }
       ],
       "teamNote": "缺米砂时可尝试莉莉补风、艾妮丝保生存，再用合适的光奇波补光印记。",
       "steps": [
-        { "tag": "米砂", "heading": "先铺风与续航", "body": "接战先聚怪、补风。生存压力大时，给小玉留出可以完整输出的窗口。" },
-        { "tag": "枫糖", "heading": "再补光和增益", "body": "补光印记，在增益有效时切回小玉。" },
-        { "tag": "涂山小玉", "heading": "星决技 → 强化重击", "body": "风、光印记备齐后开星决技，接强化重击。打完再轮换回辅助补印记。" }
+        {
+          "tag": "米砂",
+          "heading": "先铺风与续航",
+          "body": "接战先聚怪、补风。生存压力大时，给小玉留出可以完整输出的窗口。"
+        },
+        {
+          "tag": "枫糖",
+          "heading": "再补光和增益",
+          "body": "补光印记，在增益有效时切回小玉。"
+        },
+        {
+          "tag": "涂山小玉",
+          "heading": "星决技 → 强化重击",
+          "body": "风、光印记备齐后开星决技，接强化重击。打完再轮换回辅助补印记。"
+        }
       ],
       "sourceLabel": "配队参考：TapTap 社区攻略 · 装备效果以当前游戏内为准",
       "sourceUrl": "https://www.taptap.cn/moment/875383756343479576"
@@ -31,12 +74,272 @@
     "portrait": "https://patchwiki.biligame.com/images/ap/thumb/1/19/rr36wodc1zzvx15k93tgk3f1kgqo9kq.png/1160px-Tex_icon_hero_get_101010.png"
   },
   {
-    "name": "寒悠悠",
-    "aliases": ["悠悠"],
-    "rarity": 4,
-    "elements": ["火", "木"],
+    "name": "阿比",
+    "aliases": [
+      "阿比露耶"
+    ],
+    "rarity": 5,
+    "elements": [
+      "水",
+      "木"
+    ],
+    "role": "破坏",
+    "portrait": "https://patchwiki.biligame.com/images/ap/6/67/ckxwnubla8us1t9j8bzahtmr8pnyk1g.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E9%98%BF%E6%AF%94%E9%9C%B2%E8%80%B6%C2%B7%E6%B3%95%E8%89%BE%E5%BE%B7%E8%8F%88"
+  },
+  {
+    "name": "法兰塔",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "风",
+      "雷"
+    ],
+    "role": "破坏",
+    "portrait": "https://patchwiki.biligame.com/images/ap/8/8c/4i9jmjpe7w636qkc876zcyjt8yatnch.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E6%B3%95%E5%85%B0%E5%A1%94"
+  },
+  {
+    "name": "红宝石",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "火",
+      "雷"
+    ],
+    "role": "猛攻",
+    "portrait": "https://patchwiki.biligame.com/images/ap/7/7b/1bei9jx7w88d1us8tvh8nmq3023d06z.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E7%BA%A2%E5%AE%9D%E7%9F%B3"
+  },
+  {
+    "name": "姬瑟贝露",
+    "aliases": [
+      "贝露"
+    ],
+    "rarity": 5,
+    "elements": [
+      "雷",
+      "暗"
+    ],
+    "role": "破坏",
+    "portrait": "https://patchwiki.biligame.com/images/ap/a/ac/mhdgqaytho462jf8p4rhceost52n73d.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%A7%AC%E7%91%9F%E8%B4%9D%E9%9C%B2"
+  },
+  {
+    "name": "兰香子",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "暗",
+      "冰"
+    ],
     "role": "增幅",
-    "guide": "寒悠悠一图流",
-    "portrait": "https://patchwiki.biligame.com/images/ap/thumb/4/4f/9kebr14fp4vj120kpvwftrm6xde4wey.png/1160px-Tex_icon_hero_get_101003.png"
+    "portrait": "https://patchwiki.biligame.com/images/ap/9/94/me8giqfom1einp180azya5tzd5119td.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%85%B0%E9%A6%99%E5%AD%90"
+  },
+  {
+    "name": "璐璐卡",
+    "aliases": [
+      "露露卡"
+    ],
+    "rarity": 5,
+    "elements": [
+      "水",
+      "冰"
+    ],
+    "role": "赋予",
+    "portrait": "https://patchwiki.biligame.com/images/ap/7/7a/3sv0zpo9cd4zuknw4nkju79u9xwf3o2.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E7%92%90%E7%92%90%E5%8D%A1"
+  },
+  {
+    "name": "米砂",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "木",
+      "风"
+    ],
+    "role": "赋予",
+    "portrait": "https://patchwiki.biligame.com/images/ap/e/e2/e6yhm1pvbvp72dfhhtzausds3fvsh87.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E7%B1%B3%E7%A0%82"
+  },
+  {
+    "name": "末音",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "雷",
+      "风"
+    ],
+    "role": "猛攻",
+    "portrait": "https://patchwiki.biligame.com/images/ap/e/e6/69dt4fcx096qxk99tq8esa88e7oedv5.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E6%9C%AB%E9%9F%B3%C2%B7%E8%81%86%E5%89%91%E4%B9%8B%E5%BF%83%C2%B7%E5%93%88%E5%BA%93%E8%8C%B5"
+  },
+  {
+    "name": "佩佩",
+    "aliases": [],
+    "rarity": 5,
+    "elements": [
+      "地",
+      "光"
+    ],
+    "role": "爆发",
+    "portrait": "https://patchwiki.biligame.com/images/ap/e/e8/c5e1g5u8mq8ok5oxjqza0bk7tiudebe.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E4%BD%A9%E4%BD%A9"
+  },
+  {
+    "name": "夏儿",
+    "aliases": [
+      "夏尔"
+    ],
+    "rarity": 5,
+    "elements": [
+      "水",
+      "光"
+    ],
+    "role": "爆发",
+    "portrait": "https://patchwiki.biligame.com/images/ap/a/a2/asct19de7huwipiygl2ad6sx1re7wpv.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%A4%8F%E5%84%BF%C2%B7%E4%BC%B4%E7%BE%BD%E8%80%85%C2%B7%E6%81%A9%E5%B8%8C%E4%B8%9D"
+  },
+  {
+    "name": "艾妮丝",
+    "aliases": [
+      "艾尼斯"
+    ],
+    "rarity": 4,
+    "elements": [
+      "光",
+      "地"
+    ],
+    "role": "赋予",
+    "portrait": "https://patchwiki.biligame.com/images/ap/9/94/jo3hrz1ypvyz51u590gamlv4z48lme9.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E8%89%BE%E5%A6%AE%E4%B8%9D"
+  },
+  {
+    "name": "枫糖",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "光",
+      "木"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/d/d7/2pbd6fjxfekkkvzellkjgxb7eihwyuv.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E6%9E%AB%E7%B3%96"
+  },
+  {
+    "name": "寒悠悠",
+    "aliases": [
+      "悠悠"
+    ],
+    "rarity": 4,
+    "elements": [
+      "火",
+      "木"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/thumb/4/4f/9kebr14fp4vj120kpvwftrm6xde4wey.png/1160px-Tex_icon_hero_get_101003.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%AF%92%E6%82%A0%E6%82%A0"
+  },
+  {
+    "name": "卡塔露",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "地",
+      "火"
+    ],
+    "role": "赋予",
+    "portrait": "https://patchwiki.biligame.com/images/ap/d/d7/td03l5zi1jtkxcmnnm9dzsme6bcjhol.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%8D%A1%E5%A1%94%E9%9C%B2"
+  },
+  {
+    "name": "莉莉",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "风"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/a/a0/g0pzzlevnzwqvdizxfzoebm28z4407y.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E8%8E%89%E8%8E%89"
+  },
+  {
+    "name": "米蒂",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "雷"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/5/51/g60va8ge56ytumo080n1ojvrodxvvdj.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E7%B1%B3%E8%92%82"
+  },
+  {
+    "name": "诺诺",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "地"
+    ],
+    "role": "破坏",
+    "portrait": "https://patchwiki.biligame.com/images/ap/4/4c/mxqcpf2fjybn2mohkr1cf474zrlw68b.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E8%AF%BA%E8%AF%BA"
+  },
+  {
+    "name": "芃芃",
+    "aliases": [
+      "芃"
+    ],
+    "rarity": 4,
+    "elements": [
+      "火",
+      "地"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/a/a5/tame9xcwz46fwkfhe8dym5nhxim3rcp.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E8%8A%83%E8%8A%83"
+  },
+  {
+    "name": "忒拉拉",
+    "aliases": [],
+    "rarity": 4,
+    "elements": [
+      "火",
+      "风"
+    ],
+    "role": "猛攻",
+    "portrait": "https://patchwiki.biligame.com/images/ap/0/05/o9hoyzducstgk1ugqc8ds1lllw0cn0g.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E5%BF%92%E6%8B%89%E6%8B%89"
+  },
+  {
+    "name": "西芙莉雅",
+    "aliases": [
+      "辛芙莉亚",
+      "西芙",
+      "西芙莉亚"
+    ],
+    "rarity": 4,
+    "elements": [
+      "风",
+      "木"
+    ],
+    "role": "猛攻",
+    "portrait": "https://patchwiki.biligame.com/images/ap/4/43/oup2k65zhhdeqehn272xn2m3hqa55vu.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E8%A5%BF%E8%8A%99%E8%8E%89%E9%9B%85%C2%B7%E6%99%A8%E9%A3%8E%C2%B7%E5%A1%94%E5%85%B0%E9%BB%9B%E6%9E%97"
+  },
+  {
+    "name": "星临者",
+    "aliases": [
+      "主角",
+      "旅行者"
+    ],
+    "rarity": 4,
+    "elements": [
+      "无"
+    ],
+    "role": "增幅",
+    "portrait": "https://patchwiki.biligame.com/images/ap/f/fa/i7fho1p7x3i728bgijxg2rrwa1wdklv.png",
+    "profileUrl": "https://wiki.biligame.com/ap/%E6%98%9F%E4%B8%B4%E8%80%85"
   }
 ]

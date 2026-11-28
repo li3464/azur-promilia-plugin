@@ -1,34 +1,2259 @@
 {
   "sources": [
-    { "label": "涂山小玉角色资料 · BWIKI", "url": "https://wiki.biligame.com/ap/涂山小玉" },
-    { "label": "涂山小玉推荐配置 · CBT3 Wiki", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
-    { "label": "风光超限队 · TapTap", "url": "https://www.taptap.cn/moment/874717324563711817" },
-    { "label": "有米砂和无米砂两套阵容 · TapTap", "url": "https://www.taptap.cn/moment/875383756343479576" }
+    {
+      "label": "国服公测常驻名单 · 官方公示",
+      "url": "https://azurpromilia.manjuu.com/home/news/detail/912772234182004736"
+    },
+    {
+      "label": "首发常驻角色名单核对 · Promilia Guide",
+      "url": "https://promiliaguide.com/zh-hans/characters/"
+    },
+    {
+      "label": "角色职能与元素 · 蓝色星原 BWIKI",
+      "url": "https://wiki.biligame.com/ap/%E8%A7%92%E8%89%B2%E5%9B%BE%E9%89%B4"
+    },
+    {
+      "label": "公测开服及限定角色展示 · WeGame",
+      "url": "https://www.wegame.com.cn/act/online/lsxyly20261126qlfh7t3yl0kj/"
+    },
+    {
+      "label": "源千代实装日期 · 蓝色星原 BWIKI",
+      "url": "https://wiki.biligame.com/ap/%E6%BA%90%E5%8D%83%E4%BB%A3"
+    },
+    {
+      "label": "涂山小玉角色资料 · BWIKI",
+      "url": "https://wiki.biligame.com/ap/涂山小玉"
+    },
+    {
+      "label": "涂山小玉推荐配置 · CBT3 Wiki",
+      "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/"
+    },
+    {
+      "label": "风光超限队 · TapTap",
+      "url": "https://www.taptap.cn/moment/874717324563711817"
+    },
+    {
+      "label": "有米砂和无米砂两套阵容 · TapTap",
+      "url": "https://www.taptap.cn/moment/875383756343479576"
+    }
   ],
   "builds": {
     "涂山小玉": {
       "summary": "五星风、光猛攻角色。平时用队友铺印记，再切小玉集中释放星决技和强化重击。武器、灵子和防具分别选，缺一件也可以用同栏过渡。",
       "weapons": [
-        { "name": "云啸风吟", "tier": "首选", "detail": "围绕风伤与超限强度配置，适合频繁打出风光超限的阵容。", "url": "https://wiki.biligame.com/ap/云啸风吟" },
-        { "name": "雾追者", "tier": "次选", "detail": "已经有成型的英雄品质武器时可用，社区综合指南将它列作替代。", "url": "https://tlnd.cc/blog/zh/azure-promilia/dosan-sook" },
-        { "name": "逐风惊岚", "tier": "开荒过渡", "detail": "还没拿到首选武器时可先强化使用。", "url": "https://wiki.biligame.com/ap/逐风惊岚" }
+        {
+          "name": "云啸风吟",
+          "tier": "首选",
+          "detail": "围绕风伤与超限强度配置，适合频繁打出风光超限的阵容。",
+          "url": "https://wiki.biligame.com/ap/云啸风吟"
+        },
+        {
+          "name": "雾追者",
+          "tier": "次选",
+          "detail": "已经有成型的英雄品质武器时可用，社区综合指南将它列作替代。",
+          "url": "https://tlnd.cc/blog/zh/azure-promilia/dosan-sook"
+        },
+        {
+          "name": "逐风惊岚",
+          "tier": "开荒过渡",
+          "detail": "还没拿到首选武器时可先强化使用。",
+          "url": "https://wiki.biligame.com/ap/逐风惊岚"
+        }
       ],
       "spirits": [
-        { "name": "花之舞", "tier": "首选", "detail": "技能效果覆盖风光超限与超限会心，适合配合星鸣技、星决技集中输出。", "url": "https://wiki.biligame.com/ap/花之舞" },
-        { "name": "折纸寄情", "tier": "次选", "detail": "通过普攻、重击和技能叠风伤。适合前期还没有花之舞的风伤配置。", "url": "https://wiki.biligame.com/ap/折纸寄情" },
-        { "name": "猛攻对决", "tier": "已有可用", "detail": "三测图鉴列为可选的超限强度灵子。已经培养过时，可以先用再与前两项实战比较。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" }
+        {
+          "name": "花之舞",
+          "tier": "首选",
+          "detail": "技能效果覆盖风光超限与超限会心，适合配合星鸣技、星决技集中输出。",
+          "url": "https://wiki.biligame.com/ap/花之舞"
+        },
+        {
+          "name": "折纸寄情",
+          "tier": "次选",
+          "detail": "通过普攻、重击和技能叠风伤。适合前期还没有花之舞的风伤配置。",
+          "url": "https://wiki.biligame.com/ap/折纸寄情"
+        },
+        {
+          "name": "猛攻对决",
+          "tier": "已有可用",
+          "detail": "三测图鉴列为可选的超限强度灵子。已经培养过时，可以先用再与前两项实战比较。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/"
+        }
       ],
       "equipment": [
-        { "name": "长空协奏四件", "tier": "成套首选", "detail": "上装星云同声、下装心之回响、头饰翠华响、手饰琉璃卷云。四件效果围绕消耗印记后的超限输出。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
-        { "name": "长空协奏两件＋现有散件", "tier": "未成套时", "detail": "先用两件套的超限强度，空缺部位换手头已经强化的散件。凑齐四件后再替换。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" },
-        { "name": "历战勇士散件", "tier": "初期过渡", "detail": "没有长空协奏时，可先用已有的历战勇士铠、裳、耳饰和戒指，逐步更换。", "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/" }
+        {
+          "name": "长空协奏四件",
+          "tier": "成套首选",
+          "detail": "上装星云同声、下装心之回响、头饰翠华响、手饰琉璃卷云。四件效果围绕消耗印记后的超限输出。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/"
+        },
+        {
+          "name": "长空协奏两件＋现有散件",
+          "tier": "未成套时",
+          "detail": "先用两件套的超限强度，空缺部位换手头已经强化的散件。凑齐四件后再替换。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/"
+        },
+        {
+          "name": "历战勇士散件",
+          "tier": "初期过渡",
+          "detail": "没有长空协奏时，可先用已有的历战勇士铠、裳、耳饰和戒指，逐步更换。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101010/recommend/"
+        }
       ],
       "teams": [
-        { "name": "风光超限队", "tier": "有米砂", "members": ["涂山小玉", "枫糖", "米砂"], "detail": "米砂聚怪、补风和治疗；枫糖补光和增益；小玉接手打星决技与强化重击。", "url": "https://www.taptap.cn/moment/875383756343479576" },
-        { "name": "星临者过渡队", "tier": "有枫糖", "members": ["涂山小玉", "枫糖", "星临者"], "detail": "星临者先上增益，可用音霸蛙补风。枫糖配合驮驮龙补光，小玉拿齐印记再开爆发。", "url": "https://www.taptap.cn/moment/874717324563711817" },
-        { "name": "莉莉替代队", "tier": "无米砂", "members": ["涂山小玉", "莉莉", "艾妮丝"], "detail": "莉莉用星决技和音霸蛙补风，艾妮丝保生存并搭配可补光的奇波。光印不齐时先打风系强化重击。", "url": "https://www.taptap.cn/moment/875383756343479576" }
+        {
+          "name": "风光超限队",
+          "tier": "有米砂",
+          "members": [
+            "涂山小玉",
+            "枫糖",
+            "米砂"
+          ],
+          "detail": "米砂聚怪、补风和治疗；枫糖补光和增益；小玉接手打星决技与强化重击。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "星临者过渡队",
+          "tier": "有枫糖",
+          "members": [
+            "涂山小玉",
+            "枫糖",
+            "星临者"
+          ],
+          "detail": "星临者先上增益，可用音霸蛙补风。枫糖配合驮驮龙补光，小玉拿齐印记再开爆发。",
+          "url": "https://www.taptap.cn/moment/874717324563711817"
+        },
+        {
+          "name": "莉莉替代队",
+          "tier": "无米砂",
+          "members": [
+            "涂山小玉",
+            "莉莉",
+            "艾妮丝"
+          ],
+          "detail": "莉莉用星决技和音霸蛙补风，艾妮丝保生存并搭配可补光的奇波。光印不齐时先打风系强化重击。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        }
       ],
       "note": "配装取舍与部分机制参考三测、开服社区攻略。具体词条、数值和角色技能以当前客户端为准。"
+    },
+    "阿比": {
+      "subtitle": "水木削韧",
+      "summary": "水木削韧。让阿比先压架势条，破韧后把站场时间留给主输出；水队优先保证水印记。",
+      "weapons": [
+        {
+          "name": "架势破坏效率适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善架势破坏效率的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E9%98%BF%E6%AF%94%E9%9C%B2%E8%80%B6%C2%B7%E6%B3%95%E8%89%BE%E5%BE%B7%E8%8F%88"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "破坏职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决架势破坏效率。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "架势破坏效率功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖架势破坏效率、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "阿比",
+            "夏儿",
+            "卡塔露"
+          ],
+          "detail": "让阿比先压架势条，破韧后把站场时间留给主输出；水队优先保证水印记。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "阿比",
+            "西芙莉雅",
+            "米砂"
+          ],
+          "detail": "可换成西芙莉雅（猛攻）、米砂（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E9%98%BF%E6%AF%94%E9%9C%B2%E8%80%B6%C2%B7%E6%B3%95%E8%89%BE%E5%BE%B7%E8%8F%88"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "进入削韧阶段",
+          "body": "让队友先补资源，再按关卡把削韧技能集中到同一目标。"
+        },
+        {
+          "tag": "阿比",
+          "heading": "实战轮转",
+          "body": "让阿比先压架势条，破韧后把站场时间留给主输出；水队优先保证水印记。"
+        },
+        {
+          "tag": "循环",
+          "heading": "破韧后交棒",
+          "body": "破韧后切主攻或爆发位；复起后重新削韧。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "阿比角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E9%98%BF%E6%AF%94%E9%9C%B2%E8%80%B6%C2%B7%E6%B3%95%E8%89%BE%E5%BE%B7%E8%8F%88"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "法兰塔": {
+      "subtitle": "风雷破韧",
+      "summary": "风雷破韧。看敌人的架势条切法兰塔；快破韧时先确认主攻的技能和奇波已经就绪。",
+      "weapons": [
+        {
+          "name": "架势破坏效率适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善架势破坏效率的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E6%B3%95%E5%85%B0%E5%A1%94"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "破坏职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决架势破坏效率。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "架势破坏效率功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖架势破坏效率、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "法兰塔",
+            "末音",
+            "米蒂"
+          ],
+          "detail": "看敌人的架势条切法兰塔；快破韧时先确认主攻的技能和奇波已经就绪。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "法兰塔",
+            "西芙莉雅",
+            "米砂"
+          ],
+          "detail": "可换成西芙莉雅（猛攻）、米砂（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E6%B3%95%E5%85%B0%E5%A1%94"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "进入削韧阶段",
+          "body": "让队友先补资源，再按关卡把削韧技能集中到同一目标。"
+        },
+        {
+          "tag": "法兰塔",
+          "heading": "实战轮转",
+          "body": "看敌人的架势条切法兰塔；快破韧时先确认主攻的技能和奇波已经就绪。"
+        },
+        {
+          "tag": "循环",
+          "heading": "破韧后交棒",
+          "body": "破韧后切主攻或爆发位；复起后重新削韧。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "法兰塔角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E6%B3%95%E5%85%B0%E5%A1%94"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "红宝石": {
+      "subtitle": "火队主攻",
+      "summary": "火队主攻。先让支援角色铺火印记，小队增益齐后切红宝石站场；遇到需要治疗的关卡则换卡塔露。",
+      "weapons": [
+        {
+          "name": "旷野烈阳",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕火属性伤害决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        },
+        {
+          "name": "燃铁之响",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        },
+        {
+          "name": "历战勇士之剑",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "月下秘仪",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        },
+        {
+          "name": "恶作剧前奏",
+          "tier": "次选参考",
+          "detail": "三测角色专属替代。如果当前版本的触发条件和队伍能对上，可以先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "藏锋破势四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        },
+        {
+          "name": "昂扬巡礼四件",
+          "tier": "套装次选",
+          "detail": "三测中期方案所用套装，手中已有成套可先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "红宝石",
+            "寒悠悠",
+            "星临者"
+          ],
+          "detail": "先让支援角色铺火印记，小队增益齐后切红宝石站场；遇到需要治疗的关卡则换卡塔露。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "红宝石",
+            "芃芃",
+            "卡塔露"
+          ],
+          "detail": "可换成芃芃（增幅）、卡塔露（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E7%BA%A2%E5%AE%9D%E7%9F%B3"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "给主攻铺好对应印记",
+          "body": "让补印位和增益位先上场，避免让主攻提前消耗爆发技能。"
+        },
+        {
+          "tag": "红宝石",
+          "heading": "实战轮转",
+          "body": "先让支援角色铺火印记，小队增益齐后切红宝石站场；遇到需要治疗的关卡则换卡塔露。"
+        },
+        {
+          "tag": "循环",
+          "heading": "回到补印位",
+          "body": "增益结束后切回辅助，重新补资源再进下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "红宝石角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E7%BA%A2%E5%AE%9D%E7%9F%B3"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/103002/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "姬瑟贝露": {
+      "subtitle": "雷暗削韧",
+      "summary": "雷暗削韧。先用姬瑟贝露削韧，接近击破时再铺增益，给佩佩等快切爆发位留出完整窗口。",
+      "weapons": [
+        {
+          "name": "架势破坏效率适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善架势破坏效率的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E5%A7%AC%E7%91%9F%E8%B4%9D%E9%9C%B2"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "破坏职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决架势破坏效率。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "架势破坏效率功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖架势破坏效率、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "姬瑟贝露",
+            "佩佩",
+            "星临者"
+          ],
+          "detail": "先削韧，接近击破时再铺增益，让佩佩集中释放主要技能。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "姬瑟贝露",
+            "末音",
+            "米蒂"
+          ],
+          "detail": "米蒂补雷，击破后切末音输出；高压关卡可让奇波补生存。",
+          "url": "https://wiki.biligame.com/ap/%E5%A7%AC%E7%91%9F%E8%B4%9D%E9%9C%B2"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "进入削韧阶段",
+          "body": "让队友先补资源，再按关卡把削韧技能集中到同一目标。"
+        },
+        {
+          "tag": "姬瑟贝露",
+          "heading": "实战轮转",
+          "body": "接近击破时再铺增益，给快切爆发位留出完整窗口。"
+        },
+        {
+          "tag": "循环",
+          "heading": "破韧后交棒",
+          "body": "破韧后切主攻或爆发位；复起后重新削韧。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "姬瑟贝露角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%A7%AC%E7%91%9F%E8%B4%9D%E9%9C%B2"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "兰香子": {
+      "subtitle": "暗队增益",
+      "summary": "暗冰增益。开服可把兰香子当作增益位，配寒悠悠和忒拉拉。火印记交给寒悠悠，兰香子的灵子触发条件单独看。",
+      "weapons": [
+        {
+          "name": "霜雪万年",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕增益覆盖与循环决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        },
+        {
+          "name": "承启黎明",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "一梦千约",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        },
+        {
+          "name": "来者何人",
+          "tier": "次选参考",
+          "detail": "三测角色专属替代。如果当前版本的触发条件和队伍能对上，可以先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "陷阵勇志四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        },
+        {
+          "name": "昂扬巡礼四件",
+          "tier": "套装次选",
+          "detail": "三测中期方案所用套装，手中已有成套可先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "兰香子",
+            "忒拉拉",
+            "寒悠悠"
+          ],
+          "detail": "让兰香子先交可触发的增益，寒悠悠铺火，再切忒拉拉输出。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "兰香子",
+            "佩佩",
+            "卡塔露"
+          ],
+          "detail": "佩佩负责地光爆发，卡塔露保生存。需要冰印触发灵子时单独配可补冰的奇波。",
+          "url": "https://wiki.biligame.com/ap/%E5%85%B0%E9%A6%99%E5%AD%90"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "兰香子",
+          "heading": "实战轮转",
+          "body": "先满足当前灵子的触发条件再交增益；在火队里让寒悠悠负责火印记。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "兰香子角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%85%B0%E9%A6%99%E5%AD%90"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/101014/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "璐璐卡": {
+      "subtitle": "水冰支援",
+      "summary": "水冰支援。用璐璐卡负责续航和水位，夏儿技能准备好后再切过去；替换阿比时要留意队内破韧会变慢。",
+      "weapons": [
+        {
+          "name": "续航与生存适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善续航与生存的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E7%92%90%E7%92%90%E5%8D%A1"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "赋予职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决续航与生存。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "续航与生存功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖续航与生存、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "璐璐卡",
+            "夏儿",
+            "阿比"
+          ],
+          "detail": "用璐璐卡负责续航和水位，夏儿技能准备好后再切过去；替换阿比时要留意队内破韧会变慢。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "璐璐卡",
+            "夏儿",
+            "星临者"
+          ],
+          "detail": "可换成夏儿（爆发）、星临者（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E7%92%90%E7%92%90%E5%8D%A1"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "开战前确定保谁",
+          "body": "压力大时优先给主输出留生存窗口。"
+        },
+        {
+          "tag": "璐璐卡",
+          "heading": "实战轮转",
+          "body": "用璐璐卡负责续航和水位，夏儿技能准备好后再切过去；替换阿比时要留意队内破韧会变慢。"
+        },
+        {
+          "tag": "循环",
+          "heading": "保留救场技能",
+          "body": "按照掉血量与敌方攻势补生存，不为了顺序交掉所有技能。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "璐璐卡角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E7%92%90%E7%92%90%E5%8D%A1"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "米砂": {
+      "subtitle": "聚怪与续航",
+      "summary": "聚怪与续航。小怪分散时先聚怪，先布置续航再把站场交给输出。小玉队的光印记仍由枫糖或奇波补。",
+      "weapons": [
+        {
+          "name": "古木之谕",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕治疗与生存决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        },
+        {
+          "name": "深庭箴言",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "新生",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        },
+        {
+          "name": "暗中观察",
+          "tier": "次选参考",
+          "detail": "三测角色专属替代。如果当前版本的触发条件和队伍能对上，可以先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "愈伤的慈悲四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        },
+        {
+          "name": "行旅磨锋四件",
+          "tier": "套装次选",
+          "detail": "三测中期方案所用套装，手中已有成套可先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "米砂",
+            "涂山小玉",
+            "枫糖"
+          ],
+          "detail": "小怪分散时先聚怪，先布置续航再把站场交给输出。小玉队的光印记仍由枫糖或奇波补。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "米砂",
+            "西芙莉雅",
+            "莉莉"
+          ],
+          "detail": "可换成西芙莉雅（猛攻）、莉莉（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E7%B1%B3%E7%A0%82"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "开战前确定保谁",
+          "body": "压力大时优先给主输出留生存窗口。"
+        },
+        {
+          "tag": "米砂",
+          "heading": "实战轮转",
+          "body": "小怪分散时先聚怪，先布置续航再把站场交给输出。小玉队的光印记仍由枫糖或奇波补。"
+        },
+        {
+          "tag": "循环",
+          "heading": "保留救场技能",
+          "body": "按照掉血量与敌方攻势补生存，不为了顺序交掉所有技能。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "米砂角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E7%B1%B3%E7%A0%82"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/107002/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "末音": {
+      "subtitle": "雷风主攻",
+      "summary": "雷风主攻。让米蒂先铺雷，星临者补增益和风端。攻坚时换法兰塔打开破韧窗口，让末音打完整一轮。",
+      "weapons": [
+        {
+          "name": "雷殛",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕雷属性伤害决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        },
+        {
+          "name": "裂空之击",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        },
+        {
+          "name": "历战勇士之剑",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "厨房的秘密",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        },
+        {
+          "name": "星晚的追忆",
+          "tier": "次选参考",
+          "detail": "三测角色专属替代。如果当前版本的触发条件和队伍能对上，可以先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "长空协奏四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "末音",
+            "米蒂",
+            "星临者"
+          ],
+          "detail": "让米蒂先铺雷，星临者补增益和风端。攻坚时换法兰塔打开破韧窗口，让末音打完整一轮。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "末音",
+            "法兰塔",
+            "米砂"
+          ],
+          "detail": "可换成法兰塔（破坏）、米砂（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E6%9C%AB%E9%9F%B3%C2%B7%E8%81%86%E5%89%91%E4%B9%8B%E5%BF%83%C2%B7%E5%93%88%E5%BA%93%E8%8C%B5"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "给主攻铺好对应印记",
+          "body": "让补印位和增益位先上场，避免让主攻提前消耗爆发技能。"
+        },
+        {
+          "tag": "末音",
+          "heading": "实战轮转",
+          "body": "让米蒂先铺雷，星临者补增益和风端。攻坚时换法兰塔打开破韧窗口，让末音打完整一轮。"
+        },
+        {
+          "tag": "循环",
+          "heading": "回到补印位",
+          "body": "增益结束后切回辅助，重新补资源再进下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "末音角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E6%9C%AB%E9%9F%B3%C2%B7%E8%81%86%E5%89%91%E4%B9%8B%E5%BF%83%C2%B7%E5%93%88%E5%BA%93%E8%8C%B5"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/109001/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "佩佩": {
+      "subtitle": "地光快切",
+      "summary": "地光快切。让破坏位先压架势，支援把印记和生存准备好，再让佩佩集中交技能，打完切回队友。",
+      "weapons": [
+        {
+          "name": "峰折川断",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕地属性伤害决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        },
+        {
+          "name": "承启黎明",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        },
+        {
+          "name": "历战勇士之剑",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "修行中",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        },
+        {
+          "name": "精打细算",
+          "tier": "次选参考",
+          "detail": "三测角色专属替代。如果当前版本的触发条件和队伍能对上，可以先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "昂扬巡礼四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "佩佩",
+            "诺诺",
+            "卡塔露"
+          ],
+          "detail": "让破坏位先压架势，支援把印记和生存准备好，再让佩佩集中交技能，打完切回队友。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "佩佩",
+            "姬瑟贝露",
+            "星临者"
+          ],
+          "detail": "可换成姬瑟贝露（破坏）、星临者（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E4%BD%A9%E4%BD%A9"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "先压架势并布置增益",
+          "body": "等敌人进入可稳定输出的时机，再转交爆发位。"
+        },
+        {
+          "tag": "佩佩",
+          "heading": "实战轮转",
+          "body": "让破坏位先压架势，支援把印记和生存准备好，再让佩佩集中交技能，打完切回队友。"
+        },
+        {
+          "tag": "循环",
+          "heading": "技能空档离场",
+          "body": "打完主要技能就换回辅助或破坏位。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "佩佩角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E4%BD%A9%E4%BD%A9"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/101008/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "夏儿": {
+      "subtitle": "水光爆发",
+      "summary": "水光爆发。利用水或光队友铺资源，夏儿集中爆发。双水变体注意换能补光的奇波，缺光时别强等完整连招。",
+      "weapons": [
+        {
+          "name": "水属性伤害适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善水属性伤害的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E5%A4%8F%E5%84%BF%C2%B7%E4%BC%B4%E7%BE%BD%E8%80%85%C2%B7%E6%81%A9%E5%B8%8C%E4%B8%9D"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "爆发职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决水属性伤害。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "水属性伤害功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖水属性伤害、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "夏儿",
+            "卡塔露",
+            "星临者"
+          ],
+          "detail": "利用水或光队友铺资源，夏儿集中爆发。双水变体注意换能补光的奇波，缺光时别强等完整连招。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "夏儿",
+            "璐璐卡",
+            "阿比"
+          ],
+          "detail": "可换成璐璐卡（赋予）、阿比（破坏）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E5%A4%8F%E5%84%BF%C2%B7%E4%BC%B4%E7%BE%BD%E8%80%85%C2%B7%E6%81%A9%E5%B8%8C%E4%B8%9D"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "先压架势并布置增益",
+          "body": "等敌人进入可稳定输出的时机，再转交爆发位。"
+        },
+        {
+          "tag": "夏儿",
+          "heading": "实战轮转",
+          "body": "利用水或光队友铺资源，夏儿集中爆发。双水变体注意换能补光的奇波，缺光时别强等完整连招。"
+        },
+        {
+          "tag": "循环",
+          "heading": "技能空档离场",
+          "body": "打完主要技能就换回辅助或破坏位。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "夏儿角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%A4%8F%E5%84%BF%C2%B7%E4%BC%B4%E7%BE%BD%E8%80%85%C2%B7%E6%81%A9%E5%B8%8C%E4%B8%9D"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "艾妮丝": {
+      "subtitle": "生存替代",
+      "summary": "生存替代。需要保队时先开保护或治疗，再切输出。小玉替代队让莉莉补风，光不足时用奇波补。",
+      "weapons": [
+        {
+          "name": "治疗与生存适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善治疗与生存的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E8%89%BE%E5%A6%AE%E4%B8%9D"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "赋予职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决治疗与生存。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "治疗与生存功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖治疗与生存、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "艾妮丝",
+            "涂山小玉",
+            "莉莉"
+          ],
+          "detail": "需要保队时先开保护或治疗，再切输出。小玉替代队让莉莉补风，光不足时用奇波补。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "艾妮丝",
+            "佩佩",
+            "诺诺"
+          ],
+          "detail": "可换成佩佩（爆发）、诺诺（破坏）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E8%89%BE%E5%A6%AE%E4%B8%9D"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "开战前确定保谁",
+          "body": "压力大时优先给主输出留生存窗口。"
+        },
+        {
+          "tag": "艾妮丝",
+          "heading": "实战轮转",
+          "body": "需要保队时先开保护或治疗，再切输出。小玉替代队让莉莉补风，光不足时用奇波补。"
+        },
+        {
+          "tag": "循环",
+          "heading": "保留救场技能",
+          "body": "按照掉血量与敌方攻势补生存，不为了顺序交掉所有技能。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "艾妮丝角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E8%89%BE%E5%A6%AE%E4%B8%9D"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "枫糖": {
+      "subtitle": "光印记增益",
+      "summary": "光印记增益。在主攻出手前铺光与增益。光不够时先补光奇波，别提前把主攻的爆发用掉。",
+      "weapons": [
+        {
+          "name": "辉光裂痕",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕增益覆盖与循环决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        },
+        {
+          "name": "承启黎明",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "未来之星",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        },
+        {
+          "name": "增幅职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "陷阵勇志四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "枫糖",
+            "涂山小玉",
+            "米砂"
+          ],
+          "detail": "在主攻出手前铺光与增益。光不够时先补光奇波，别提前把主攻的爆发用掉。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "枫糖",
+            "涂山小玉",
+            "星临者"
+          ],
+          "detail": "可换成涂山小玉（猛攻）、星临者（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E6%9E%AB%E7%B3%96"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "枫糖",
+          "heading": "实战轮转",
+          "body": "在主攻出手前铺光与增益。光不够时先补光奇波，别提前把主攻的爆发用掉。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "枫糖角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E6%9E%AB%E7%B3%96"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/199008/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "寒悠悠": {
+      "subtitle": "火队支援",
+      "summary": "火队支援。主攻开打前上场铺火，等队友的爆发可用再交增益。两名角色都要站场时，缩短寒悠悠的轮转时间。",
+      "weapons": [
+        {
+          "name": "增益覆盖与循环适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善增益覆盖与循环的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E5%AF%92%E6%82%A0%E6%82%A0"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "增幅职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "增益覆盖与循环功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖增益覆盖与循环、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "寒悠悠",
+            "红宝石",
+            "星临者"
+          ],
+          "detail": "主攻开打前上场铺火，等队友的爆发可用再交增益。两名角色都要站场时，缩短寒悠悠的轮转时间。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "寒悠悠",
+            "忒拉拉",
+            "兰香子"
+          ],
+          "detail": "可换成忒拉拉（猛攻）、兰香子（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E5%AF%92%E6%82%A0%E6%82%A0"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "寒悠悠",
+          "heading": "实战轮转",
+          "body": "主攻开打前上场铺火，等队友的爆发可用再交增益。两名角色都要站场时，缩短寒悠悠的轮转时间。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "寒悠悠角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%AF%92%E6%82%A0%E6%82%A0"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "卡塔露": {
+      "subtitle": "地火续航",
+      "summary": "地火续航。按掉血情况交生存技能。地队用诺诺先削韧；火队则留寒悠悠铺火，让红宝石保持站场节奏。",
+      "weapons": [
+        {
+          "name": "峰折川断",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕治疗与生存决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        },
+        {
+          "name": "燃铁之响",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "攀高的幼崽",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        },
+        {
+          "name": "赋予职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决治疗与生存。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "行旅磨锋四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "卡塔露",
+            "佩佩",
+            "诺诺"
+          ],
+          "detail": "按掉血情况交生存技能。地队用诺诺先削韧；火队则留寒悠悠铺火，让红宝石保持站场节奏。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "卡塔露",
+            "红宝石",
+            "寒悠悠"
+          ],
+          "detail": "可换成红宝石（猛攻）、寒悠悠（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E5%8D%A1%E5%A1%94%E9%9C%B2"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "开战前确定保谁",
+          "body": "压力大时优先给主输出留生存窗口。"
+        },
+        {
+          "tag": "卡塔露",
+          "heading": "实战轮转",
+          "body": "按掉血情况交生存技能。地队用诺诺先削韧；火队则留寒悠悠铺火，让红宝石保持站场节奏。"
+        },
+        {
+          "tag": "循环",
+          "heading": "保留救场技能",
+          "body": "按照掉血量与敌方攻势补生存，不为了顺序交掉所有技能。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "卡塔露角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%8D%A1%E5%A1%94%E9%9C%B2"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/108005/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "莉莉": {
+      "subtitle": "低成本风辅",
+      "summary": "低成本风辅。先让莉莉的星决技命中，再用风奇波补印记。小玉队让第三位或奇波补光，别安排三人都抢输出时间。",
+      "weapons": [
+        {
+          "name": "云啸风吟",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕增益覆盖与循环决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        },
+        {
+          "name": "逐风惊岚",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "甜点时光",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        },
+        {
+          "name": "增幅职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "行旅磨锋四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "莉莉",
+            "涂山小玉",
+            "艾妮丝"
+          ],
+          "detail": "先让莉莉的星决技命中，再用风奇波补印记。小玉队让第三位或奇波补光，别安排三人都抢输出时间。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "莉莉",
+            "西芙莉雅",
+            "米砂"
+          ],
+          "detail": "可换成西芙莉雅（猛攻）、米砂（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E8%8E%89%E8%8E%89"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "莉莉",
+          "heading": "实战轮转",
+          "body": "先让莉莉的星决技命中，再用风奇波补印记。小玉队让第三位或奇波补光，别安排三人都抢输出时间。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "莉莉角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E8%8E%89%E8%8E%89"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/102001/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "米蒂": {
+      "subtitle": "雷队增益",
+      "summary": "雷队增益。在末音切入前补雷。带法兰塔时以架势条安排增益时机，尽量把增益留给击破后的主攻。",
+      "weapons": [
+        {
+          "name": "增益覆盖与循环适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善增益覆盖与循环的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E7%B1%B3%E8%92%82"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "增幅职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "增益覆盖与循环功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖增益覆盖与循环、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "米蒂",
+            "末音",
+            "星临者"
+          ],
+          "detail": "在末音切入前补雷。带法兰塔时以架势条安排增益时机，尽量把增益留给击破后的主攻。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "米蒂",
+            "末音",
+            "法兰塔"
+          ],
+          "detail": "可换成末音（猛攻）、法兰塔（破坏）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E7%B1%B3%E8%92%82"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "米蒂",
+          "heading": "实战轮转",
+          "body": "在末音切入前补雷。带法兰塔时以架势条安排增益时机，尽量把增益留给击破后的主攻。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "米蒂角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E7%B1%B3%E8%92%82"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "诺诺": {
+      "subtitle": "地队破韧",
+      "summary": "地队破韧。用诺诺先敲架势，让佩佩把星决技留到击破以后。第三人优先保证生存，有缺口再让奇波补印记。",
+      "weapons": [
+        {
+          "name": "架势破坏效率适配武器",
+          "tier": "选型优先",
+          "detail": "先按游戏内允许装备的武器类型挑选，优先能改善架势破坏效率的已养成武器。",
+          "url": "https://wiki.biligame.com/ap/%E8%AF%BA%E8%AF%BA"
+        },
+        {
+          "name": "高强化同类武器",
+          "tier": "开荒过渡",
+          "detail": "先用手中能装备且已强化的武器，通过技能循环和实战伤害确认是否值得换。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "破坏职业灵子",
+          "tier": "选型优先",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决架势破坏效率。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已培养的同职业灵子",
+          "tier": "开荒过渡",
+          "detail": "用手中已培养且能稳定触发的同职业灵子，优先投入主力的关键养成项。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "架势破坏效率功能四件",
+          "tier": "选型参考",
+          "detail": "优先挑本版本效果能覆盖架势破坏效率、而且角色有机会触发的套装。暂无足够依据指定唯一套装。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "诺诺",
+            "佩佩",
+            "卡塔露"
+          ],
+          "detail": "用诺诺先敲架势，让佩佩把星决技留到击破以后。第三人优先保证生存，有缺口再让奇波补印记。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "诺诺",
+            "佩佩",
+            "艾妮丝"
+          ],
+          "detail": "可换成佩佩（爆发）、艾妮丝（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E8%AF%BA%E8%AF%BA"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "进入削韧阶段",
+          "body": "让队友先补资源，再按关卡把削韧技能集中到同一目标。"
+        },
+        {
+          "tag": "诺诺",
+          "heading": "实战轮转",
+          "body": "用诺诺先敲架势，让佩佩把星决技留到击破以后。第三人优先保证生存，有缺口再让奇波补印记。"
+        },
+        {
+          "tag": "循环",
+          "heading": "破韧后交棒",
+          "body": "破韧后切主攻或爆发位；复起后重新削韧。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "诺诺角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E8%AF%BA%E8%AF%BA"
+        }
+      ],
+      "note": "公测资料有限，武器、灵子和装备列的是选型建议。配队为开荒试用方案。"
+    },
+    "芃芃": {
+      "subtitle": "火地支援",
+      "summary": "火地支援。火队在红宝石切入前交增益；地队先等诺诺压架势，再让佩佩利用同一窗口集中出手。",
+      "weapons": [
+        {
+          "name": "不熄的炎光",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕增益覆盖与循环决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        },
+        {
+          "name": "燃铁之响",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "功夫是这样的！",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        },
+        {
+          "name": "增幅职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "陷阵勇志四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "芃芃",
+            "红宝石",
+            "卡塔露"
+          ],
+          "detail": "火队在红宝石切入前交增益；地队先等诺诺压架势，再让佩佩利用同一窗口集中出手。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "芃芃",
+            "佩佩",
+            "诺诺"
+          ],
+          "detail": "可换成佩佩（爆发）、诺诺（破坏）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E8%8A%83%E8%8A%83"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "芃芃",
+          "heading": "实战轮转",
+          "body": "火队在红宝石切入前交增益；地队先等诺诺压架势，再让佩佩利用同一窗口集中出手。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "芃芃角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E8%8A%83%E8%8A%83"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/101007/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "忒拉拉": {
+      "subtitle": "开荒火主攻",
+      "summary": "开荒火主攻。寒悠悠先铺火，再让忒拉拉打主输出。练度不足时用卡塔露保生存，打完增益窗口再换人。",
+      "weapons": [
+        {
+          "name": "不熄的炎光",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕火属性伤害决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        },
+        {
+          "name": "燃铁之响",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        },
+        {
+          "name": "历战勇士之剑",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "狩猎姿态",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        },
+        {
+          "name": "猛攻职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决火属性伤害。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "长空协奏四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "忒拉拉",
+            "寒悠悠",
+            "兰香子"
+          ],
+          "detail": "寒悠悠先铺火，再让忒拉拉打主输出。练度不足时用卡塔露保生存，打完增益窗口再换人。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "忒拉拉",
+            "芃芃",
+            "卡塔露"
+          ],
+          "detail": "可换成芃芃（增幅）、卡塔露（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E5%BF%92%E6%8B%89%E6%8B%89"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "给主攻铺好对应印记",
+          "body": "让补印位和增益位先上场，避免让主攻提前消耗爆发技能。"
+        },
+        {
+          "tag": "忒拉拉",
+          "heading": "实战轮转",
+          "body": "寒悠悠先铺火，再让忒拉拉打主输出。练度不足时用卡塔露保生存，打完增益窗口再换人。"
+        },
+        {
+          "tag": "循环",
+          "heading": "回到补印位",
+          "body": "增益结束后切回辅助，重新补资源再进下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "忒拉拉角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E5%BF%92%E6%8B%89%E6%8B%89"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/108001/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "西芙莉雅": {
+      "subtitle": "远程风木输出",
+      "summary": "远程风木输出。远程保持能稳定命中的距离。风辅队先铺印记；带法兰塔时先等破韧，再切回西芙莉雅持续输出。",
+      "weapons": [
+        {
+          "name": "云啸风吟",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕风属性伤害决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        },
+        {
+          "name": "燃铁之响",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        },
+        {
+          "name": "历战勇士之剑",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "风语之愿",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        },
+        {
+          "name": "猛攻职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决风属性伤害。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "星月齐音四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        },
+        {
+          "name": "长空协奏四件",
+          "tier": "套装次选",
+          "detail": "三测中期方案所用套装，手中已有成套可先用。",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "主输出方案",
+          "tier": "优先试用",
+          "members": [
+            "西芙莉雅",
+            "莉莉",
+            "米砂"
+          ],
+          "detail": "远程保持能稳定命中的距离。风辅队先铺印记；带法兰塔时先等破韧，再切回西芙莉雅持续输出。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "西芙莉雅",
+            "法兰塔",
+            "艾妮丝"
+          ],
+          "detail": "可换成法兰塔（破坏）、艾妮丝（赋予）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E8%A5%BF%E8%8A%99%E8%8E%89%E9%9B%85%C2%B7%E6%99%A8%E9%A3%8E%C2%B7%E5%A1%94%E5%85%B0%E9%BB%9B%E6%9E%97"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "给主攻铺好对应印记",
+          "body": "让补印位和增益位先上场，避免让主攻提前消耗爆发技能。"
+        },
+        {
+          "tag": "西芙莉雅",
+          "heading": "实战轮转",
+          "body": "远程保持能稳定命中的距离。风辅队先铺印记；带法兰塔时先等破韧，再切回西芙莉雅持续输出。"
+        },
+        {
+          "tag": "循环",
+          "heading": "回到补印位",
+          "body": "增益结束后切回辅助，重新补资源再进下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "西芙莉雅角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E8%A5%BF%E8%8A%99%E8%8E%89%E9%9B%85%C2%B7%E6%99%A8%E9%A3%8E%C2%B7%E5%A1%94%E5%85%B0%E9%BB%9B%E6%9E%97"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/107001/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
+    },
+    "星临者": {
+      "subtitle": "通用开荒辅助",
+      "summary": "通用开荒辅助。开场先交全队增益，再切补印位。奇波跟随主攻缺的元素调整，小玉队可用风奇波补风。",
+      "weapons": [
+        {
+          "name": "潮汐圣典",
+          "tier": "后期参考",
+          "detail": "三测推荐配置的高阶武器。公测先核实当前武器类型与词条，再围绕增益覆盖与循环决定投入。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        },
+        {
+          "name": "逐风惊岚",
+          "tier": "中期备选",
+          "detail": "三测中期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        },
+        {
+          "name": "卓行先锋之匕",
+          "tier": "开荒过渡",
+          "detail": "三测初期配置里的可用武器。已经有成品时可优先用现有资源。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        }
+      ],
+      "spirits": [
+        {
+          "name": "星之意志",
+          "tier": "专属参考",
+          "detail": "三测角色适配页列出的专属灵子。投入前核对游戏内触发条件和职业限制。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        },
+        {
+          "name": "增幅职业灵子",
+          "tier": "通用替代",
+          "detail": "选择职业限制相符、且能在自己的出手顺序中触发的灵子；优先解决增益覆盖与循环。",
+          "url": "https://wiki.biligame.com/ap/%E7%81%B5%E5%AD%90%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "行旅磨锋四件",
+          "tier": "套装参考",
+          "detail": "三测后期配置所用套装。按当前版本套装触发条件与实际收益决定是否换装。",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        },
+        {
+          "name": "已强化散件",
+          "tier": "开荒过渡",
+          "detail": "还没有成套时先补关键属性和生存，优先使用现成散件；套装触发条件确认后再集中投入。",
+          "url": "https://wiki.biligame.com/ap/%E8%A3%85%E5%A4%87%E5%9B%BE%E9%89%B4"
+        }
+      ],
+      "teams": [
+        {
+          "name": "功能位方案",
+          "tier": "优先试用",
+          "members": [
+            "星临者",
+            "红宝石",
+            "寒悠悠"
+          ],
+          "detail": "开场先交全队增益，再切补印位。奇波跟随主攻缺的元素调整，小玉队可用风奇波补风。",
+          "url": "https://www.taptap.cn/moment/875383756343479576"
+        },
+        {
+          "name": "缺人时的替代队",
+          "tier": "替代",
+          "members": [
+            "星临者",
+            "涂山小玉",
+            "枫糖"
+          ],
+          "detail": "可换成涂山小玉（猛攻）、枫糖（增幅）。按实际关卡补齐生存和主攻缺少的印记，主攻的技能留到增益或击破窗口。",
+          "url": "https://wiki.biligame.com/ap/%E6%98%9F%E4%B8%B4%E8%80%85"
+        }
+      ],
+      "steps": [
+        {
+          "tag": "准备",
+          "heading": "确认队友技能已就绪",
+          "body": "增益提前太久容易过期，先确认主攻能接上。"
+        },
+        {
+          "tag": "星临者",
+          "heading": "实战轮转",
+          "body": "开场先交全队增益，再切补印位。奇波跟随主攻缺的元素调整，小玉队可用风奇波补风。"
+        },
+        {
+          "tag": "循环",
+          "heading": "下一轮续增益",
+          "body": "主攻打完后补技能资源和印记，再开始下一轮。"
+        }
+      ],
+      "sources": [
+        {
+          "label": "星临者角色资料 · BWIKI",
+          "url": "https://wiki.biligame.com/ap/%E6%98%9F%E4%B8%B4%E8%80%85"
+        },
+        {
+          "label": "角色阶段配装 · CBT3 Wiki",
+          "url": "https://ap-cbt3.csxylic.com/hero/199001/recommend/"
+        }
+      ],
+      "note": "具名配装来自三测资料，阵容为开服参考；强度、词条和替代选择请以当前客户端及实战为准。"
     }
   }
 }

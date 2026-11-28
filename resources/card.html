@@ -177,6 +177,7 @@
       border-radius: 5px;
     }
     .gear-visual img { width: 100%; height: 100%; object-fit: contain; }
+    .gear-visual span { display: grid; height: 100%; place-items: center; color: #ffdec8; font-weight: bold; }
     .gear-item h3, .team-member h3 { margin: 3px 0; font-size: 23px; }
     .gear-item p, .team-member p { color: #c7ddd5; font-size: 16px; }
     .gear-item small, .team-member small { color: #ffd2bc; font-size: 15px; font-weight: bold; }
@@ -239,12 +240,15 @@
         <div class="gear-grid">
           {{each build.gear item}}
           <article class="gear-item">
-            <div class="gear-visual"><img src="{{item.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+            <div class="gear-visual">
+              {{if item.image}}<img src="{{item.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
+              {{else}}<span>{{item.label}}</span>{{/if}}
+            </div>
             <div><small>{{item.label}} · 推荐</small><h3>{{item.name}}</h3><p>过渡：{{item.alternative}}</p></div>
           </article>
           {{/each}}
         </div>
-        <p class="build-note">{{build.gearNote}}</p>
+        {{if build.gearNote}}<p class="build-note">{{build.gearNote}}</p>{{/if}}
       </section>
       <section class="build-section">
         <h2>配队推荐</h2>
@@ -270,11 +274,11 @@
       <section class="build-section">
         <h2>养成备选</h2>
         <div class="rotation">
-          {{each options.weapons item}}{{if item.tier === '次选'}}
-          <article><strong>武器次选</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
+          {{each options.weapons item index}}{{if index > 0}}
+          <article><strong>武器{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
           {{/if}}{{/each}}
-          {{each options.spirits item}}{{if item.tier === '已有可用'}}
-          <article><strong>灵子备选</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
+          {{each options.spirits item index}}{{if index > 0}}
+          <article><strong>灵子{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
           {{/if}}{{/each}}
           {{each options.equipment item}}
           <article><strong>{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>

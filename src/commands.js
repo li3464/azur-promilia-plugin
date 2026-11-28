@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
 const { builds } = JSON.parse(readFileSync(new URL('../data/wiki.json', import.meta.url), 'utf8'))
+const charactersByName = new Map(characters.map(character => [character.name, character]))
 const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
 const guidePage = wiki + encodeURIComponent('攻略')
@@ -26,6 +27,26 @@ const helpEntries = [
   { title: '插件更新 · 机器人主人', command: '#星原更新' }
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
+
+function buildGuide (character, options) {
+  return {
+    subtitle: options.subtitle,
+    overview: options.summary,
+    gear: [['武器', options.weapons], ['灵子', options.spirits]].map(([label, items]) => ({
+      label,
+      name: items[0].name,
+      alternative: items[1].name,
+      image: items[0].image
+    })),
+    team: options.teams[0].members.map(name => {
+      const member = charactersByName.get(name)
+      return { name, role: member.role, detail: member.elements.join(' / '), lead: name === character.name, image: member.portrait }
+    }),
+    teamNote: options.teams[0].detail,
+    steps: options.steps,
+    sourceLabel: options.note
+  }
+}
 
 function createCard (kind, heading, details) {
   // Miao-Yunzai's file URL treats percent signs in screenshot filenames as escapes.
@@ -80,12 +101,13 @@ export function replyToCommand (message) {
   }
 
   if (action === '攻略') {
-    if (character.guideCard) {
+    const options = builds[character.name]
+    if (options) {
       return {
         card: createCard('guide', character.name, {
           character,
-          build: character.guideCard,
-          options: builds[character.name]
+          build: character.guideCard || buildGuide(character, options),
+          options
         })
       }
     }
@@ -102,7 +124,7 @@ export function replyToCommand (message) {
     }
   }
 
-  const link = wiki + encodeURIComponent(character.name)
+  const link = character.profileUrl || wiki + encodeURIComponent(character.name)
   return {
     text: [
       `${character.name}｜${character.rarity} 星`,

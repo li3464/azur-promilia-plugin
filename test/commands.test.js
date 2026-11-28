@@ -28,8 +28,29 @@ test('图鉴支持别名和错字，小玉攻略直接出图', () => {
   assert.equal(guide.card.build.steps.length, 3)
   assert.equal(guide.link, undefined)
   assert.equal(guide.text, undefined)
-  assert.equal(decodeURIComponent(replyToCommand('#星原寒悠悠攻略').link), 'https://wiki.biligame.com/ap/寒悠悠一图流')
+  assert.equal(replyToCommand('#星原寒悠悠攻略').card.kind, 'guide')
   assert.match(replyToCommand('#星原陌生角色攻略').text, /暂未收录/)
+})
+
+test('22 名国服首发可玩角色都有独立图片攻略和替代方案', () => {
+  const launchRoster = [
+    '涂山小玉', '阿比', '法兰塔', '红宝石', '姬瑟贝露', '兰香子', '璐璐卡', '米砂',
+    '末音', '佩佩', '夏儿', '艾妮丝', '枫糖', '寒悠悠', '卡塔露', '莉莉', '米蒂',
+    '诺诺', '芃芃', '忒拉拉', '西芙莉雅', '星临者'
+  ]
+  for (const name of launchRoster) {
+    const reply = replyToCommand(`#星原${name}攻略`)
+    assert.equal(reply.card.heading, name)
+    assert.equal(reply.card.build.steps.length, 3)
+    for (const category of ['weapons', 'spirits', 'equipment', 'teams']) {
+      assert.ok(reply.card.options[category].length >= 2, `${name}: ${category}`)
+    }
+    for (const team of reply.card.options.teams) {
+      assert.ok(team.members.every(member => launchRoster.includes(member)), `${name}: ${team.name}`)
+    }
+    assert.equal(reply.link, undefined)
+  }
+  assert.match(replyToCommand('#星原源千代攻略').text, /暂未收录/)
 })
 
 test('小玉攻略渲染失败时不发送消息', async () => {

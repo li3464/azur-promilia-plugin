@@ -38,11 +38,6 @@ async function start () {
   let filter = 'all'
   let query = ''
   if (featured.portrait) $('hero-portrait').src = featured.portrait
-  $('source-list').replaceChildren(...wiki.sources.map(source => {
-    const row = element('li')
-    row.append(sourceLink(source.url, source.label))
-    return row
-  }))
   const matches = (...values) => values.flat().some(value => value.toLowerCase().includes(query))
 
   function render () {
@@ -75,11 +70,19 @@ async function start () {
     const searchBuild = query && matches(selected.name, selected.aliases)
     $('equipment-character').textContent = selected.name
     $('team-character').textContent = selected.name
+    $('rotation-character').textContent = selected.name
     $('build-summary').textContent = build?.summary || '这个角色的详细配装还在整理。'
     $('build-note').textContent = build?.note || '攻略随游戏版本变化，请以客户端显示为准。'
+    const sources = [...(build?.sources || []), ...wiki.sources]
+    $('source-list').replaceChildren(...sources.map(source => {
+      const row = element('li')
+      row.append(sourceLink(source.url, source.label))
+      return row
+    }))
     $('filters').hidden = !build
     $('equipment-list').replaceChildren()
     $('team-list').replaceChildren()
+    $('rotation-list').replaceChildren()
 
     if (build) {
       for (const [key, title] of Object.entries(categories)) {
@@ -94,10 +97,16 @@ async function start () {
       }
       const teams = build.teams.filter(team => searchBuild || matches(team.name, team.tier, team.members, team.detail))
       $('team-list').append(...teams.map(team => itemCard(team, true)))
+      for (const step of (build.steps || selected.guideCard?.steps || []).filter(step => searchBuild || matches(step.tag, step.heading, step.body))) {
+        const article = element('article')
+        article.append(element('p', step.tag, 'tier'), element('h3', step.heading, 'item-name'), element('p', step.body, 'detail'))
+        $('rotation-list').append(article)
+      }
     }
 
     if (!$('equipment-list').childElementCount) $('equipment-list').append(element('p', '暂无匹配配装。', 'empty'))
     if (!$('team-list').childElementCount) $('team-list').append(element('p', '暂无匹配配队。', 'empty'))
+    if (!$('rotation-list').childElementCount) $('rotation-list').append(element('p', '暂无匹配步骤。', 'empty'))
   }
 
   $('filters').addEventListener('click', event => {
