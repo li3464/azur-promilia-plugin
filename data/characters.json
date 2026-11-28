@@ -15,21 +15,7 @@
     "guideCard": {
       "subtitle": "风光超限 · 站场主攻",
       "overview": "靠队友补光印记，让小玉在增益覆盖内打完星决技和强化重击。队伍搭起来后，优先练顺出手循环。",
-      "gear": [
-        {
-          "label": "双刀",
-          "name": "云啸风吟",
-          "alternative": "逐风惊岚",
-          "image": "https://patchwiki.biligame.com/images/ap/1/1b/5fwi83c2exns3r9sh4l8a8k2f8yu5mo.png"
-        },
-        {
-          "label": "灵子",
-          "name": "花之舞",
-          "alternative": "折纸寄情",
-          "image": "https://patchwiki.biligame.com/images/ap/a/a9/mp58sf3sei8h1pivztwtu1bs4p57ao6.png"
-        }
-      ],
-      "gearNote": "开荒装备可先凑紫色长空协奏。图中展示的是过渡武器与灵子。",
+      "gearNote": "开荒可以先凑紫色长空协奏，再按手头资源替换武器和灵子。",
       "team": [
         {
           "name": "涂山小玉",

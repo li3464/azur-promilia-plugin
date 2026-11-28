@@ -1,5 +1,65 @@
 {
+  "icons": {
+    "暗中观察": "https://patchwiki.biligame.com/images/ap/thumb/3/3f/sp8i7xyy3ejxmgjk5r242u69qxykxnw.png/80px-Tex_icon_soulessenceb_107002_132.png",
+    "昂扬巡礼四件": "https://patchwiki.biligame.com/images/ap/thumb/b/b4/0eqfh99cb1i6ge1j3hwlpuku33nzwdh.png/100px-Tex_icon_equipment_item_angyangxunli_armor_4_1.png",
+    "不熄的炎光": "https://patchwiki.biligame.com/images/ap/thumb/c/c7/nnxmi1pr9j667cdh3rtzn7zmsx5umju.png/100px-Tex_icon_equipment_item_weapon_4_9.png",
+    "藏锋破势四件": "https://patchwiki.biligame.com/images/ap/thumb/d/d5/tjaenwa0kxp0jud8behm2wrq6ux6qod.png/100px-Tex_icon_equipment_item_cangfengposhi_earring_4_3.png",
+    "潮汐圣典": "https://patchwiki.biligame.com/images/ap/thumb/4/4c/aqonlri3619rsntwuy5cuc2gc82g8nt.png/100px-Tex_icon_equipment_item_weapon_4_14.png",
+    "承启黎明": "https://patchwiki.biligame.com/images/ap/thumb/8/85/dkr1g90nku8wkseuwr6uf9zttdloau6.png/100px-Tex_icon_equipment_item_weapon_3_1.png",
+    "厨房的秘密": "https://patchwiki.biligame.com/images/ap/thumb/3/3b/q7vwcbb25khmkmlktxtd45fl5cvtcnq.png/80px-Tex_icon_soulessenceb_109001_037.png",
+    "恶作剧前奏": "https://patchwiki.biligame.com/images/ap/thumb/6/6d/222fjkr6l76kzvn0eb2wsdkd14hnuo9.png/80px-Tex_icon_soulessenceb_103002_155.png",
+    "风语之愿": "https://patchwiki.biligame.com/images/ap/thumb/0/04/oxfh3jpmj03k03wmnuc66l9x47b2q8s.png/80px-Tex_icon_soulessenceb_107001_084.png",
+    "峰折川断": "https://patchwiki.biligame.com/images/ap/thumb/8/85/b34s3o592ivuirvfmq44v7npl6tudn7.png/100px-Tex_icon_equipment_item_weapon_4_4.png",
+    "功夫是这样的！": "https://patchwiki.biligame.com/images/ap/thumb/f/f1/0ptywl0pmbv17wb3t5wck9yv8r3xqct.png/80px-Tex_icon_soulessenceb_101007_011.png",
+    "古木之谕": "https://patchwiki.biligame.com/images/ap/thumb/2/2a/odwlxj8fo9brjt96znt2ts0f7gvfj6k.png/100px-Tex_icon_equipment_item_weapon_4_12.png",
+    "花之舞": "https://patchwiki.biligame.com/images/ap/thumb/2/24/sjb4l11gpbp73em7zagkp6koex2kp44.png/80px-Tex_icon_soulessenceb_101010_122.png",
+    "辉光裂痕": "https://patchwiki.biligame.com/images/ap/thumb/0/0f/hojf0urhvvohkqxi6qij9ctajpuvbfu.png/100px-Tex_icon_equipment_item_weapon_4_13.png",
+    "精打细算": "https://patchwiki.biligame.com/images/ap/thumb/5/5b/jpf7f55b8l2cbxh15mbeqtkcuxxl1mi.png/80px-Tex_icon_soulessenceb_101008_248.png",
+    "旷野烈阳": "https://patchwiki.biligame.com/images/ap/thumb/a/a5/nltle034p90wjtcuvqrs988lxa7jbpc.png/100px-Tex_icon_equipment_item_weapon_4_3.png",
+    "来者何人": "https://patchwiki.biligame.com/images/ap/thumb/5/50/bgydl74ybsaykmhb8wxw4edashalhcn.png/80px-Tex_icon_soulessenceb_101014_120.png",
+    "雷殛": "https://patchwiki.biligame.com/images/ap/thumb/3/36/gfymkpakittr9exki1lu7r14mc23bo3.png/100px-Tex_icon_equipment_item_weapon_4_7.png",
+    "历战勇士散件": "https://patchwiki.biligame.com/images/ap/thumb/3/3d/kx7dkly6j6swizzgyyjryzzg54k0tlb.png/100px-Tex_icon_equipment_item_suit5_4.png",
+    "历战勇士之剑": "https://patchwiki.biligame.com/images/ap/thumb/9/97/94lox7i95c9xk5s1ewq81xz18igmmn5.png/100px-Tex_icon_equipment_item_suit5_1.png",
+    "裂空之击": "https://patchwiki.biligame.com/images/ap/thumb/d/df/7zp1ew6tdx9wwqw49e5r4fe48bin112.png/100px-Tex_icon_equipment_item_weapon_3_7.png",
+    "猛攻对决": "https://patchwiki.biligame.com/images/ap/thumb/9/92/1on7pkcfcrr1xa0836vxmwqsgtqy8y2.png/80px-Tex_icon_soulessenceb_1_239.png",
+    "攀高的幼崽": "https://patchwiki.biligame.com/images/ap/thumb/9/95/sncjnr0jv0futglcskqnathhj7d132k.png/80px-Tex_icon_soulessenceb_108005_170.png",
+    "燃铁之响": "https://patchwiki.biligame.com/images/ap/thumb/3/3b/gyf6j22xu9z8plmoidgh24tynwwzxsl.png/100px-Tex_icon_equipment_item_weapon_3_3.png",
+    "深庭箴言": "https://patchwiki.biligame.com/images/ap/thumb/4/4a/6j2zf26hl95by65727gmvjxyhlqrli8.png/100px-Tex_icon_equipment_item_weapon_3_12.png",
+    "狩猎姿态": "https://patchwiki.biligame.com/images/ap/thumb/7/79/ly6rmhzqtw69x7ti2chrvb7vmssavzc.png/80px-Tex_icon_soulessenceb_108001_044.png",
+    "霜雪万年": "https://patchwiki.biligame.com/images/ap/thumb/8/89/n9rppxvapv57pgawuqvjpz3bzmz6q65.png/100px-Tex_icon_equipment_item_weapon_4_10.png",
+    "甜点时光": "https://patchwiki.biligame.com/images/ap/thumb/0/0a/f36kli499us4xuz4xqzgmi44iomcsx0.png/80px-Tex_icon_soulessenceb_102001_095.png",
+    "未来之星": "https://patchwiki.biligame.com/images/ap/thumb/0/0a/cwsfp5v01lcx4jyswsasv78e3aulise.png/80px-Tex_icon_soulessenceb_199008_200.png",
+    "雾追者": "https://tlnd.cc/blog/azure-promilia/dosan-sook/weapon-2.webp",
+    "陷阵勇志四件": "https://patchwiki.biligame.com/images/ap/thumb/2/2c/7agphmd3ux74s947kv4gfkoxd8l1742.png/100px-Tex_icon_equipment_item_xianzhenzhiyong_armor_4_1.png",
+    "新生": "https://patchwiki.biligame.com/images/ap/thumb/e/eb/ltzzn649gxfvgfrd757t9cvxlapine3.png/80px-Tex_icon_soulessenceb_107002_146.png",
+    "星晚的追忆": "https://patchwiki.biligame.com/images/ap/thumb/1/14/dlhip9mz3zw9w4tzo28lyiwjgvtd4o2.png/80px-Tex_icon_soulessenceb_109001_078.png",
+    "星月齐音四件": "https://patchwiki.biligame.com/images/ap/thumb/0/08/cdu145nn3mtzw29vufv0vyg7c78pjx8.png/100px-Tex_icon_equipment_item_xingyueqiyin_armor_4_1.png",
+    "星之意志": "https://patchwiki.biligame.com/images/ap/thumb/3/3a/c8qfm2ogby5zhzqq2y876169o5aaqy3.png/80px-Tex_icon_soulessenceb_199001_253.png",
+    "行旅磨锋四件": "https://patchwiki.biligame.com/images/ap/thumb/d/d6/dmo73bnk8ark5zfmg3efmqzwwsp5b1d.png/100px-Tex_icon_equipment_item_xinglvmofeng_armor_4_1.png",
+    "修行中": "https://patchwiki.biligame.com/images/ap/thumb/2/20/oji1xae62utwpls10tty2icb6l2uxdx.png/80px-Tex_icon_soulessenceb_101008_021.png",
+    "一梦千约": "https://patchwiki.biligame.com/images/ap/thumb/2/26/627jcxry4jmy1a79apetucv64zvl73x.png/80px-Tex_icon_soulessenceb_101014_083.png",
+    "愈伤的慈悲四件": "https://patchwiki.biligame.com/images/ap/thumb/3/3f/su81uko6br2jxtqiy6yxxds3mu84dvg.png/100px-Tex_icon_equipment_item_yushangdecibei_armor_4_1.png",
+    "月下秘仪": "https://patchwiki.biligame.com/images/ap/thumb/d/d1/khr672kq23r83s9dj2kdktvchswk512.png/80px-Tex_icon_soulessenceb_103002_154.png",
+    "云啸风吟": "https://patchwiki.biligame.com/images/ap/thumb/6/68/1v4m5qra3wgaym86z9uid3mjtzvr3yi.png/100px-Tex_icon_equipment_item_weapon_4_8.png",
+    "长空协奏两件＋现有散件": "https://patchwiki.biligame.com/images/ap/thumb/7/7f/9wm232nqcqqj5fuv73pi05l9uzck5lh.png/100px-Tex_icon_equipment_item_changkongxiezou_earring_4_3.png",
+    "长空协奏四件": "https://patchwiki.biligame.com/images/ap/thumb/7/7f/9wm232nqcqqj5fuv73pi05l9uzck5lh.png/100px-Tex_icon_equipment_item_changkongxiezou_earring_4_3.png",
+    "折纸寄情": "https://patchwiki.biligame.com/images/ap/thumb/8/84/ls13tmo3pv74gx9tip2k172poz3g6jw.png/80px-Tex_icon_soulessenceb_101010_121.png",
+    "逐风惊岚": "https://patchwiki.biligame.com/images/ap/thumb/1/1b/5fwi83c2exns3r9sh4l8a8k2f8yu5mo.png/100px-Tex_icon_equipment_item_weapon_3_8.png",
+    "卓行先锋之匕": "https://patchwiki.biligame.com/images/ap/thumb/b/b1/ftqix240svopeyucn81yjdq2vve6ghw.png/100px-Tex_icon_equipment_item_suit5_8.png"
+  },
   "sources": [
+    {
+      "label": "雾追者图标 · 涂山小玉配置资料",
+      "url": "https://tlnd.cc/blog/zh/azure-promilia/dosan-sook"
+    },
+    {
+      "label": "游戏装备与图标 · 蓝色星原 BWIKI",
+      "url": "https://wiki.biligame.com/ap/装备图鉴"
+    },
+    {
+      "label": "游戏灵子与图标 · 蓝色星原 BWIKI",
+      "url": "https://wiki.biligame.com/ap/灵子图鉴"
+    },
     {
       "label": "国服公测常驻名单 · 官方公示",
       "url": "https://azurpromilia.manjuu.com/home/news/detail/912772234182004736"

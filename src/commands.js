@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url'
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
-const { builds } = JSON.parse(readFileSync(new URL('../data/wiki.json', import.meta.url), 'utf8'))
+const { builds, icons = {} } = JSON.parse(readFileSync(new URL('../data/wiki.json', import.meta.url), 'utf8'))
 const charactersByName = new Map(characters.map(character => [character.name, character]))
+const equipmentCategories = { weapons: '武器', spirits: '灵子', equipment: '装备' }
 const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
 const guidePage = wiki + encodeURIComponent('攻略')
@@ -28,20 +29,18 @@ const helpEntries = [
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
 
+function teamMembers (team, character) {
+  return team.members.map(name => {
+    const member = charactersByName.get(name)
+    return { name, role: member.role, detail: member.elements.join(' / '), lead: name === character.name, image: member.portrait }
+  })
+}
+
 function buildGuide (character, options) {
   return {
     subtitle: options.subtitle,
     overview: options.summary,
-    gear: [['武器', options.weapons], ['灵子', options.spirits]].map(([label, items]) => ({
-      label,
-      name: items[0].name,
-      alternative: items[1].name,
-      image: items[0].image
-    })),
-    team: options.teams[0].members.map(name => {
-      const member = charactersByName.get(name)
-      return { name, role: member.role, detail: member.elements.join(' / '), lead: name === character.name, image: member.portrait }
-    }),
+    team: teamMembers(options.teams[0], character),
     teamNote: options.teams[0].detail,
     steps: options.steps,
     sourceLabel: options.note
@@ -107,7 +106,16 @@ export function replyToCommand (message) {
         card: createCard('guide', character.name, {
           character,
           build: character.guideCard || buildGuide(character, options),
-          options
+          options,
+          equipmentGroups: Object.entries(equipmentCategories).map(([key, label]) => ({
+            key,
+            label,
+            items: options[key].map(item => ({ ...item, image: icons[item.name] }))
+          })),
+          alternateTeams: options.teams.slice(1).map(team => ({
+            ...team,
+            portraits: teamMembers(team, character)
+          }))
         })
       }
     }

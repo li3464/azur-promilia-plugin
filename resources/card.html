@@ -161,8 +161,9 @@
       flex: 1;
       background: linear-gradient(90deg, #d1a78a, #d1a78a12);
     }
-    .gear-grid, .team-grid { display: grid; gap: 11px; }
-    .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gear-list, .team-grid { display: grid; gap: 11px; }
+    .gear-list + .gear-list { margin-top: 15px; }
+    .gear-list > h3 { font-size: 21px; margin: 0; color: #ffdcc7; }
     .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .gear-item, .team-member {
       overflow: hidden;
@@ -170,13 +171,14 @@
       border-radius: 8px;
       background: #233b3f;
     }
-    .gear-item { display: grid; grid-template-columns: 95px 1fr; align-items: center; padding: 12px; gap: 10px; }
+    .gear-item { display: grid; grid-template-columns: 68px 1fr; align-items: center; padding: 9px 12px; gap: 12px; }
     .gear-visual {
-      height: 86px;
+      position: relative;
+      height: 64px;
       background: radial-gradient(circle, #b18f8f, #37464d);
       border-radius: 5px;
     }
-    .gear-visual img { width: 100%; height: 100%; object-fit: contain; }
+    .gear-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #384d56; }
     .gear-visual span { display: grid; height: 100%; place-items: center; color: #ffdec8; font-weight: bold; }
     .gear-item h3, .team-member h3 { margin: 3px 0; font-size: 23px; }
     .gear-item p, .team-member p { color: #c7ddd5; font-size: 16px; }
@@ -212,6 +214,9 @@
     .rotation strong { color: #fbd8c2; border-right: 1px solid #c19b88; font-size: 18px; padding-right: 8px; }
     .rotation h3 { margin: 0 0 4px; font-size: 21px; }
     .rotation p { color: #d2e4df; font-size: 17px; line-height: 1.45; }
+    .alternate-team + .alternate-team { margin-top: 18px; }
+    .alternate-team h3 { margin: 0 0 8px; font-size: 20px; }
+    .alternate-team .team-member { min-height: 147px; }
     .build footer { color: #b5c8be; line-height: 1.55; }
   </style>
 </head>
@@ -237,17 +242,20 @@
       <p class="build-intro">{{build.overview}}</p>
       <section class="build-section">
         <h2>战前配装</h2>
-        <div class="gear-grid">
-          {{each build.gear item}}
+        {{each equipmentGroups group}}
+        <div class="gear-list">
+          <h3>{{group.label}}</h3>
+          {{each group.items item}}
           <article class="gear-item">
             <div class="gear-visual">
-              {{if item.image}}<img src="{{item.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">
-              {{else}}<span>{{item.label}}</span>{{/if}}
+              <span>{{group.label}}</span>
+              {{if item.image}}<img src="{{item.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">{{/if}}
             </div>
-            <div><small>{{item.label}} · 推荐</small><h3>{{item.name}}</h3><p>过渡：{{item.alternative}}</p></div>
+            <div><small>{{item.tier}}</small><h3>{{item.name}}</h3><p>{{item.detail}}</p></div>
           </article>
           {{/each}}
         </div>
+        {{/each}}
         {{if build.gearNote}}<p class="build-note">{{build.gearNote}}</p>{{/if}}
       </section>
       <section class="build-section">
@@ -270,30 +278,23 @@
           {{/each}}
         </div>
       </section>
-      {{if options}}
-      <section class="build-section">
-        <h2>养成备选</h2>
-        <div class="rotation">
-          {{each options.weapons item index}}{{if index > 0}}
-          <article><strong>武器{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
-          {{/if}}{{/each}}
-          {{each options.spirits item index}}{{if index > 0}}
-          <article><strong>灵子{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
-          {{/if}}{{/each}}
-          {{each options.equipment item}}
-          <article><strong>{{item.tier}}</strong><div><h3>{{item.name}}</h3><p>{{item.detail}}</p></div></article>
-          {{/each}}
-        </div>
-      </section>
       <section class="build-section">
         <h2>替代配队</h2>
-        <div class="rotation">
-          {{each options.teams team index}}{{if index > 0}}
-          <article><strong>{{team.tier}}</strong><div><h3>{{team.members.join(' · ')}}</h3><p>{{team.detail}}</p></div></article>
-          {{/if}}{{/each}}
+        {{each alternateTeams team}}
+        <div class="alternate-team">
+          <h3>{{team.name}} · {{team.tier}}</h3>
+          <div class="team-grid">
+            {{each team.portraits member}}
+            <article class="team-member {{if member.lead}}lead{{/if}}">
+              {{if member.image}}<img src="{{member.image}}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">{{/if}}
+              <div><small>{{member.role}}</small><h3>{{member.name}}</h3><p>{{member.detail}}</p></div>
+            </article>
+            {{/each}}
+          </div>
+          <p class="build-note">{{team.detail}}</p>
         </div>
+        {{/each}}
       </section>
-      {{/if}}
       <footer>{{build.sourceLabel}}<br>立绘与图标来源：蓝色星原 BWIKI</footer>
     </div>
     {{else}}
