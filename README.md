@@ -16,11 +16,7 @@ git clone --depth=1 https://github.com/li3464/azur-promilia-plugin.git plugins/a
 
 ### 更新插件
 
-在 Miao-Yunzai 根目录执行以下命令，然后重启机器人：
-
-```bash
-git -C plugins/azur-promilia-plugin pull --ff-only
-```
+Git 安装的版本由机器人主人在群聊发送 `#星原更新` 即可拉取新版。收到更新成功的回复后，重启 Miao-Yunzai 以加载新版。
 
 ### 手动安装
 
@@ -34,6 +30,7 @@ git -C plugins/azur-promilia-plugin pull --ff-only
 | `#星原角色列表` | 查看已收录角色 |
 | `#星原涂山小玉图鉴` | 查看角色摘要及资料页 |
 | `#星原小玉攻略` | 获取角色攻略链接 |
+| `#星原更新` | 拉取插件更新（仅群聊中的机器人主人） |
 
 可省略 `#`，也可以在「星原」后或角色名后加空格。所有指令都使用「星原」，便于与其他插件共存。
 
@@ -42,7 +39,3 @@ git -C plugins/azur-promilia-plugin pull --ff-only
 角色与别名维护在 `data/characters.json`。每条记录包含角色名、别名、星级、元素和职业。`guide` 填写 BWIKI 攻略页的页面名，暂无专属攻略时可以省略。更新文件后重启机器人加载。角色未收录时，机器人会回复说明并提供完整图鉴入口。
 
 角色资料以[蓝色星原 BWIKI 角色图鉴](https://wiki.biligame.com/ap/角色图鉴)为来源，攻略可能基于旧版本。
-
-## 本地检查
-
-在仓库根目录执行 `npm test`。
