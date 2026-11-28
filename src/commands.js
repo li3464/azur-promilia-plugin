@@ -47,7 +47,8 @@ export async function handleQuery (event) {
     }
   }
 
-  await event.reply(image ? (reply.link ? [image, '\n' + reply.link] : image) : reply.text)
+  if (image) await event.reply(reply.link ? [image, '\n' + reply.link] : image)
+  else if (reply.text) await event.reply(reply.text)
   return true
 }
 
@@ -81,8 +82,6 @@ export function replyToCommand (message) {
     if (character.guideCard) {
       const { subtitle, sections, sourceLabel } = character.guideCard
       return {
-        text: [`${character.name}｜${subtitle}`,
-          ...sections.map(section => `${section.heading}：${section.body}`), sourceLabel].join('\n'),
         card: createCard('guide', character.name, { character, subtitle, sections, sourceLabel })
       }
     }

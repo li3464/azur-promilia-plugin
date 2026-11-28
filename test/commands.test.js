@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { commands, replyToCommand } from '../src/commands.js'
+import { commands, handleQuery, replyToCommand } from '../src/commands.js'
 
 test('星原专属命令可带 #，不匹配原神或旧插件的命令', () => {
   for (const message of ['#星原帮助', '星原帮助', '#星原 涂山小玉 图鉴', '#星原角色列表']) {
@@ -25,7 +25,18 @@ test('图鉴支持别名和错字，小玉攻略直接出图', () => {
   assert.equal(guide.card.kind, 'guide')
   assert.deepEqual(guide.card.sections.map(section => section.heading), ['推荐阵容', '出手顺序', '过渡配装'])
   assert.equal(guide.link, undefined)
-  assert.doesNotMatch(guide.text, /https?:/)
+  assert.equal(guide.text, undefined)
   assert.equal(decodeURIComponent(replyToCommand('#星原寒悠悠攻略').link), 'https://wiki.biligame.com/ap/寒悠悠一图流')
   assert.match(replyToCommand('#星原陌生角色攻略').text, /暂未收录/)
+})
+
+test('小玉攻略渲染失败时不发送消息', async () => {
+  const replies = []
+  const event = {
+    msg: '#星原涂山小玉攻略',
+    runtime: { render: async () => false },
+    reply: async message => replies.push(message)
+  }
+  assert.equal(await handleQuery(event), true)
+  assert.deepEqual(replies, [])
 })
