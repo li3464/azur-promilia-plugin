@@ -302,6 +302,7 @@
       <span>蓝色星原：旅谣</span>
       {{if kind === 'help'}}<span>帮助</span>
       {{else if kind === 'roster'}}<span>角色列表</span>
+      {{else if kind === 'panel'}}<span>角色面板</span>
       {{else if kind === 'guide'}}<span>角色攻略</span>
       {{else}}<span>角色图鉴</span>{{/if}}
     </header>
@@ -344,6 +345,7 @@
     </div>
     {{else}}
     <h1 class="section-title">{{heading}}</h1>
+    {{if kind === 'panel'}}<p class="note">{{note}}</p>{{/if}}
     <div class="grid">
       {{each entries entry}}
       <article class="tile">
@@ -353,7 +355,7 @@
       {{/each}}
     </div>
     {{/if}}
-    {{if kind !== 'help'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
+    {{if kind !== 'help' && kind !== 'panel'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
     {{/if}}
   </main>
 </body>

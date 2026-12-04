@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validUid, validateProfile } from '../panel-service/protocol.js'
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
@@ -26,6 +27,7 @@ const helpEntries = [
   { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
   { title: '角色攻略', command: '#星原小玉攻略' },
   { title: '绑定游戏 UID', command: '#星原绑定UID 123456789' },
+  { title: '查询角色面板', command: '#星原小玉面板' },
   { title: '插件更新 · 机器人主人', command: '#星原更新' }
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
@@ -68,18 +70,53 @@ async function accountReply (event) {
   try {
     if (bind) {
       const uid = bind[1].trim()
-      if (!/^[0-9]{4,20}$/.test(uid)) return { text: '请发送 #星原绑定UID 后加游戏里的数字 UID。' }
+      if (!validUid(uid)) return { text: '请发送 #星原绑定UID 后加游戏里的数字 UID。' }
       await redis.hSet(key, 'uid', uid)
       return { text: '已绑定星原 UID ' + uid + '。' }
     }
     if (unbind) {
       await redis.del(key)
-      return { text: '已解除绑定，并清除你录入的面板。' }
+      return { text: '已解除绑定。' }
     }
 
     const uid = await redis.hGet(key, 'uid')
     if (!uid) return { text: '请先发送 #星原绑定UID 你的游戏UID。' }
-    return { text: '已绑定星原 UID。当前暂无可用的自动角色面板数据源。' }
+    const { AZUR_PANEL_URL, AZUR_PANEL_READ_TOKEN } = process.env
+    if (!AZUR_PANEL_URL || !AZUR_PANEL_READ_TOKEN) return { text: '这台机器人还没有配置星原面板服务。' }
+    const base = new URL(AZUR_PANEL_URL)
+    if (base.username || base.password || (base.protocol !== 'https:' &&
+        !(base.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)))) {
+      return { text: '面板服务地址配置有误。' }
+    }
+    if (!validUid(uid)) return { text: '绑定的 UID 无效，请重新绑定。' }
+    const url = new URL('/v1/profiles/' + uid, base)
+    const response = await fetch(url, {
+      headers: { authorization: 'Bearer ' + AZUR_PANEL_READ_TOKEN },
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000)
+    })
+    if (response.status === 404) return { text: '这个 UID 暂无已同步的角色面板。' }
+    if (!response.ok) return { text: '星原面板服务暂时不可用。' }
+    const profile = validateProfile(await response.json(), uid)
+    const queryName = panel[1].trim()
+    if (!queryName) return { text: '已同步角色：' + profile.characters.map(row => row.name).join('、') }
+    const name = lookup.get(queryName)?.name || queryName
+    const row = profile.characters.find(character => character.name === name)
+    if (!row) return { text: '最新快照中没有这个角色。已同步：' + profile.characters.map(character => character.name).join('、') }
+    const entries = [{ title: '等级', command: String(row.level) },
+      ...row.fields.map(field => ({ title: field.label, command: field.value }))]
+    const time = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short'
+    }).format(new Date(profile.observedAt))
+    const note = '同步快照 · ' + time + '（北京时间）'
+    const heading = row.name + ' · 角色面板'
+    return {
+      text: [heading, note, ...entries.map(entry => entry.title + '：' + entry.command)].join('\n'),
+      card: createCard('panel', heading, {
+        title: createHash('sha256').update(uid + ':' + row.id + ':' + profile.observedAt).digest('hex').slice(0, 16),
+        entries, note
+      })
+    }
   } catch (error) {
     console.warn('[azur-promilia-plugin] 面板存储异常', error.code || error.name)
     return { text: '面板存储暂不可用，请稍后再试。' }
