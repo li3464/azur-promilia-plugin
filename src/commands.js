@@ -25,6 +25,8 @@ const helpEntries = [
   { title: '角色列表', command: '#星原角色列表' },
   { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
   { title: '角色攻略', command: '#星原小玉攻略' },
+  { title: '绑定游戏 UID', command: '#星原绑定UID 123456789' },
+  { title: '个人角色面板', command: '#星原小玉面板' },
   { title: '插件更新 · 机器人主人', command: '#星原更新' }
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
@@ -54,8 +56,67 @@ function createCard (kind, heading, details) {
   return { kind, title, heading, ...details }
 }
 
+const panelUsage = '用法：#星原录入面板 小玉 | 等级=80 | 攻击力=2300 | 暴击率=45%'
+
+async function accountReply (event) {
+  const message = event.msg.normalize('NFKC').trim()
+  const bind = /^#?星原\s*绑定\s*(?:uid\s*)?(.*)$/i.exec(message)
+  const unbind = /^#?星原\s*解绑(?:\s*uid)?$/i.test(message)
+  const input = /^#?星原\s*录入面板(?:\s+(.*))?$/.exec(message)
+  const panel = /^#?星原\s*(.{0,50}?)\s*面板$/.exec(message)
+  if (!(bind || unbind || input || panel)) return
+  const owner = String(event.user_id ?? '')
+  const redis = globalThis.redis
+  if (!/^[0-9]{1,24}$/.test(owner) || !redis) return { text: '星原账号存储暂不可用。' }
+  const key = 'azur-promilia:account:' + owner
+  try {
+    if (bind) {
+      const uid = bind[1].trim()
+      if (!/^[0-9]{4,20}$/.test(uid)) return { text: '请发送 #星原绑定UID 后加游戏里的数字 UID。' }
+      await redis.hSet(key, 'uid', uid)
+      return { text: '已绑定星原 UID ' + uid + '。' }
+    }
+    if (unbind) {
+      await redis.del(key)
+      return { text: '已解除绑定，并清除你录入的面板。' }
+    }
+
+    const uid = await redis.hGet(key, 'uid')
+    if (!uid) return { text: '请先发送 #星原绑定UID 你的游戏UID。' }
+    const [name, ...fields] = input ? (input[1] ?? '').split('|') : [panel[1]]
+    const character = lookup.get(name.trim())
+    if (!character) {
+      return { text: input ? panelUsage : '已绑定 UID ' + uid + '。发送 #星原角色名面板 查看已录入的角色面板。' }
+    }
+    const field = uid + ':' + character.name
+    if (input) {
+      const entries = fields.map(value => /^\s*([\p{L}0-9 ]{1,12})\s*=\s*([\p{L}\p{N} .%+·/-]{1,40})\s*$/u.exec(value))
+      if (!entries.length || entries.length > 12 || entries.some(entry => !entry)) return { text: panelUsage }
+      const values = Object.fromEntries(entries.map(([, label, value]) => [label.trim(), value.trim()]))
+      await redis.hSet(key, field, JSON.stringify(values))
+      return { text: character.name + '的面板已保存。' }
+    }
+
+    const snapshot = await redis.hGet(key, field)
+    if (!snapshot) return { text: '这个 UID 还没有录入' + character.name + '的面板。\n' + panelUsage }
+    const entries = Object.entries(JSON.parse(snapshot)).map(([title, command]) => ({ title, command }))
+    const heading = character.name + ' · 个人面板'
+    const note = 'UID ' + uid + ' · 玩家手动录入'
+    return {
+      text: [heading, note, ...entries.map(entry => entry.title + '：' + entry.command)].join('\n'),
+      card: createCard('panel', heading, {
+        title: createHash('sha256').update(owner + ':' + field).digest('hex').slice(0, 16),
+        entries, note
+      })
+    }
+  } catch (error) {
+    console.warn('[azur-promilia-plugin] 面板存储异常', error.code || error.name)
+    return { text: '面板存储暂不可用，请稍后再试。' }
+  }
+}
+
 export async function handleQuery (event) {
-  const reply = replyToCommand(event.msg)
+  const reply = await accountReply(event) ?? replyToCommand(event.msg)
   if (!reply) return false
 
   let image
