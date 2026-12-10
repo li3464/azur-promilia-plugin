@@ -13,15 +13,21 @@ node panel-service/server.js
 
 在 **Yunzai 的启动环境**设置 `AZUR_PANEL_URL=http://127.0.0.1:3876` 和配置文件中的 `AZUR_PANEL_READ_TOKEN`，再启动或重启 Yunzai。PowerShell 可用 `$env:AZUR_PANEL_URL = 'http://127.0.0.1:3876'`，Linux shell 可用 `export AZUR_PANEL_URL=http://127.0.0.1:3876`，读取令牌用同样方法设置。跨机器访问使用专用 HTTPS 站点根地址，反向代理转发至回环端口。上传主密钥仅留在服务端。
 
-### 开启网页导入
+### 开启 QQ 私聊文件导入
 
-1. 在旧面板服务上重新运行 `node panel-service/server.js init`，再重启面板服务。
-2. 在 Yunzai 的启动环境设置和服务端相同的 `AZUR_PANEL_TICKET_TOKEN`，保留已有 `AZUR_PANEL_URL` 和 `AZUR_PANEL_READ_TOKEN`。给 Yunzai 设置可从手机访问的 `AZUR_PANEL_PUBLIC_URL=https://panel.example.com`。如果 `AZUR_PANEL_URL` 已是可公开访问的 HTTPS 根地址，可省略公开地址。服务端的 `.env.example` 也列出了此项，服务端自行监听回环，分享链接由 Yunzai 的环境生成。
-3. 重启 Yunzai。私聊发送 `!导入数据`，在网页选择或粘贴 `data.json`，确认后回 QQ 查询。凭据有效 30 分钟。下载的 Windows 脚本含长期个人令牌，请留在本人设备上。
+1. 如果服务还没有票据密钥，重新运行 `node panel-service/server.js init` 补齐配置，再重启面板服务。
+2. 给 Yunzai 设置相同的 `AZUR_PANEL_TICKET_TOKEN`，保留之前的 `AZUR_PANEL_URL` 和 `AZUR_PANEL_READ_TOKEN`。重启一次 Yunzai 载入插件文件入口。
+3. 用手机或电脑 QQ 私聊机器人，直接发送 `data.json` 文件，最大 20 MiB。发送 `!导入数据` 可查看操作提示。机器人只上传脱敏后的面板并自动绑定 QQ，随后可用 `!面板` 或 `!小玉面板` 查询。请勿把原始导出发到群里。
+
+私聊文件功能无需配置 `AZUR_PANEL_PUBLIC_URL`。若 OneBot 协议端与 Yunzai 分处不同机器或容器，需让协议端返回 Yunzai 可达的 HTTP/HTTPS 下载链接。只有协议端的文件接口返回的本机路径才会被当作文件读取。
+
+### 可选：网页导入
+
+若还要提供网页导入，给 Yunzai 设置能从手机访问的 `AZUR_PANEL_PUBLIC_URL=https://panel.example.com`。如果 `AZUR_PANEL_URL` 已经是公网 HTTPS 根地址，可省略。重启 Yunzai 后私聊发送 `!导入数据` 获取 30 分钟专属链接，可在网页选择文件或粘贴 JSON。Windows 下载脚本含长期个人令牌，请留在本人设备上。
 
 Cloudflare Tunnel 可将专用域名指向 `http://127.0.0.1:3876`。Nginx 则为面板建独立 HTTPS 虚拟主机，将该站点的路由代理到同一个回环地址。若希望允许直接上传最大 20 MiB 的原始导出，Nginx 将 `client_max_body_size` 设为 `20m`。默认网页和 Windows 脚本在本地先裁剪数据。避免在代理日志里记录鉴权头或 POST 正文。正常签发的链接使用 URL 片段，浏览器不会把它随网页 GET 发给代理。
 
-H5 使用专属票据或个人令牌进行写入，已有其他 QQ 所属快照及旧 UID 令牌快照受到覆盖保护。若要将旧快照迁移到网页导入，先保存可信的导出，再由管理员用原 UID 令牌通过 DELETE 移除旧快照，最后让玩家用专属链接重新导入。服务能验证链接关联的 QQ，游戏 UID 来自用户提供的导出，无法核证游戏账号所有权。机器人内可按 UID 查已共享的面板。
+私聊文件和网页均通过导入接口鉴权写入，已有其他 QQ 所属快照及旧 UID 令牌快照受到覆盖保护。若要将旧快照迁移到新导入流程，先保存可信的导出，再由管理员用原 UID 令牌通过 DELETE 移除旧快照，最后让玩家用专属链接重新导入。服务能验证链接关联的 QQ，游戏 UID 来自用户提供的导出，无法核证游戏账号所有权。机器人内可按 UID 查已共享的面板。
 
 ### Windows 长期运行
 

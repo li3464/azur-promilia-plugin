@@ -1,6 +1,6 @@
 import { messages as m } from './src/messages.js'
 import plugin from '../../lib/plugins/plugin.js'
-import { handleQuery, reloadCommands } from './src/runtime.js'
+import { handlePrivateFile, handleQuery, reloadCommands } from './src/runtime.js'
 import { updatePlugin } from './src/update.js'
 import { queryRule, updateRule } from './src/command-patterns.js'
 
@@ -16,6 +16,10 @@ export class AzurPromilia extends plugin {
         { reg: queryRule, fnc: 'query' }
       ]
     })
+  }
+
+  async accept (e) {
+    return handlePrivateFile(e)
   }
 
   async query (e) {

@@ -247,11 +247,13 @@ test('插件入口区分面板刷新及插件强制更新，只允许群聊主�
     cp(new URL('../index.js', import.meta.url), join(directory, 'index.js')),
     cp(new URL('../src/command-patterns.js', import.meta.url), join(directory, 'src', 'command-patterns.js')),
     cp(new URL('../src/messages.js', import.meta.url), join(directory, 'src', 'messages.js')),
-    writeFile(join(directory, 'src', 'runtime.js'), 'export const handleQuery = () => true; export const reloadCommands = () => {}'),
+    writeFile(join(directory, 'src', 'runtime.js'), 'export const handleQuery = () => true; export const handlePrivateFile = e => e.consume ? "return" : false; export const reloadCommands = () => {}'),
     writeFile(join(directory, 'src', 'update.js'), 'export const updatePlugin = (_, { force }) => force ? "forced" : "normal"')
   ])
   const { AzurPromilia } = await import(pathToFileURL(join(directory, 'index.js')))
   const plugin = new AzurPromilia()
+  assert.equal(await plugin.accept({}), false)
+  assert.equal(await plugin.accept({ consume: true }), 'return')
   const route = msg => plugin.rule.find(rule => new RegExp(rule.reg).test(msg))?.fnc
   assert.equal(route('#星原更新面板'), 'query')
   assert.equal(route('星原 强制更新'), 'update')

@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=2'
+import { fromExport, panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=3'
 import {
   accountCommand, help, importData, panelTarget, query, roster, showUid, splitCommand
 } from './command-patterns.js?import=1'
-import { helpGroups, messages as m, shortcutNote } from './messages.js'
+const reloadVersion = new URL(import.meta.url).search
+const { privateFile, readPrivateFile } = await import('./qq-file.js' + reloadVersion)
+const { helpGroups, messages: m, shortcutNote } = await import('./messages.js' + reloadVersion)
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
@@ -156,43 +158,141 @@ async function applyImportedBinding (redis, qq, refresh) {
   return active
 }
 
+const pendingFiles = new Map()
+const importingFiles = new Set()
+
+function expectFile (qq) {
+  const now = Date.now()
+  for (const [user, until] of pendingFiles) {
+    if (until <= now) pendingFiles.delete(user)
+  }
+  pendingFiles.delete(qq)
+  pendingFiles.set(qq, now + 10 * 60_000)
+  if (pendingFiles.size > 4096) pendingFiles.delete(pendingFiles.keys().next().value)
+}
+
+async function requestImportTicket (qq) {
+  const { AZUR_PANEL_URL, AZUR_PANEL_TICKET_TOKEN } = process.env
+  if (!AZUR_PANEL_TICKET_TOKEN) return { text: m.importNotConfigured }
+  try {
+    const base = panelUrl(AZUR_PANEL_URL)
+    const response = await fetch(new URL('/v1/import-tickets', base), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+      headers: { authorization: 'Bearer ' + AZUR_PANEL_TICKET_TOKEN, 'content-type': 'application/json' },
+      body: JSON.stringify({ qq })
+    })
+    if (response.status === 503) return { text: m.importNotConfigured }
+    if (!response.ok) return { text: m.importFailed }
+    const { ticket } = await response.json()
+    if (!/^[\w-]{1,160}\.[\w-]{43}$/.test(ticket)) return { text: m.importFailed }
+    return { base, ticket }
+  } catch {
+    return { text: m.importFailed }
+  }
+}
+
+async function uploadPrivateProfile (qq, profile) {
+  const { base, ticket, text } = await requestImportTicket(qq)
+  if (!ticket) return { text }
+  try {
+    const response = await fetch(new URL('/v1/import', base), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10_000),
+      headers: { 'x-azur-ticket': ticket, 'content-type': 'application/json' },
+      body: JSON.stringify(profile)
+    })
+    if (response.status === 409) return { text: m.importConflict }
+    if (!response.ok || (await response.json()).uid !== profile.uid) return { text: m.importUploadFailed }
+  } catch {
+    return { text: m.importUploadFailed }
+  }
+  pendingFiles.delete(qq)
+  let bindingPending = false
+  try {
+    const redis = globalThis.redis
+    const active = await applyImportedBinding(redis, qq, true)
+    if (active !== profile.uid) {
+      const key = accountKey(qq)
+      const saved = await redis.hGetAll(key)
+      const uids = [...new Set([...(saved.uids || '').split(','), saved.uid, profile.uid].filter(validUid))]
+      await redis.hSet(key, { uid: profile.uid, uids: uids.join(',') })
+    }
+  } catch {
+    bindingPending = true
+  }
+  return panelReply(profile, '', false, false, m.importSuccess(profile, bindingPending))
+}
+
+export async function handlePrivateFile (event) {
+  const file = privateFile(event)
+  const qq = String(event.user_id ?? '')
+  if (!file || !validUid(qq)) return false
+  const waiting = (pendingFiles.get(qq) || 0) > Date.now()
+  const handled = async reply => {
+    try {
+      await sendReply(event, reply)
+    } catch {
+      console.warn('[azur-promilia-plugin] 私聊导入回复发送失败')
+    }
+    return 'return'
+  }
+  if (!/\.json$/i.test(file.name || '')) return waiting ? handled({ text: m.importJsonOnly }) : false
+  if (importingFiles.has(qq) || importingFiles.size >= 4) return waiting ? handled({ text: m.importBusy }) : false
+  importingFiles.add(qq)
+  try {
+    let raw
+    try {
+      raw = (await readPrivateFile(event, file)).replace(/^\uFEFF/, '')
+    } catch (error) {
+      if (error.code === 'file_size') return await handled({ text: m.importFileSize })
+      return waiting ? await handled({ text: m.importDownloadFailed }) : false
+    }
+    let input
+    try {
+      input = JSON.parse(raw)
+    } catch {
+      return (waiting || /"format"\s*:\s*"yoyo-data"/.test(raw))
+        ? await handled({ text: m.importInvalidJson }) : false
+    }
+    if (input?.format !== 'yoyo-data' && !waiting) return false
+    let profile
+    try {
+      profile = fromExport(input)
+    } catch (error) {
+      return await handled({ text: m.importInvalidExport(error.message) })
+    }
+    return await handled(await uploadPrivateProfile(qq, profile))
+  } finally {
+    importingFiles.delete(qq)
+  }
+}
+
 async function replyImport (event) {
   const qq = String(event.user_id ?? '')
+  if (!validUid(qq)) return event.reply(m.importFailed)
+  if (!event.isGroup && event.message_type !== 'group') expectFile(qq)
   const { AZUR_PANEL_URL, AZUR_PANEL_PUBLIC_URL, AZUR_PANEL_TICKET_TOKEN } = process.env
+  const group = event.isGroup || event.message_type === 'group'
   if (!AZUR_PANEL_TICKET_TOKEN) return event.reply(m.importNotConfigured)
   let publicBase
   try {
     publicBase = panelUrl(AZUR_PANEL_PUBLIC_URL || AZUR_PANEL_URL)
     if (publicBase.protocol !== 'https:' || /^(localhost|127(?:\.\d+){3}|\[::1\])$/i.test(publicBase.hostname)) throw new Error()
   } catch {
-    return event.reply(m.importPublicUrl)
+    return event.reply(group ? m.importPrivate : m.importFileGuide)
   }
   let send = message => event.reply(message)
-  if (event.isGroup) {
+  if (group) {
     const bot = event.bot || globalThis.Bot
     let friend
     try { friend = await bot?.pickFriend?.(event.user_id) } catch {}
     if (!friend?.sendMsg) return event.reply(m.importPrivate)
     send = message => friend.sendMsg(message)
   }
-  if (!validUid(qq)) return event.reply(m.importFailed)
-  let link
-  try {
-    const response = await fetch(new URL('/v1/import-tickets', panelUrl(AZUR_PANEL_URL)), {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
-      headers: { authorization: 'Bearer ' + AZUR_PANEL_TICKET_TOKEN, 'content-type': 'application/json' },
-      body: JSON.stringify({ qq })
-    })
-    if (response.status === 503) return event.reply(m.importNotConfigured)
-    if (!response.ok) return event.reply(m.importFailed)
-    const { ticket } = await response.json()
-    if (!/^[\w-]{1,160}\.[\w-]{43}$/.test(ticket)) return event.reply(m.importFailed)
-    link = new URL('/import', publicBase)
-    link.hash = 'ticket=' + ticket
-  } catch {
-    return event.reply(m.importFailed)
-  }
-  const messages = [m.importIntro, link.href, m.importSteps]
+  const { ticket, text } = await requestImportTicket(qq)
+  if (!ticket) return event.reply(text)
+  const link = new URL('/import', publicBase)
+  link.hash = 'ticket=' + ticket
+  const messages = [m.importIntro, link.href, m.importSteps + '\n\n' + m.importFileGuide]
   try {
     const bot = event.bot || globalThis.Bot
     const maker = typeof event.makeForwardMsg === 'function' ? event : bot
@@ -204,9 +304,9 @@ async function replyImport (event) {
     } catch {}
     await send(forward || messages.join('\n\n'))
   } catch {
-    return event.reply(event.isGroup ? m.importPrivate : m.importFailed)
+    return event.reply(group ? m.importPrivate : m.importFailed)
   }
-  if (event.isGroup) return event.reply(m.importSent)
+  if (group) return event.reply(m.importSent)
 }
 
 async function accountReply (event, { body: message, shortcut }) {
@@ -299,7 +399,7 @@ async function readSnapshot (uid) {
   }
 }
 
-function panelReply (profile, queryName, refresh, unchanged) {
+function panelReply (profile, queryName, refresh, unchanged, importSummary) {
   const name = lookup.get(queryName)?.name || queryName
   const row = profile.characters.find(character => character.name === name)
   if (queryName && !row) return { text: m.noRole(name) }
@@ -311,9 +411,9 @@ function panelReply (profile, queryName, refresh, unchanged) {
     timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short'
   }).format(new Date(profile.observedAt))
   const note = (profile.timeSource === 'sync' ? '同步时间' : '快照时间') + ' · ' + time + '（北京时间）'
-  const summary = refresh
+  const summary = importSummary || (refresh
     ? unchanged ? m.unchanged : m.refreshed(profile.characters.map(character => character.name))
-    : ''
+    : '')
   const source = m.source
   const hint = row ? m.detailHint : m.detail
   const heading = row ? row.name + ' · 角色面板' : m.panelHeading
@@ -335,7 +435,11 @@ export async function handleQuery (event) {
   }
   const reply = await accountReply(event, command) ?? guideReply(command)
   if (!reply) return false
+  await sendReply(event, reply)
+  return true
+}
 
+async function sendReply (event, reply) {
   let image
   if (reply.card && event.runtime?.render) {
     try {
@@ -348,7 +452,6 @@ export async function handleQuery (event) {
 
   if (image) await event.reply(reply.link ? [image, '\n' + reply.link] : image)
   else if (reply.text) await event.reply(reply.text)
-  return true
 }
 
 export function replyToCommand (message) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { request } from 'node:http'
+import { createServer, request } from 'node:http'
 import { once } from 'node:events'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -11,7 +11,7 @@ import test from 'node:test'
 import { fromExport, maxExportBytes } from '../panel-service/protocol.js'
 import { windowsScript } from '../panel-service/import-windows.js'
 import { panelServer } from '../panel-service/server.js'
-import { handleQuery } from '../src/commands.js'
+import { handlePrivateFile, handleQuery } from '../src/commands.js'
 
 const run = promisify(execFile)
 const uid = '100123456'
@@ -154,7 +154,7 @@ test('QQ 专属链接导入后直接出图、刷新切换新 UID、私聊保护�
   }
   assert.match((await send('!导入数据'))[0], /AZUR_PANEL_TICKET_TOKEN/)
   process.env.AZUR_PANEL_TICKET_TOKEN = ticketToken
-  assert.match((await send('！ 面板教程'))[0], /AZUR_PANEL_PUBLIC_URL/)
+  assert.match((await send('！ 面板教程'))[0], /私聊把 data\.json 文件发给我/)
   process.env.AZUR_PANEL_PUBLIC_URL = 'https://panel.example.test'
   process.env.AZUR_PANEL_URL = disabled.base
   assert.match((await send('#星原导入帮助'))[0], /AZUR_PANEL_TICKET_TOKEN/)
@@ -216,4 +216,128 @@ test('Windows 纯文本同步脚本校验参数并在 Windows 原生运行', asy
     windowsVerbatimArguments: true, timeout: 15000, windowsHide: true
   }).catch(error => assert.fail(error.stdout + '\n' + error.stderr + '\n' + JSON.stringify(payloads)))
   assert.match(v1.stdout, /characters: 2/)
+})
+
+
+test('QQ 私聊文件通过原始段、ICQQ 和 OneBot 导入并立即绑定，其他文件放行', async t => {
+  const qq = '76543210'
+  const { base, directory, server } = await localService(t)
+  const envKeys = ['AZUR_PANEL_URL', 'AZUR_PANEL_PUBLIC_URL', 'AZUR_PANEL_TICKET_TOKEN', 'AZUR_PANEL_READ_TOKEN']
+  const env = new Map(envKeys.map(key => [key, process.env[key]]))
+  const oldRedis = globalThis.redis
+  t.after(() => {
+    for (const [key, val] of env) {
+      if (val === undefined) delete process.env[key]
+      else process.env[key] = val
+    }
+    globalThis.redis = oldRedis
+  })
+  Object.assign(process.env, { AZUR_PANEL_URL: base, AZUR_PANEL_READ_TOKEN: readToken, AZUR_PANEL_TICKET_TOKEN: ticketToken })
+  delete process.env.AZUR_PANEL_PUBLIC_URL
+  const accounts = new Map()
+  globalThis.redis = {
+    hGet: (key, field) => accounts.get(key)?.[field],
+    hGetAll: key => accounts.get(key) || {},
+    hSet: (key, fields) => accounts.set(key, { ...accounts.get(key), ...fields })
+  }
+  const uploads = []
+  server.on('request', req => {
+    if (req.url !== '/v1/import') return
+    const chunks = []
+    req.on('data', chunk => chunks.push(chunk))
+    req.on('end', () => uploads.push(JSON.parse(Buffer.concat(chunks))))
+  })
+  const altUid = '300400500'
+  const path = join(directory, 'onebot-cache.json')
+  await writeFile(path, JSON.stringify({ ...source, account: { uid: altUid } }))
+  const fixture = await readFile(new URL('./fixtures/yoyo-v1.json', import.meta.url), 'utf8')
+  const files = {
+    '/v1': fixture, '/v2': JSON.stringify(source), '/other': '{"different":"data"}',
+    '/broken': '{bad', '/broken-yoyo': '{"format":"yoyo-data",',
+    '/version': '{"format":"yoyo-data","schema_version":900}'
+  }
+  let downloads = 0
+  const media = createServer((req, res) => {
+    downloads++
+    if (req.url === '/big') {
+      res.write(Buffer.alloc(maxExportBytes))
+      return res.end('X')
+    }
+    res.end(files[req.url])
+  }).listen(0, '127.0.0.1')
+  await once(media, 'listening')
+  t.after(() => new Promise(resolve => media.close(resolve)))
+  const url = 'http://127.0.0.1:' + media.address().port
+
+  const runEvent = async (handler, event, render = false) => {
+    const replies = []
+    const cards = []
+    const result = await handler({ user_id: qq, isPrivate: true, ...event,
+      reply: value => replies.push(value), runtime: { render: async (_, __, card) => {
+        cards.push(card)
+        return render ? 'IMAGE' : undefined
+      } }
+    })
+    return { result, replies, cards }
+  }
+  const fileEvent = (suffix, name = 'data.json') => ({ file: { name, url: url + suffix } })
+  for (const event of [fileEvent('/other'), fileEvent('/broken'), fileEvent('/other', 'test.pdf'),
+    { message_type: 'group', ...fileEvent('/v2') }, { isGroup: true, ...fileEvent('/v2') }]) {
+    assert.deepEqual(await runEvent(handlePrivateFile, event), { result: false, replies: [], cards: [] })
+  }
+  assert.equal(downloads, 2)
+  assert.match((await runEvent(handleQuery, { msg: '!导入数据', isGroup: true })).replies[0], /无需外网域名.*请勿发到群里/)
+  assert.match((await runEvent(handleQuery, { msg: '！导入数据' })).replies[0], /手机 QQ 和电脑 QQ/)
+  assert.match((await runEvent(handlePrivateFile, fileEvent('/other', 'data.zip'))).replies[0], /请发送星图或悠悠导出的 data.json/)
+  assert.match((await runEvent(handlePrivateFile, fileEvent('/broken'))).replies[0], /格式损坏/)
+  assert.match((await runEvent(handlePrivateFile, fileEvent('/version'))).replies[0], /yoyo-data v1\/v2/)
+  assert.match((await runEvent(handlePrivateFile, fileEvent('/big'))).replies[0], /超过 20 MiB/)
+  assert.match((await runEvent(handlePrivateFile, { file: { name: 'data.json', size: maxExportBytes + 1 } })).replies[0], /超过 20 MiB/)
+
+  const v1 = await runEvent(handlePrivateFile, fileEvent('/v1', 'DATA.JSON'), true)
+  assert.equal(v1.result, 'return')
+  assert.deepEqual(v1.replies, ['IMAGE'])
+  assert.match(v1.cards[0].summary, /已自动绑定 QQ/)
+  assert.deepEqual((await runEvent(handlePrivateFile, fileEvent('/other', 'data.zip'))).replies, [])
+  assert.match((await runEvent(handlePrivateFile, fileEvent('/broken-yoyo'))).replies[0], /格式损坏/)
+  const v2 = await runEvent(handlePrivateFile, {
+    file: { name: 'data.json', fid: 'legacy-id' },
+    message: [{ type: 'file', data: { file: 'data.json', url: url + '/v2' } }]
+  })
+  assert.equal(v2.result, 'return')
+  assert.match(v2.replies[0], new RegExp('已导入 UID ' + uid + '.*涂山小玉'))
+  assert.match((await runEvent(handlePrivateFile, {
+    message: [{ type: 'file', name: 'data.json', fid: 'icqq-id' }],
+    friend: { getFileUrl: id => { assert.equal(id, 'icqq-id'); return url + '/v2' } }
+  })).replies[0], /已导入/)
+  const onebot = await runEvent(handlePrivateFile, {
+    message: [{ type: 'file', data: { file: 'data.json', file_id: 'ob-id', file_hash: 'lag-hash' } }],
+    bot: { sendApi: (action, params) => {
+      assert.equal(params.file_id, 'ob-id')
+      if (action === 'get_private_file_url') {
+        assert.equal(params.file_hash, 'lag-hash')
+        return { status: 'failed', retcode: 1404 }
+      }
+      assert.equal(action, 'get_file')
+      assert.equal(params.file, 'ob-id')
+      return { status: 'ok', data: { path } }
+    } }
+  })
+  assert.match(onebot.replies[0], new RegExp('已导入 UID ' + altUid))
+  assert.equal(accounts.get('azur-promilia:account:' + qq).uid, altUid)
+  const binding = await fetch(base + '/v1/bindings/' + qq, { headers: { authorization: 'Bearer ' + readToken } })
+  assert.deepEqual((await binding.json()).uids, [JSON.parse(fixture).account.uid, uid, altUid])
+  assert.equal(uploads.length, 4)
+  assert.ok(uploads.every(upload => upload.uid && !upload.account && !upload.format))
+  assert.doesNotMatch(JSON.stringify(uploads), /NEVER_PERSIST|gacha|inventory/)
+  assert.equal((await runEvent(handleQuery, { msg: '!小玉面板' }, true)).cards[0].heading, '涂山小玉 · 角色面板')
+
+  await runEvent(handleQuery, { msg: '!导入数据' })
+  const now = Date.now
+  Date.now = () => now() + 10 * 60_000 + 1
+  try {
+    assert.equal((await runEvent(handlePrivateFile, fileEvent('/other', 'untouched.txt'))).result, false)
+  } finally {
+    Date.now = now
+  }
 })

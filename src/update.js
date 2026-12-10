@@ -10,6 +10,18 @@ let updating = false
 let pendingReload = false
 let restartRequired = false
 
+function gitErrorSummary (error) {
+  return String(error?.stderr || error?.message || 'Git error')
+    .replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '')
+    .split(/\r?\n/)
+    .map(line => (/authorization|proxy-authorization|password|passwd|token|secret|cookie/i.test(line)
+      ? '[敏感行已隐藏]'
+      : line.replace(/\b(?:https?|ssh|git):\/\/[^\s'"]+/gi, value => {
+        try { return new URL(value).hostname || '[地址已隐藏]' } catch { return '[地址已隐藏]' }
+      }).replace(/[^\s/@]+:[^\s/@]+@/g, '[凭据已隐藏]@').replace(/[\x00-\x1f\x7f]/g, ' ')))
+    .filter(Boolean).slice(0, 6).join(' | ').slice(0, 600)
+}
+
 export async function updatePlugin (reloadCommands, { force = false } = {}) {
   if (updating) return m.updateBusy
   if (!existsSync(new URL('../.git', import.meta.url))) {
@@ -59,7 +71,8 @@ export async function updatePlugin (reloadCommands, { force = false } = {}) {
     return restartRequired
       ? m.updateSuccess + '。' + m.updateRestart
       : m.updateSuccess
-  } catch {
+  } catch (error) {
+    console.error('[azur-promilia-plugin] Git 更新失败', gitErrorSummary(error))
     return m.updateFailed
   } finally {
     updating = false

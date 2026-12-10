@@ -7,7 +7,7 @@ export const helpGroups = [
     { title: '删除当前或指定 UID', command: '#星原删除uid' }
   ] },
   { title: '角色面板', entries: [
-    { title: '导入数据并自动绑定 QQ', command: '!导入数据' },
+    { title: '私聊发 data.json（免域名）', command: '!导入数据' },
     { title: '已同步角色列表', command: '#星原面板' },
     { title: '读取最新同步快照', command: '#星原更新面板' },
     { title: '查询自己的角色', command: '#星原小玉面板' },
@@ -32,10 +32,20 @@ const sync = '请确认星图导出包含角色数据，再用 sync.js 同步。
 export const messages = {
   bind: '还没有绑定星原 UID。发送【#星原导入数据】（【!导入数据】）上传后自动绑定。\n' + bind,
   importNotConfigured: '星原导入尚未配置，请管理员为面板服务和 Yunzai 设置相同的 AZUR_PANEL_TICKET_TOKEN。',
-  importPublicUrl: '手机导入还需要公开 HTTPS 地址，请管理员设置 AZUR_PANEL_PUBLIC_URL 或使用外网 HTTPS 的 AZUR_PANEL_URL。',
   importFailed: '暂时无法生成星原导入链接，请稍后重试或联系管理员检查票据配置。',
-  importPrivate: '导入链接关联你的 QQ，请私聊机器人发送【#星原导入数据】（【!导入数据】）。',
-  importSent: '专属导入链接已通过私聊发给你，请在 30 分钟内打开。',
+  importPrivate: '无需外网域名，请私聊机器人直接发送 data.json 文件。请勿发到群里，以免其他群友下载你的抽卡和背包记录。导入成功后回群发送【!面板】或【!小玉面板】。',
+  importFileGuide: '请直接在私聊把 data.json 文件发给我，手机 QQ 和电脑 QQ 都可以，支持星图 v1 和悠悠 v2。可先在电脑或云电脑导出，再把文件转到手机 QQ。导入后发送【!面板】或【!小玉面板】。',
+  importJsonOnly: '请发送星图或悠悠导出的 data.json 文件。',
+  importFileSize: '导出文件超过 20 MiB，暂时无法导入。',
+  importBusy: '正在处理文件导入，请稍后重试。',
+  importDownloadFailed: '暂时无法读取这个 QQ 文件，请重新发送 data.json。若仍失败，请联系管理员检查文件适配器。',
+  importInvalidJson: 'JSON 文件不完整或格式损坏，请重新导出并发送 data.json。',
+  importInvalidExport: reason => '导入失败。' + reason,
+  importConflict: '这个 UID 已有其他来源的快照，或绑定数量已满，请联系管理员。',
+  importUploadFailed: '无法保存星原面板快照，请稍后重新发文件或联系管理员。',
+  importSuccess: (profile, pending) => '已导入 UID ' + profile.uid + '：' + profile.characters.map(row => row.name).join('、') + '。' +
+    (pending ? '快照已保存，QQ 绑定暂未写入机器人，请稍后发送【!更新面板】。' : '已自动绑定 QQ。发送【!面板】或【!小玉面板】查看。'),
+  importSent: '专属导入链接已通过私聊发给你，请在 30 分钟内打开。也可以直接私聊发送 data.json。',
   importIntro: '这是你的 QQ 专属导入链接，30 分钟有效，请勿转发。',
   importSteps: '选择 data.json 或粘贴导出 JSON，确认后自动绑定。手机可导入电脑导出的文件。回 QQ 发送【!面板】；已有绑定时用【!更新面板】切到刚导入的 UID。',
   invalidUid: 'UID 格式不正确，请发送【#星原绑定uid 你的UID】。UID 应为 1～24 位数字，且不能全为 0。',
