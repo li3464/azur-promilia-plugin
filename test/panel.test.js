@@ -139,6 +139,13 @@ test('同步 CLI、HTTP 鉴权与保存、QQ 绑定及两种面板出图', async
   assert.match(await command('#星原小玉面板', undefined, {
     message: [{ type: 'at', qq: 42 }, { type: 'at', qq: 43 }]
   }), /只 @ 一位/)
+  assert.match(await command('！ 更新面板'), /已读取最新快照/)
+  assert.match(await command('!小玉面板 ' + uid, undefined, { user_id: '43' }), /涂山小玉 · 角色面板/)
+  assert.match(await command('！ 小玉面板', undefined, {
+    user_id: '43', message: [{ type: 'at', qq: 42 }]
+  }), /涂山小玉 · 角色面板/)
+  assert.match(await command('!绑定uid ' + uid, undefined, { user_id: '43' }), /已绑定/)
+  assert.match(await command('！ 解绑UID', undefined, { user_id: '43' }), /已解除绑定/)
   assert.match(await command('#星原UID', undefined, { user_id: '43' }), /请先发送/)
   assert.equal(await handleQuery({ msg: '#星原小玉伤害' }), false)
 
@@ -197,6 +204,7 @@ test('插件入口区分面板刷新及插件强制更新，只允许群聊主�
     writeFile(join(root, 'package.json'), '{"type":"module"}'),
     writeFile(join(root, 'lib', 'plugins', 'plugin.js'), 'export default class { constructor (config) { this.rule = config.rule } }'),
     cp(new URL('../index.js', import.meta.url), join(directory, 'index.js')),
+    cp(new URL('../src/command-patterns.js', import.meta.url), join(directory, 'src', 'command-patterns.js')),
     writeFile(join(directory, 'src', 'runtime.js'), 'export const handleQuery = () => true; export const reloadCommands = () => {}'),
     writeFile(join(directory, 'src', 'update.js'), 'export const updatePlugin = (_, { force }) => force ? "forced" : "normal"')
   ])
@@ -207,12 +215,18 @@ test('插件入口区分面板刷新及插件强制更新，只允许群聊主�
   assert.equal(route('星原 强制更新'), 'update')
   assert.equal(route('#星原更新'), 'update')
   assert.equal(route('#喵喵强制更新'), undefined)
+  assert.equal(route('！ 更新'), 'update')
+  assert.equal(route('!强制更新'), 'update')
+  assert.equal(route('！ 更新面板'), 'query')
+  assert.equal(route('!小玉面板 123456789'), 'query')
+  assert.equal(route('!这是普通消息'), undefined)
+  assert.equal(route('！'), undefined)
   const replies = []
   const reply = message => replies.push(message)
   assert.equal(await plugin.update({ msg: '#星原强制更新', isMaster: true, reply }), false)
   assert.equal(await plugin.update({ msg: '#星原强制更新', isGroup: true, reply }), true)
   assert.match(replies.pop(), /只有机器人主人/)
-  for (const [msg, expected] of [['#星原更新', 'normal'], ['#星原强制更新', 'forced']]) {
+  for (const [msg, expected] of [['#星原更新', 'normal'], ['#星原强制更新', 'forced'], ['！ 更新', 'normal'], ['!强制更新', 'forced']]) {
     await plugin.update({ msg, isMaster: true, isGroup: true, reply })
     assert.equal(replies.pop(), expected)
   }

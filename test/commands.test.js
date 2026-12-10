@@ -67,3 +67,17 @@ test('小玉攻略渲染失败时不发送消息', async () => {
   assert.equal(await handleQuery(event), true)
   assert.deepEqual(replies, [])
 })
+
+
+test('感叹号快捷前缀支持静态查询和别名，普通消息及未知角色不响应', async () => {
+  for (const message of ['!帮助', '！ 帮助', '!面板帮助', '！菜单']) {
+    assert.match(replyToCommand(message).text, /可代替 #星原/)
+  }
+  assert.equal(replyToCommand('！ 角色列表').card.kind, 'roster')
+  assert.equal(replyToCommand('!凃山小玉 图鉴').card.heading, '涂山小玉')
+  assert.equal(replyToCommand('！小玉攻略').card.kind, 'guide')
+  for (const msg of ['!', '！', '!这是普通消息', '!别的插件攻略', '！未知角色面板', '!绑定其他插件', '!小玉伤害']) {
+    assert.equal(await handleQuery({ msg, reply: () => assert.fail(msg) }), false, msg)
+  }
+  assert.match(replyToCommand('#星原未知角色攻略').text, /暂未收录/)
+})

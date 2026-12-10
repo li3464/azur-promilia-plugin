@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=2'
+import {
+  accountCommand, help, panelTarget, query, roster, showUid, splitCommand
+} from './command-patterns.js'
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
 const characters = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'))
@@ -13,15 +16,13 @@ const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
 const guidePage = wiki + encodeURIComponent('攻略')
 
-const help = '^#?星原\\s*(?:帮助|面板帮助|菜单|指令|help)?$'
-const roster = '^#?星原\\s*(?:角色列表|角色图鉴)$'
-const query = '^#?星原\\s*(.{1,50}?)\\s*(图鉴|攻略)$'
-export const commands = [help, roster, query]
+export { infoRules as commands } from './command-patterns.js'
 
 const lookup = new Map(characters.flatMap(character =>
   [character.name, ...character.aliases].map(name => [name, character])
 ))
 
+const shortcutNote = '! / ！ 可代替 #星原，例如 !更新面板、！小玉面板。'
 const helpGroups = [
   { title: '账号与 UID', entries: [
     { title: '绑定并选用 UID', command: '#星原绑定uid 123456789' },
@@ -73,8 +74,6 @@ function createCard (kind, heading, details) {
   return { kind, title, heading, ...details }
 }
 
-const accountCommand = /^(绑定|切换|删除|解绑)\s*(?:uid\s*)?\+?\s*(.*)$/i
-const panelTarget = /^(更新面板|面板更新|(?:面板角色|角色面板|面板)(?:列表)?|.{1,50}?\s*(?:面板|面版|详情|详细))(?:\s*(\d+))?$/
 // Match account actions separately so refresh and list aliases never become role names.
 const listActions = /^(?:面板角色|角色面板|面板)(?:列表)?$/
 const refreshActions = /^(?:更新面板|面板更新)$/
@@ -115,22 +114,21 @@ async function changeAccount (redis, key, action, target) {
   return '已解除绑定 ' + removed + '。当前星原 UID：' + active
 }
 
-async function accountReply (event) {
-  const message = /^#?星原\s*(.*)$/.exec((event.msg || '').normalize('NFKC').trim())?.[1]
-  if (!message) return
+async function accountReply (event, { body: message, shortcut }) {
   const account = accountCommand.exec(message)
-  const showUid = /^(?:查看\s*)?uid$/i.test(message)
+  const showAccount = showUid.test(message)
   const panel = panelTarget.exec(message)
-  if (!(account || showUid || panel)) return
+  if (!(account || showAccount || panel)) return
   const owner = String(event.user_id ?? '')
   const redis = globalThis.redis
-  if (account || showUid) {
-    if (!validUid(owner) || !redis) return { text: '星原账号存储暂不可用。' }
+  if (account || showAccount) {
     const [, action, raw = ''] = account || []
     const target = raw.trim()
+    if (shortcut && target && !/^\d+$/.test(target)) return
     if ((action === '绑定' || target) && !validUid(target)) {
       return { text: '请在星原 UID 指令后填写游戏里的数字 UID。' }
     }
+    if (!validUid(owner) || !redis) return { text: '星原账号存储暂不可用。' }
     try {
       return { text: await changeAccount(redis, accountKey(owner), action, target) }
     } catch {
@@ -139,6 +137,9 @@ async function accountReply (event) {
   }
 
   const [, action, explicitUid] = panel
+  const refresh = refreshActions.test(action)
+  const queryName = refresh || listActions.test(action) ? '' : action.replace(/(?:面板|面版|详情|详细)$/, '').trim()
+  if (shortcut && queryName && !lookup.has(queryName)) return
   const { AZUR_PANEL_URL, AZUR_PANEL_READ_TOKEN } = process.env
   if (!AZUR_PANEL_URL || !AZUR_PANEL_READ_TOKEN) {
     return { text: '这台机器人还没有配置星原面板服务，请联系管理员。' }
@@ -193,8 +194,6 @@ async function accountReply (event) {
     return { text: '星原面板快照格式异常，请重新同步或联系管理员。' }
   }
 
-  const refresh = refreshActions.test(action)
-  const queryName = refresh || listActions.test(action) ? '' : action.replace(/(?:面板|面版|详情|详细)$/, '').trim()
   const name = lookup.get(queryName)?.name || queryName
   const row = profile.characters.find(character => character.name === name)
   if (queryName && !row) return { text: '最新快照中没有这个角色。已同步：' + profile.characters.map(character => character.name).join('、') }
@@ -222,7 +221,9 @@ async function accountReply (event) {
 }
 
 export async function handleQuery (event) {
-  const reply = await accountReply(event) ?? replyToCommand((event.msg || '').normalize('NFKC').trim())
+  const command = splitCommand(event.msg)
+  if (!command) return false
+  const reply = await accountReply(event, command) ?? guideReply(command)
   if (!reply) return false
 
   let image
@@ -241,14 +242,19 @@ export async function handleQuery (event) {
 }
 
 export function replyToCommand (message) {
-  if (new RegExp(help, 'i').test(message)) {
+  const command = splitCommand(message)
+  return command && guideReply(command)
+}
+
+function guideReply ({ body, shortcut }) {
+  if (help.test(body)) {
     return {
-      text: ['蓝色星原：旅谣', ...helpGroups.flatMap(group => [group.title, ...group.entries.map(entry => entry.command)])].join('\n'),
-      card: createCard('help', '指令手册', { groups: helpGroups })
+      text: ['蓝色星原：旅谣', shortcutNote, ...helpGroups.flatMap(group => [group.title, ...group.entries.map(entry => entry.command)])].join('\n'),
+      card: createCard('help', '指令手册', { groups: helpGroups, shortcutNote })
     }
   }
 
-  if (new RegExp(roster).test(message)) {
+  if (roster.test(body)) {
     return {
       text: ['已收录角色', characters.map(character => character.name).join('、'), '完整角色图鉴', listPage].join('\n'),
       card: createCard('roster', '角色名录', { entries: characters }),
@@ -256,13 +262,14 @@ export function replyToCommand (message) {
     }
   }
 
-  const match = new RegExp(query).exec(message)
+  const match = query.exec(body)
   if (!match) return undefined
 
   const [, requestedName, action] = match
   const name = requestedName.trim()
   const character = lookup.get(name)
   if (!character) {
+    if (shortcut) return
     return { text: [`暂未收录「${name}」。`, '可以发送 #星原角色列表，或查看完整角色图鉴。', listPage].join('\n') }
   }
 
