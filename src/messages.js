@@ -1,0 +1,73 @@
+export const shortcutNote = '! / ！ 可代替 #星原，例如发送【!更新面板】或【！小玉面板】。'
+export const helpGroups = [
+  { title: '账号与 UID', entries: [
+    { title: '绑定并选用 UID', command: '#星原绑定uid 123456789' },
+    { title: '查看已绑定 UID', command: '#星原uid' },
+    { title: '切换 UID（可加指定 UID）', command: '#星原切换uid' },
+    { title: '删除当前或指定 UID', command: '#星原删除uid' }
+  ] },
+  { title: '角色面板', entries: [
+    { title: '已同步角色列表', command: '#星原面板' },
+    { title: '读取最新同步快照', command: '#星原更新面板' },
+    { title: '查询自己的角色', command: '#星原小玉面板' },
+    { title: '查指定 UID', command: '#星原小玉面板 123456789' },
+    { title: '查群友（使用 QQ 的 @）', command: '#星原小玉面板@某人' }
+  ] },
+  { title: '图鉴与攻略', entries: [
+    { title: '角色列表', command: '#星原角色列表' },
+    { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
+    { title: '角色攻略', command: '#星原小玉攻略' }
+  ] },
+  { title: '插件管理 · 群聊主人', entries: [
+    { title: '拉取插件更新', command: '#星原更新' },
+    { title: '拉取并重新加载指令', command: '#星原强制更新' }
+  ] }
+]
+
+const bind = '请先发送【#星原绑定uid 你的UID】来绑定查询目标，也可使用【!绑定uid 你的UID】。'
+const update = '【#星原更新面板】（【!更新面板】）'
+const detail = '发送【#星原角色名面板】查看详情，也可使用【!小玉面板】。'
+const sync = '请确认星图导出包含角色数据，再用 sync.js 同步。'
+export const messages = {
+  bind,
+  invalidUid: 'UID 格式不正确，请发送【#星原绑定uid 你的UID】。UID 应为 1～24 位数字，且不能全为 0。',
+  bound: uid => '绑定星原 UID 成功：' + uid,
+  alreadyBound: uid => '这个星原 UID 已绑定：' + uid,
+  switched: uid => '已切换至星原 UID：' + uid,
+  onlyUid: uid => '当前只绑定了一个星原 UID：' + uid,
+  notBound: '这个 UID 尚未绑定到你的 QQ，请发送【#星原uid】查看绑定列表。',
+  removed: uid => '已解除绑定：' + uid,
+  uidHeading: '星原 UID 绑定列表',
+  uidHint: '发送【#星原切换uid UID】切换，【#星原删除uid UID】删除。也可使用 ! / ！ 短写。',
+  accountUnavailable: '暂时无法读取星原 UID 绑定，请稍后重试。',
+  mentionOne: '查群友面板时请只 @ 一位群友。',
+  mentionUnbound: '这位群友还没有绑定星原 UID。请对方先绑定，或在面板指令末尾填写游戏 UID。',
+  serviceUnconfigured: '这台机器人还没有配置星原面板服务，请联系管理员。',
+  serviceAddress: '星原面板服务地址配置有误，请联系管理员。',
+  serviceUnavailable: '获取星原面板失败，暂时连不上同步服务，请稍后重试。',
+  serviceAuth: '获取星原面板失败，服务鉴权失败，请联系管理员检查读取令牌。',
+  serviceError: '获取星原面板失败，同步服务暂时不可用，请稍后重试。',
+  noPanel: '暂无已同步的角色面板。' + sync + ' 上传后发送' + update + '。同步命令：node panel-service/sync.js "路径/data.json"',
+  wrongSnapshot: '面板快照的 UID 与查询目标不一致，请联系管理员。',
+  badSnapshot: '星原面板快照格式异常，请重新同步或联系管理员。',
+  unknownRole: name => '未能识别角色【' + name + '】。请发送【#星原角色列表】查看支持的全名和别名。',
+  noRole: name => '暂无【' + name + '】的面板数据。' + sync + ' 上传后发送' + update + '。',
+  cooldown: seconds => '请求过快，请 ' + seconds + ' 秒后再试' + update + '。',
+  refreshing: '正在读取星原面板快照，请稍等片刻。',
+  refreshed: names => '获取角色面板数据成功，本次快照包含：' + names.join('、'),
+  unchanged: '面板快照未变化。同步新的星图导出后，可再次发送' + update + '。',
+  panelHeading: '已同步角色',
+  detail,
+  detailHint: '仅展示快照已有字段，缺失属性未观测。发送【#星原面板】查看列表。',
+  source: '数据来源：星原面板同步服务',
+  updateOwner: '只有机器人主人可以更新星原插件。',
+  updateBusy: '星原正在更新，请稍等片刻。',
+  updateManual: '当前是手动安装的版本，请重新下载星原插件。',
+  updateBranch: '请切换到插件的 main 分支后再发送【#星原更新】。',
+  updateDirty: '插件有本地修改，请先提交或备份，再发送【#星原更新】。',
+  updateRestart: '插件入口或共享模块有变更，请重启 Yunzai 后生效。',
+  updateLatest: '星原插件已经是最新版啦。',
+  updateReloadFailed: '新版文件已下载，指令重载失败。当前仍使用上一版指令，请查看服务器日志。',
+  updateSuccess: '星原更新成功',
+  updateFailed: '星原插件更新失败，请检查网络和插件仓库后再发送【#星原更新】。'
+}

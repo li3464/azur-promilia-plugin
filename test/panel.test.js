@@ -74,17 +74,28 @@ test('同步 CLI、HTTP 鉴权与保存、QQ 绑定及两种面板出图', async
   }
   delete process.env.AZUR_PANEL_URL
   process.env.AZUR_PANEL_READ_TOKEN = readToken
-  assert.match(await command('#星原面板'), /还没有配置/)
+  assert.match(await command('#星原面板 ' + uid), /还没有配置/)
   process.env.AZUR_PANEL_URL = base
-  assert.match(await command('#星原面板'), /请先发送/)
-  assert.match(await command('#星原绑定UID ' + uid), /已绑定/)
+  for (const msg of ['!面板', '!小玉面板', '!更新面板']) {
+    assert.match(await command(msg), /请先发送【#星原绑定uid 你的UID】.*【!绑定uid 你的UID】/)
+  }
+  assert.match(await command('!绑定uid 000'), /UID 格式不正确/)
+  assert.match(await command('!绑定uid abc'), /UID 格式不正确/)
+  assert.match(await command('#星原绑定UID ' + uid), /绑定星原 UID 成功/)
   assert.match(await command('#星原面板'), /暂无已同步/)
   assert.match(await command('#星原更新面板'), /panel-service\/sync\.js/)
-  assert.match(await command('星原 uID'), new RegExp(uid))
-  assert.match(await command('#星原绑定+123456789'), /已绑定星原 UID 123456789/)
+  assert.match(await command('!绑定uid ' + uid), /这个星原 UID 已绑定/)
+  assert.match(await command('星原 uID'), new RegExp('1\\. ' + uid + ' · ☑ 当前使用'))
+  assert.equal(await command('!uid', async (plugin, template, card) => {
+    assert.equal(card.heading, '星原 UID 绑定列表')
+    assert.equal(card.entries[0].command, '☑ 当前使用')
+    return 'uid image'
+  }), 'uid image')
+  assert.match(await command('!切换uid'), /当前只绑定了一个/)
+  assert.match(await command('#星原绑定+123456789'), /绑定星原 UID 成功：123456789/)
   assert.match(await command('#星原切换uid'), new RegExp(uid))
-  assert.match(await command('#星原切换UID123456789'), /已切换至星原 UID 123456789/)
-  assert.match(await command('#星原删除uid'), new RegExp('当前星原 UID：' + uid))
+  assert.match(await command('#星原切换UID123456789'), /已切换至星原 UID：123456789/)
+  assert.match(await command('#星原删除uid'), new RegExp(uid + ' · ☑ 当前使用'))
   assert.match(await command('#星原删除uid 123456789'), /尚未绑定/)
 
 
@@ -112,6 +123,7 @@ test('同步 CLI、HTTP 鉴权与保存、QQ 绑定及两种面板出图', async
   assert.equal((await fetchProfile('GET', readToken)).status, 200)
   process.env.AZUR_PANEL_READ_TOKEN = 'wrong'
   assert.match(await command('#星原小玉面板'), /鉴权失败/)
+  assert.match(await command('!更新面板 ' + uid), /鉴权失败/)
   process.env.AZUR_PANEL_READ_TOKEN = readToken
 
   for (const [message, heading, entry] of [
@@ -130,7 +142,26 @@ test('同步 CLI、HTTP 鉴权与保存、QQ 绑定及两种面板出图', async
   }
   assert.match(await command('#星原小玉面板', async () => false), /缺失属性未观测/)
   assert.match(await command('星原 面板列表'), /涂山小玉/)
-  assert.match(await command('#星原 面板更新'), /已读取最新快照.*\n涂山小玉、米砂\n快照时间/)
+  assert.equal(await command('#星原 面板更新', async (plugin, template, card) => {
+    assert.match(card.summary, /获取角色面板数据成功.*涂山小玉、米砂/)
+    assert.match(card.note, /快照时间/)
+    assert.match(card.hint, /【#星原角色名面板】/)
+    assert.match(card.source, /面板同步服务/)
+    return 'refresh list image'
+  }), 'refresh list image')
+  assert.match(await command('！ 更新面板'), /请求过快，请 \d+ 秒后再试/)
+  const now = Date.now
+  Date.now = () => now() + 21_000
+  try {
+    assert.match(await command('!更新面板'), /面板快照未变化/)
+    const changed = fromExport(input)
+    changed.characters[0].level++
+    assert.equal((await fetchProfile('PUT', uploadToken, changed)).status, 200)
+    Date.now = () => now() + 42_000
+    assert.match(await command('!更新面板'), /获取角色面板数据成功/)
+  } finally {
+    Date.now = now
+  }
   assert.match(await command('星原 凃山小玉 详情' + uid, undefined, { user_id: '43' }), /涂山小玉 · 角色面板/)
   assert.match(await command('#星原小玉面板', undefined, {
     user_id: '43', atBot: true, self_id: 99, message: [{ type: 'at', qq: 99 }, { type: 'at', qq: 42 }]
@@ -139,22 +170,24 @@ test('同步 CLI、HTTP 鉴权与保存、QQ 绑定及两种面板出图', async
   assert.match(await command('#星原小玉面板', undefined, {
     message: [{ type: 'at', qq: 42 }, { type: 'at', qq: 43 }]
   }), /只 @ 一位/)
-  assert.match(await command('！ 更新面板'), /已读取最新快照/)
   assert.match(await command('!小玉面板 ' + uid, undefined, { user_id: '43' }), /涂山小玉 · 角色面板/)
   assert.match(await command('！ 小玉面板', undefined, {
     user_id: '43', message: [{ type: 'at', qq: 42 }]
   }), /涂山小玉 · 角色面板/)
-  assert.match(await command('!绑定uid ' + uid, undefined, { user_id: '43' }), /已绑定/)
+  assert.match(await command('!绑定uid ' + uid, undefined, { user_id: '43' }), /绑定星原 UID 成功/)
   assert.match(await command('！ 解绑UID', undefined, { user_id: '43' }), /已解除绑定/)
   assert.match(await command('#星原UID', undefined, { user_id: '43' }), /请先发送/)
   assert.equal(await handleQuery({ msg: '#星原小玉伤害' }), false)
 
-  assert.match(await command('#星原诺诺面板'), /没有这个角色/)
+  assert.match(await command('!诺诺面板'), /暂无【诺诺】的面板数据.*sync\.js.*【#星原更新面板】/)
+  assert.match(await command('#星原未知角色面板'), /未能识别角色【未知角色】/)
+  assert.match(await command('!面板 123456789'), /暂无已同步.*【#星原更新面板】/)
   assert.equal((await fetchProfile('DELETE', readToken)).status, 401)
   assert.equal((await fetchProfile('DELETE', uploadToken)).status, 200)
   assert.match(await command('#星原面板'), /暂无已同步/)
   await close()
   assert.match(await command('#星原面板'), /连不上/)
+  assert.match(await command('!更新面板 ' + uid, undefined, { user_id: '44' }), /连不上/)
   await assert.rejects(upload(fixture), /无法连接/)
   assert.match(await command('#星原解绑UID'), /已解除绑定/)
 })
@@ -205,6 +238,7 @@ test('插件入口区分面板刷新及插件强制更新，只允许群聊主�
     writeFile(join(root, 'lib', 'plugins', 'plugin.js'), 'export default class { constructor (config) { this.rule = config.rule } }'),
     cp(new URL('../index.js', import.meta.url), join(directory, 'index.js')),
     cp(new URL('../src/command-patterns.js', import.meta.url), join(directory, 'src', 'command-patterns.js')),
+    cp(new URL('../src/messages.js', import.meta.url), join(directory, 'src', 'messages.js')),
     writeFile(join(directory, 'src', 'runtime.js'), 'export const handleQuery = () => true; export const reloadCommands = () => {}'),
     writeFile(join(directory, 'src', 'update.js'), 'export const updatePlugin = (_, { force }) => force ? "forced" : "normal"')
   ])

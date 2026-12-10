@@ -1,3 +1,4 @@
+import { messages as m } from './src/messages.js'
 import plugin from '../../lib/plugins/plugin.js'
 import { handleQuery, reloadCommands } from './src/runtime.js'
 import { updatePlugin } from './src/update.js'
@@ -24,7 +25,7 @@ export class AzurPromilia extends plugin {
   async update (e) {
     if (!e.isGroup) return false
     if (!e.isMaster) {
-      await e.reply('只有机器人主人可以更新星原插件。')
+      await e.reply(m.updateOwner)
       return true
     }
 

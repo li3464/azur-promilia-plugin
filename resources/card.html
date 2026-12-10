@@ -360,7 +360,10 @@
     {{/each}}
     {{else}}
     <h1 class="section-title">{{heading}}</h1>
-    {{if kind === 'panel'}}<p class="note">{{note}}</p>{{/if}}
+    {{if kind === 'panel'}}
+    {{if summary}}<p class="note">{{summary}}</p>{{/if}}
+    {{if note}}<p class="note">{{note}}</p>{{/if}}
+    {{/if}}
     <div class="grid">
       {{each entries entry}}
       <article class="tile">
@@ -371,6 +374,7 @@
     </div>
     {{/if}}
     {{if kind === 'panel' && hint}}<p class="note">{{hint}}</p>{{/if}}
+    {{if kind === 'panel' && source}}<footer>{{source}}</footer>{{/if}}
     {{if kind !== 'help' && kind !== 'panel'}}<footer>资料与立绘来源 · 蓝色星原 BWIKI</footer>{{/if}}
     {{/if}}
   </main>
