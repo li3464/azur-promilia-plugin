@@ -38,12 +38,12 @@ export async function updatePlugin (reloadCommands) {
     const after = await git('rev-parse', 'HEAD')
     if (before !== after) {
       pendingReload = true
-      const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js')
+      const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js', 'panel-service/protocol.js')
       restartRequired ||= Boolean(changed)
     }
     if (!pendingReload) {
       return restartRequired
-        ? '星原插件已是最新版本。插件加载入口变更仍需重启 Miao-Yunzai 后生效。'
+        ? '星原插件已是最新版本。插件入口或共享协议变更仍需重启 Miao-Yunzai 后生效。'
         : '星原插件已是最新版本。'
     }
 
@@ -56,7 +56,7 @@ export async function updatePlugin (reloadCommands) {
 
     pendingReload = false
     return restartRequired
-      ? '星原更新成功。插件加载入口变更需重启 Miao-Yunzai 后生效。'
+      ? '星原更新成功。插件入口或共享协议变更需重启 Miao-Yunzai 后生效。'
       : '星原更新成功'
   } catch {
     return '星原插件更新失败。请检查服务器上的 Git、网络连接及插件的 origin 分支。'

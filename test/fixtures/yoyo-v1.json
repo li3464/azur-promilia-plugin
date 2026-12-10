@@ -1,0 +1,33 @@
+{
+  "format": "yoyo-data",
+  "schema_version": 1,
+  "exported_at": "2026-11-28T03:00:00Z",
+  "account": { "uid": "999999999999999999999999", "nickname": "TEST ONLY" },
+  "characters": [
+    { "id": "101010", "instance_id": "90071992547409931", "level": 20, "exp": 0, "rank": 0 },
+    { "id": "107002", "instance_id": "90071992547409932", "level": 10, "exp": 0, "rank": 0 }
+  ],
+  "items": [],
+  "gacha": [],
+  "promilia": {
+    "schema_version": 1,
+    "export_revision": 2,
+    "coverage": {},
+    "shops": [],
+    "inventory": [],
+    "currencies": [],
+    "handbook": [],
+    "loadouts": {
+      "characters": [
+        {
+          "characterId": "101010",
+          "characterInstanceId": "90071992547409931",
+          "soulEssenceId": "90071992547409933",
+          "petInstanceId": "90071992547409934",
+          "ornamentIds": [null, "90071992547409935"],
+          "observedAt": 1795834800
+        }
+      ]
+    }
+  }
+}

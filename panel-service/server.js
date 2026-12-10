@@ -2,7 +2,8 @@ import { createServer } from 'node:http'
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { initConfig, loadConfig } from './config.js'
 import { validateProfile, validUid } from './protocol.js'
 
 export function uidToken (secret, uid) {
@@ -46,7 +47,9 @@ export function panelServer ({ directory, uploadSecret, readToken }) {
       }
       let profile
       try {
-        profile = validateProfile(JSON.parse(Buffer.concat(chunks)), uid)
+        const input = JSON.parse(Buffer.concat(chunks))
+        if (validUid(input?.uid) && input.uid !== uid) return send(400, { error: 'uid_mismatch' })
+        profile = validateProfile(input, uid)
       } catch {
         return send(400, { error: 'invalid_profile' })
       }
@@ -65,17 +68,35 @@ export function panelServer ({ directory, uploadSecret, readToken }) {
   })
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const { AZUR_PANEL_UPLOAD_SECRET, AZUR_PANEL_READ_TOKEN, AZUR_PANEL_PORT, AZUR_PANEL_DATA } = process.env
-  if (process.argv[2] === 'token') {
-    if (!AZUR_PANEL_UPLOAD_SECRET) throw new Error('请设置 AZUR_PANEL_UPLOAD_SECRET')
-    console.log(uidToken(AZUR_PANEL_UPLOAD_SECRET, process.argv[3] || ''))
-  } else {
-    const port = Number(AZUR_PANEL_PORT || '3876')
-    panelServer({
-      directory: resolve(AZUR_PANEL_DATA || 'panel-data'),
-      uploadSecret: AZUR_PANEL_UPLOAD_SECRET,
-      readToken: AZUR_PANEL_READ_TOKEN
-    }).listen(port, '127.0.0.1', () => console.log('星原面板服务：http://127.0.0.1:' + port))
+async function main () {
+  if (process.argv[2] === 'init') {
+    await initConfig()
+    console.log('已生成 panel-service/.env。请妥善保管两段密钥。')
+    return
   }
+  const { AZUR_PANEL_UPLOAD_SECRET, AZUR_PANEL_READ_TOKEN, AZUR_PANEL_PORT, AZUR_PANEL_DATA } = await loadConfig()
+  if (process.argv[2] === 'token') {
+    console.log(uidToken(AZUR_PANEL_UPLOAD_SECRET, process.argv[3] || ''))
+    return
+  }
+  if (process.argv[2]) throw new Error('用法：node panel-service/server.js [init | token 游戏UID]')
+  const port = Number(AZUR_PANEL_PORT || '3876')
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('AZUR_PANEL_PORT 必须是 1 至 65535 的整数。')
+  const server = panelServer({
+    directory: AZUR_PANEL_DATA ? resolve(AZUR_PANEL_DATA) : fileURLToPath(new URL('../panel-data/', import.meta.url)),
+    uploadSecret: AZUR_PANEL_UPLOAD_SECRET,
+    readToken: AZUR_PANEL_READ_TOKEN
+  })
+  server.on('error', error => {
+    console.error(error.code === 'EADDRINUSE' ? '面板端口已被占用：' + port : error.message)
+    process.exitCode = 1
+  })
+  server.listen(port, '127.0.0.1', () => console.log('星原面板服务：http://127.0.0.1:' + port))
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => {
+    console.error(error.message)
+    process.exitCode = 1
+  })
 }

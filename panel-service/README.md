@@ -1,31 +1,62 @@
 # 星原面板同步服务
 
-Node.js 18+，无额外依赖。服务保存主动共享的角色快照。机器人按 UID 查自己的面板数据库，数据来自游戏导出工具或你接入的采集端。
+需要 Node.js 18 或以上，无额外依赖。从插件根目录运行。服务只监听本机，存储玩家主动共享的角色快照。
 
-## 启动
+## 初始化与启动
 
-1. 生成两段彼此独立的随机密钥，分别设置到服务进程的 `AZUR_PANEL_UPLOAD_SECRET` 与 `AZUR_PANEL_READ_TOKEN`。两者均至少 32 字符。
-2. 运行 `node panel-service/server.js`。默认监听 `127.0.0.1:3876`，快照写入 `panel-data/`。可用 `AZUR_PANEL_PORT` 和 `AZUR_PANEL_DATA` 改端口与存储目录。
-3. 在 Yunzai 进程启动环境中设置 `AZUR_PANEL_URL=http://127.0.0.1:3876` 和相同的 `AZUR_PANEL_READ_TOKEN`，然后启动 Yunzai。远程访问请通过 HTTPS 反向代理，服务本身只监听回环地址。
+```text
+node panel-service/server.js init
+node panel-service/server.js
+```
+
+第一条命令根据 `panel-service/.env.example` 生成 `panel-service/.env`，写入两段独立随机密钥。已有配置会保留。第二条命令启动服务，默认地址为 `http://127.0.0.1:3876`，数据写入仓库下的 `panel-data/`。可在配置中指定端口和绝对存储目录，同名进程环境变量优先。
+
+在 **Yunzai 的启动环境**设置 `AZUR_PANEL_URL=http://127.0.0.1:3876` 和配置文件中的 `AZUR_PANEL_READ_TOKEN`，再启动或重启 Yunzai。PowerShell 可用 `$env:AZUR_PANEL_URL = 'http://127.0.0.1:3876'`，Linux shell 可用 `export AZUR_PANEL_URL=http://127.0.0.1:3876`，读取令牌用同样方法设置。跨机器访问使用专用 HTTPS 站点根地址，反向代理转发至回环端口。上传主密钥仅留在服务端。
+
+### Windows 长期运行
+
+在任务计划程序创建任务，触发器选「启动时」。操作设为「启动程序」，程序填 Node.js 的绝对路径，参数填 `panel-service/server.js`，「起始于」填插件根目录。用对配置有读取权限、对数据目录有写入权限的任务账户运行，限制其他账户读取配置。取消「运行超过指定时间后停止任务」，可启用失败后每分钟重新启动和「不启动新实例」。
+
+### Linux 长期运行
+
+用专用服务账户运行，确保该账户可以读取插件和配置并写入数据目录。将下列配置保存为 `/etc/systemd/system/azur-panel.service`，按实际部署修改用户与路径。检查 Node.js 绝对路径后，运行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now azur-panel`，用 `journalctl -u azur-panel` 查看日志。
+
+```ini
+[Unit]
+Description=Azur Promilia panel service
+After=network.target
+
+[Service]
+User=azur-panel
+WorkingDirectory=/opt/azur-promilia-plugin
+ExecStart=/usr/bin/node panel-service/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+更新面板服务代码或配置后，重启面板服务进程。
 
 ## 从游戏导出同步
 
-服务管理员核对账号归属并征得共享同意后，以同一上传主密钥运行 `node panel-service/server.js token 游戏UID`。只把生成的 UID 专属令牌交给该玩家。
-
-同步机器设置 `AZUR_PANEL_URL` 和 `AZUR_PANEL_SYNC_TOKEN`，运行：
+管理员核对账号归属并征得共享同意后运行 `node panel-service/server.js token 游戏UID`，只把生成的 UID 专属令牌交给该玩家。同步机器设置 `AZUR_PANEL_URL` 和 `AZUR_PANEL_SYNC_TOKEN`，然后运行：
 
 ```text
-node panel-service/sync.js 路径/data.json --watch
+node panel-service/sync.js "路径/data.json" --watch
 ```
 
-支持[星图导出协议 yoyo-data v1](https://promilia.wiki/help/data-import)。有导出权限且文件被新快照更新后，同步端会自动发现并上传。省略 `--watch` 只同步一次。导出工具的资格和是否能自动写文件由它决定。本插件只读取已产生的导出文件。适配器只上传角色等级、临阶及已观测的配装实例标识，原始文件、抽卡、背包和登录数据留在本地。
+支持[星图 yoyo-data v1](https://promilia.wiki/help/data-import)。导出文件更新后会自动上传，省略 `--watch` 可只上传一次。星图何时生成文件取决于采集端。同步端只上传角色等级、已记录的临阶和匹配角色的配装实例 ID。原始导出、抽卡、背包和登录数据留在本地。实例 ID 不能直接当作装备名称，缺失属性保持未知。无角色记录时会提示重新采集，不覆盖已有快照。
+
+QQ 发送 `#星原绑定UID 游戏UID`，再发送 `#星原面板` 或 `#星原小玉面板`。
 
 ## 接入自有采集端
 
-- `PUT /v1/profiles/{uid}` 用 UID 专属令牌推送 JSON。账号路径和正文 UID 必须一致。
+- `PUT /v1/profiles/{uid}` 用 UID 专属令牌推送 JSON，路径和正文 UID 必须一致。
 - `GET /v1/profiles/{uid}` 用机器人读取令牌取快照。
 - `DELETE /v1/profiles/{uid}` 用 UID 专属令牌删除快照。
 
-正文示意：`{"uid":"123456789","observedAt":"2026-12-04T00:00:00Z","characters":[{"id":"101010","name":"涂山小玉","level":80,"fields":[{"label":"攻击力","value":"2300"}]}]}`。采集端只应发送实际观测到的数值；缺失字段可以省略。时间必须为 ISO 日期，字段值必须为字符串。
+使用 `Authorization: Bearer <令牌>`。请求正文包含字符串 `uid`、ISO 8601 字符串 `observedAt` 和 `characters` 数组。角色条目包含 `id`、`name`、整数 `level` 和 `fields` 数组。每个额外字段的 `label`、`value` 为字符串。没有观测到的字段可以省略，或者提交空的 `fields`。
 
-上传后，任何能用这台机器人的人都可能通过对应 UID 查看该快照。UID 绑定只是查询快捷方式。仅同步明确同意共享的数据。取消分享应删除服务快照，QQ 解绑只解除该 QQ 的关联。
+知道 UID 且能使用这台机器人的人可以查询已分享的快照。QQ 解绑只解除该 QQ 的关联。停止分享时先停止同步，再用 `DELETE` 删除服务中的快照。

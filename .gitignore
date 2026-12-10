@@ -2,3 +2,4 @@ wiki/.site/
 wiki/dist/
 /panel-data/
 wiki/.azur-wiki-deploy.tar.gz
+/panel-service/.env
