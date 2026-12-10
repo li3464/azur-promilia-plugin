@@ -4,8 +4,8 @@ import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=2'
 import {
-  accountCommand, help, panelTarget, query, roster, showUid, splitCommand
-} from './command-patterns.js'
+  accountCommand, help, importData, panelTarget, query, roster, showUid, splitCommand
+} from './command-patterns.js?import=1'
 import { helpGroups, messages as m, shortcutNote } from './messages.js'
 
 const pluginName = basename(fileURLToPath(new URL('../', import.meta.url)))
@@ -95,8 +95,10 @@ async function changeAccount (redis, key, action, target) {
   }
   const removed = target || active
   known.splice(known.indexOf(removed), 1)
-  if (!known.length) await redis.del(key)
-  else {
+  if (!known.length) {
+    if (saved.importedAt) await redis.hSet(key, { uid: '', uids: '' })
+    else await redis.del(key)
+  } else {
     if (active === removed) active = known[0]
     await save()
   }
@@ -126,6 +128,87 @@ async function refreshSnapshot (key, fetchProfile) {
   }
 }
 
+async function applyImportedBinding (redis, qq, refresh) {
+  const key = accountKey(qq)
+  const current = await redis.hGet(key, 'uid')
+  if (validUid(current) && !refresh) return current
+  const { AZUR_PANEL_URL, AZUR_PANEL_READ_TOKEN } = process.env
+  if (!AZUR_PANEL_URL || !AZUR_PANEL_READ_TOKEN) return current
+  let binding
+  try {
+    const url = new URL('/v1/bindings/' + qq, panelUrl(AZUR_PANEL_URL))
+    const response = await fetch(url, {
+      headers: { authorization: 'Bearer ' + AZUR_PANEL_READ_TOKEN },
+      redirect: 'error', signal: AbortSignal.timeout(3500)
+    })
+    if (!response.ok) return current
+    binding = await response.json()
+  } catch {
+    return current
+  }
+  if (!validUid(binding?.activeUid) || !Array.isArray(binding.uids) ||
+      !Number.isFinite(Date.parse(binding.updatedAt))) return current
+  const latest = await redis.hGetAll(key)
+  if (Date.parse(latest.importedAt) >= Date.parse(binding.updatedAt)) return latest.uid
+  const uids = [...new Set([...(latest.uids || '').split(','), latest.uid, ...binding.uids, binding.activeUid].filter(validUid))]
+  const active = refresh || !validUid(latest.uid) ? binding.activeUid : latest.uid
+  await redis.hSet(key, { uid: active, uids: uids.join(','), importedAt: binding.updatedAt })
+  return active
+}
+
+async function replyImport (event) {
+  const qq = String(event.user_id ?? '')
+  const { AZUR_PANEL_URL, AZUR_PANEL_PUBLIC_URL, AZUR_PANEL_TICKET_TOKEN } = process.env
+  if (!AZUR_PANEL_TICKET_TOKEN) return event.reply(m.importNotConfigured)
+  let publicBase
+  try {
+    publicBase = panelUrl(AZUR_PANEL_PUBLIC_URL || AZUR_PANEL_URL)
+    if (publicBase.protocol !== 'https:' || /^(localhost|127(?:\.\d+){3}|\[::1\])$/i.test(publicBase.hostname)) throw new Error()
+  } catch {
+    return event.reply(m.importPublicUrl)
+  }
+  let send = message => event.reply(message)
+  if (event.isGroup) {
+    const bot = event.bot || globalThis.Bot
+    let friend
+    try { friend = await bot?.pickFriend?.(event.user_id) } catch {}
+    if (!friend?.sendMsg) return event.reply(m.importPrivate)
+    send = message => friend.sendMsg(message)
+  }
+  if (!validUid(qq)) return event.reply(m.importFailed)
+  let link
+  try {
+    const response = await fetch(new URL('/v1/import-tickets', panelUrl(AZUR_PANEL_URL)), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+      headers: { authorization: 'Bearer ' + AZUR_PANEL_TICKET_TOKEN, 'content-type': 'application/json' },
+      body: JSON.stringify({ qq })
+    })
+    if (response.status === 503) return event.reply(m.importNotConfigured)
+    if (!response.ok) return event.reply(m.importFailed)
+    const { ticket } = await response.json()
+    if (!/^[\w-]{1,160}\.[\w-]{43}$/.test(ticket)) return event.reply(m.importFailed)
+    link = new URL('/import', publicBase)
+    link.hash = 'ticket=' + ticket
+  } catch {
+    return event.reply(m.importFailed)
+  }
+  const messages = [m.importIntro, link.href, m.importSteps]
+  try {
+    const bot = event.bot || globalThis.Bot
+    const maker = typeof event.makeForwardMsg === 'function' ? event : bot
+    let forward
+    try {
+      forward = await maker?.makeForwardMsg?.(messages.map(message => ({
+        user_id: event.self_id, nickname: '星原面板', message
+      })))
+    } catch {}
+    await send(forward || messages.join('\n\n'))
+  } catch {
+    return event.reply(event.isGroup ? m.importPrivate : m.importFailed)
+  }
+  if (event.isGroup) return event.reply(m.importSent)
+}
+
 async function accountReply (event, { body: message, shortcut }) {
   const account = accountCommand.exec(message)
   const showAccount = showUid.test(message)
@@ -142,6 +225,7 @@ async function accountReply (event, { body: message, shortcut }) {
     }
     if (!validUid(owner) || !redis) return { text: m.accountUnavailable }
     try {
+      if (showAccount) await applyImportedBinding(redis, owner, false)
       return await changeAccount(redis, accountKey(owner), action, target)
     } catch {
       return { text: m.accountUnavailable }
@@ -165,7 +249,7 @@ async function accountReply (event, { body: message, shortcut }) {
     const qq = mentioned == null ? owner : String(mentioned)
     if (!validUid(qq) || !redis) return { text: m.accountUnavailable }
     try {
-      uid = await redis.hGet(accountKey(qq), 'uid')
+      uid = await applyImportedBinding(redis, qq, refresh && mentioned == null)
     } catch {
       return { text: m.accountUnavailable }
     }
@@ -245,6 +329,10 @@ function panelReply (profile, queryName, refresh, unchanged) {
 export async function handleQuery (event) {
   const command = splitCommand(event.msg)
   if (!command) return false
+  if (importData.test(command.body)) {
+    await replyImport(event)
+    return true
+  }
   const reply = await accountReply(event, command) ?? guideReply(command)
   if (!reply) return false
 

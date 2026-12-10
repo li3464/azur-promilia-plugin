@@ -206,7 +206,7 @@ test('面板初始化生成独立密钥，令牌命令读取配置且重复初�
   const service = join(directory, 'panel-service')
   await mkdir(service)
   await writeFile(join(directory, 'package.json'), '{"type":"module"}')
-  const files = ['server.js', 'protocol.js', 'config.js', '.env.example']
+  const files = ['server.js', 'protocol.js', 'config.js', 'import-page.js', '.env.example']
   await Promise.all(files.map(file => cp(new URL('../panel-service/' + file, import.meta.url), join(service, file))))
   const executable = join(service, 'server.js')
   const env = { ...process.env }
@@ -220,8 +220,16 @@ test('面板初始化生成独立密钥，令牌命令读取配置且重复初�
   const read = /^AZUR_PANEL_READ_TOKEN=([a-f0-9]{64})$/m.exec(config)?.[1]
   assert.ok(upload && read && upload !== read)
   assert.equal((await serviceCommand('token', uid)).stdout.trim(), uidToken(upload, uid))
-  await assert.rejects(serviceCommand('init'), /已存在/)
-  assert.equal(await readFile(configPath, 'utf8'), config)
+  const ticket = /^AZUR_PANEL_TICKET_TOKEN=([a-f0-9]{64})$/m.exec(config)?.[1]
+  assert.ok(ticket && ticket !== upload && ticket !== read)
+  await writeFile(configPath, config.replace(/^AZUR_PANEL_TICKET_TOKEN=.*$/m, ''))
+  await serviceCommand('init')
+  const migrated = await readFile(configPath, 'utf8')
+  assert.match(migrated, new RegExp(upload))
+  assert.match(migrated, new RegExp(read))
+  assert.match(migrated, /AZUR_PANEL_TICKET_TOKEN=[a-f0-9]{64}/)
+  await serviceCommand('init')
+  assert.equal(await readFile(configPath, 'utf8'), migrated)
 })
 
 

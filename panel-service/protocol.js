@@ -52,13 +52,70 @@ export function validateProfile (input, uid) {
   }
 }
 
+export const maxExportBytes = 20 * 1024 * 1024
+
+const stats = { hp: '生命值', attack: '攻击力', defense: '防御力', atk: '攻击', def: '防御', crit_rate: '暴击率', crit_damage: '暴击伤害' }
+const numericFields = new Set(['临阶', ...Object.values(stats)])
+const idFields = new Set(['灵子实例 ID', '奇波实例 ID', '饰品实例 ID'])
+const itemFields = new Set(['灵子', '装备'])
+
+export function importProfile (input) {
+  const profile = validateProfile(input, input?.uid)
+  for (const row of profile.characters) {
+    row.name = names[row.id] || '角色 ' + row.id
+    row.fields = row.fields.filter(({ label, value }) => {
+      if (numericFields.has(label)) return /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value) && Number.isFinite(Number(value))
+      if (idFields.has(label)) return validUid(value)
+      return itemFields.has(label) && /^ID [0-9]{1,24}(?: · 等级 \d{1,3})?(?: · 强化 \d{1,3})?$/.test(value)
+    })
+  }
+  return profile
+}
+
+function v2Fields (row, equipment) {
+  const fields = []
+  for (const [key, label] of Object.entries(stats)) {
+    const value = row[key] ?? row.attributes?.[key] ?? row.stats?.[key]
+    if (typeof value === 'number' && Number.isFinite(value)) fields.push({ label, value: String(value) })
+  }
+  const addItem = (item, label) => {
+    const itemId = id(item?.item_id)
+    if (!validUid(itemId)) return
+    const parts = ['ID ' + itemId]
+    if (validLevel(item.level)) parts.push('等级 ' + item.level)
+    if (validLevel(item.enhance_level)) parts.push('强化 ' + item.enhance_level)
+    fields.push({ label, value: parts.join(' · ') })
+  }
+  addItem(row.item, '灵子')
+  const seen = new Set()
+  for (const item of [...(Array.isArray(row.equipment) ? row.equipment : []), ...equipment]) {
+    const key = JSON.stringify([id(item?.instance_id), id(item?.item_id), item?.level, item?.enhance_level])
+    if (seen.has(key)) continue
+    seen.add(key)
+    if (fields.length >= 23) break
+    addItem(item, '装备')
+  }
+  return fields
+}
+
 export function fromExport (input) {
   const uid = id(input?.account?.uid)
-  if (!validUid(uid) || input.format !== 'yoyo-data' || input.schema_version !== 1 ||
-      !Array.isArray(input.characters) || !Array.isArray(input.items) || !Array.isArray(input.gacha)) {
-    throw new Error('导出文件缺少有效 UID、characters、items 或 gacha，或格式并非星图 yoyo-data v1。')
+  const v2 = input?.schema_version === 2
+  const arrays = ['items', 'gacha'].every(key => (v2 && input?.[key] === undefined) || Array.isArray(input?.[key]))
+  if (!validUid(uid) || input?.format !== 'yoyo-data' || ![1, 2].includes(input.schema_version) ||
+      !Array.isArray(input.characters) || !arrays) {
+    throw new Error('导出文件缺少有效 UID、角色或协议必需字段，或不是 yoyo-data v1/v2。')
   }
-  if (!input.characters.length) throw new Error('导出文件暂无角色记录，请在星图采集角色后重新导出。')
+  if (!input.characters.length || input.characters.length > 64) throw new Error('导出文件暂无角色或角色数量超限。')
+  const equipped = new Map()
+  if (v2 && Array.isArray(input.equipment)) {
+    for (const item of input.equipment) {
+      const owner = id(item?.equipped_on)
+      if (!validUid(owner)) continue
+      if (!equipped.has(owner)) equipped.set(owner, [])
+      if (equipped.get(owner).length < 64) equipped.get(owner).push(item)
+    }
+  }
   const loadouts = input.promilia?.loadouts?.characters
   const characters = input.characters.map(row => {
     const characterId = id(row?.id)
@@ -71,6 +128,7 @@ export function fromExport (input) {
       : undefined
     const fields = []
     if (validLevel(row?.rank)) fields.push({ label: '临阶', value: String(row.rank) })
+    if (v2) return { id: characterId, name: names[characterId] || '角色 ' + characterId, level: row.level, fields: [...fields, ...v2Fields(row, equipped.get(instance) || [])] }
     const essence = id(loadout?.soulEssenceId)
     if (essence && /[1-9]/.test(essence)) fields.push({ label: '灵子实例 ID', value: essence })
     const ornaments = Array.isArray(loadout?.ornamentIds) ? loadout.ornamentIds.map(id).filter(validUid) : []

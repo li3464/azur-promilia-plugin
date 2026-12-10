@@ -9,9 +9,19 @@ node panel-service/server.js init
 node panel-service/server.js
 ```
 
-第一条命令根据 `panel-service/.env.example` 生成 `panel-service/.env`，写入两段独立随机密钥。已有配置会保留。第二条命令启动服务，默认地址为 `http://127.0.0.1:3876`，数据写入仓库下的 `panel-data/`。可在配置中指定端口和绝对存储目录，同名进程环境变量优先。
+第一条命令根据 `panel-service/.env.example` 生成 `panel-service/.env`，补齐上传主密钥、读取令牌和票据令牌三段独立随机密钥。已有密钥会保留。第二条命令启动服务，默认地址为 `http://127.0.0.1:3876`，数据写入仓库下的 `panel-data/`。可在配置中指定端口和绝对存储目录，同名进程环境变量优先。
 
 在 **Yunzai 的启动环境**设置 `AZUR_PANEL_URL=http://127.0.0.1:3876` 和配置文件中的 `AZUR_PANEL_READ_TOKEN`，再启动或重启 Yunzai。PowerShell 可用 `$env:AZUR_PANEL_URL = 'http://127.0.0.1:3876'`，Linux shell 可用 `export AZUR_PANEL_URL=http://127.0.0.1:3876`，读取令牌用同样方法设置。跨机器访问使用专用 HTTPS 站点根地址，反向代理转发至回环端口。上传主密钥仅留在服务端。
+
+### 开启网页导入
+
+1. 在旧面板服务上重新运行 `node panel-service/server.js init`，再重启面板服务。
+2. 在 Yunzai 的启动环境设置和服务端相同的 `AZUR_PANEL_TICKET_TOKEN`，保留已有 `AZUR_PANEL_URL` 和 `AZUR_PANEL_READ_TOKEN`。给 Yunzai 设置可从手机访问的 `AZUR_PANEL_PUBLIC_URL=https://panel.example.com`。如果 `AZUR_PANEL_URL` 已是可公开访问的 HTTPS 根地址，可省略公开地址。服务端的 `.env.example` 也列出了此项，服务端自行监听回环，分享链接由 Yunzai 的环境生成。
+3. 重启 Yunzai。私聊发送 `!导入数据`，在网页选择或粘贴 `data.json`，确认后回 QQ 查询。凭据有效 30 分钟。下载的 Windows 脚本含长期个人令牌，请留在本人设备上。
+
+Cloudflare Tunnel 可将专用域名指向 `http://127.0.0.1:3876`。Nginx 则为面板建独立 HTTPS 虚拟主机，将该站点的路由代理到同一个回环地址。若希望允许直接上传最大 20 MiB 的原始导出，Nginx 将 `client_max_body_size` 设为 `20m`。默认网页和 Windows 脚本在本地先裁剪数据。避免在代理日志里记录鉴权头或 POST 正文。正常签发的链接使用 URL 片段，浏览器不会把它随网页 GET 发给代理。
+
+H5 使用专属票据或个人令牌进行写入，已有其他 QQ 所属快照及旧 UID 令牌快照受到覆盖保护。若要将旧快照迁移到网页导入，先保存可信的导出，再由管理员用原 UID 令牌通过 DELETE 移除旧快照，最后让玩家用专属链接重新导入。服务能验证链接关联的 QQ，游戏 UID 来自用户提供的导出，无法核证游戏账号所有权。机器人内可按 UID 查已共享的面板。
 
 ### Windows 长期运行
 
@@ -47,7 +57,7 @@ WantedBy=multi-user.target
 node panel-service/sync.js "路径/data.json" --watch
 ```
 
-支持[星图 yoyo-data v1](https://promilia.wiki/help/data-import)。导出文件更新后会自动上传，省略 `--watch` 可只上传一次。星图何时生成文件取决于采集端。同步端只上传角色等级、已记录的临阶和匹配角色的配装实例 ID。原始导出、抽卡、背包和登录数据留在本地。实例 ID 不能直接当作装备名称，缺失属性保持未知。无角色记录时会提示重新采集，不覆盖已有快照。
+支持[星图 yoyo-data v1](https://promilia.wiki/help/data-import)，以及悠悠 v2 的角色、已观测属性和配装字段。Windows 脚本随时可再次运行上传新导出。Node.js CLI 可用 QQ 个人令牌配合 `--qq-sync`，令牌首段为 `qq.` 时也会自动识别。原有 UID 令牌继续使用 PUT，可用 `--uid-sync` 明确指定。导出文件更新后会自动上传，省略 `--watch` 可只上传一次。星图何时生成文件取决于采集端。同步端只上传角色等级、已记录的临阶和匹配角色的配装实例 ID。原始导出、抽卡、背包和登录数据留在本地。实例 ID 不能直接当作装备名称，缺失属性保持未知。无角色记录时会提示重新采集，不覆盖已有快照。
 
 QQ 发送 `#星原绑定uid 游戏UID` 添加并选用账号。用 `#星原uid` 查看，用 `#星原切换uid [UID]` 切换，或用 `#星原删除uid [UID]`（别名 `#星原解绑uid`）解除当前或指定的绑定。
 
@@ -60,6 +70,9 @@ QQ 发送 `#星原绑定uid 游戏UID` 添加并选用账号。用 `#星原uid` 
 - `PUT /v1/profiles/{uid}` 用 UID 专属令牌推送 JSON，路径和正文 UID 必须一致。
 - `GET /v1/profiles/{uid}` 用机器人读取令牌取快照。
 - `DELETE /v1/profiles/{uid}` 用 UID 专属令牌删除快照。
+- `POST /v1/import-tickets` 用票据令牌签发 QQ 专属短期票据及个人同步令牌。
+- `POST /v1/import` 用短期票据或个人同步令牌导入面板并记录绑定。
+- `GET /v1/bindings/{qq}` 用机器人读取令牌查看导入绑定。
 
 使用 `Authorization: Bearer <令牌>`。请求正文包含字符串 `uid`、ISO 8601 字符串 `observedAt` 和 `characters` 数组。角色条目包含 `id`、`name`、整数 `level` 和 `fields` 数组。每个额外字段的 `label`、`value` 为字符串。没有观测到的字段可以省略，或者提交空的 `fields`。
 

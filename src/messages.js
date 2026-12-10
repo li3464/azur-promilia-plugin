@@ -7,6 +7,7 @@ export const helpGroups = [
     { title: '删除当前或指定 UID', command: '#星原删除uid' }
   ] },
   { title: '角色面板', entries: [
+    { title: '导入数据并自动绑定 QQ', command: '!导入数据' },
     { title: '已同步角色列表', command: '#星原面板' },
     { title: '读取最新同步快照', command: '#星原更新面板' },
     { title: '查询自己的角色', command: '#星原小玉面板' },
@@ -29,7 +30,14 @@ const update = '【#星原更新面板】（【!更新面板】）'
 const detail = '发送【#星原角色名面板】查看详情，也可使用【!小玉面板】。'
 const sync = '请确认星图导出包含角色数据，再用 sync.js 同步。'
 export const messages = {
-  bind,
+  bind: '还没有绑定星原 UID。发送【#星原导入数据】（【!导入数据】）上传后自动绑定。\n' + bind,
+  importNotConfigured: '星原导入尚未配置，请管理员为面板服务和 Yunzai 设置相同的 AZUR_PANEL_TICKET_TOKEN。',
+  importPublicUrl: '手机导入还需要公开 HTTPS 地址，请管理员设置 AZUR_PANEL_PUBLIC_URL 或使用外网 HTTPS 的 AZUR_PANEL_URL。',
+  importFailed: '暂时无法生成星原导入链接，请稍后重试或联系管理员检查票据配置。',
+  importPrivate: '导入链接关联你的 QQ，请私聊机器人发送【#星原导入数据】（【!导入数据】）。',
+  importSent: '专属导入链接已通过私聊发给你，请在 30 分钟内打开。',
+  importIntro: '这是你的 QQ 专属导入链接，30 分钟有效，请勿转发。',
+  importSteps: '选择 data.json 或粘贴导出 JSON，确认后自动绑定。手机可导入电脑导出的文件。回 QQ 发送【!面板】；已有绑定时用【!更新面板】切到刚导入的 UID。',
   invalidUid: 'UID 格式不正确，请发送【#星原绑定uid 你的UID】。UID 应为 1～24 位数字，且不能全为 0。',
   bound: uid => '绑定星原 UID 成功：' + uid,
   alreadyBound: uid => '这个星原 UID 已绑定：' + uid,

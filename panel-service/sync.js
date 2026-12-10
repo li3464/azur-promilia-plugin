@@ -1,8 +1,8 @@
 import { readFile, stat } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
-import { fromExport, panelUrl } from './protocol.js'
+import { fromExport, maxExportBytes, panelUrl } from './protocol.js'
 
-async function upload (file, base, token) {
+async function upload (file, base, token, qqSync) {
   let input
   try {
     input = JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''))
@@ -13,8 +13,8 @@ async function upload (file, base, token) {
   const profile = fromExport(input)
   let response
   try {
-    response = await fetch(new URL('/v1/profiles/' + profile.uid, base), {
-      method: 'PUT',
+    response = await fetch(new URL(qqSync ? '/v1/import' : '/v1/profiles/' + profile.uid, base), {
+      method: qqSync ? 'POST' : 'PUT',
       redirect: 'error',
       headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
       body: JSON.stringify(profile),
@@ -35,8 +35,12 @@ function explain (error) {
 }
 
 async function main () {
-  const [file, mode] = process.argv.slice(2)
-  if (!file || (mode && mode !== '--watch')) throw new Error('用法：node panel-service/sync.js <data.json> [--watch]')
+  const [file, ...options] = process.argv.slice(2)
+  const mode = options.includes('--watch')
+  if (!file || options.some(option => !['--watch', '--qq-sync', '--uid-sync'].includes(option)) ||
+      (options.includes('--qq-sync') && options.includes('--uid-sync'))) {
+    throw new Error('用法：node panel-service/sync.js <data.json> [--watch] [--qq-sync | --uid-sync]')
+  }
   let base
   try {
     base = panelUrl(process.env.AZUR_PANEL_URL || 'http://127.0.0.1:3876')
@@ -45,16 +49,17 @@ async function main () {
   }
   const token = process.env.AZUR_PANEL_SYNC_TOKEN
   if (!token) throw new Error('请设置 AZUR_PANEL_SYNC_TOKEN。')
+  const qqSync = options.includes('--qq-sync') || (!options.includes('--uid-sync') && token.startsWith('qq.'))
   let lastVersion
   let lastError
   do {
     try {
       const info = await stat(file)
       if (!info.isFile()) throw new Error('同步路径必须指向导出的 data.json 文件。')
-      if (info.size > 20 * 1024 * 1024) throw new Error('导出文件超过 20 MiB。')
+      if (info.size > maxExportBytes) throw new Error('导出文件超过 20 MiB。')
       const version = info.mtimeMs + ':' + info.size
       if (version !== lastVersion) {
-        await upload(file, base, token)
+        await upload(file, base, token, qqSync)
         lastVersion = version
       }
       lastError = undefined

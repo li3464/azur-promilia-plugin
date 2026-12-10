@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef5fa; color: #173047; font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 42rem; padding: 1.25rem; margin: auto; }
+h1 { margin: .3rem 0; line-height: 1.15; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+section, main > details { margin: 1rem 0; padding: 1.15rem; border: 1px solid #c6d8e7; background: #fff; border-radius: .8rem; }
+button, #drop { cursor: pointer; display: block; background: #174e76; color: #fff; border: 0; border-radius: .5rem; padding: .75rem 1rem; font: inherit; width: 100%; min-height: 46px; text-align: center; }
+button:disabled { opacity: .55; cursor: default; }
+input, textarea { font: inherit; width: 100%; margin: .45rem 0; }
+textarea, input[readonly] { padding: .65rem; border: 1px solid #8aa3b8; border-radius: .4rem; }
+summary { cursor: pointer; font-weight: 650; padding: .5rem 0; }
+section details { margin-top: .6rem; }
+#status, #preview { overflow-wrap: anywhere; }
+#file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#drop:focus-within, #drop.active, #drop:has(+ input:focus-visible) { outline: 3px solid #11899f; outline-offset: 2px; }
