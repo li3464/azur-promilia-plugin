@@ -13,7 +13,7 @@ const wiki = 'https://wiki.biligame.com/ap/'
 const listPage = wiki + encodeURIComponent('角色图鉴')
 const guidePage = wiki + encodeURIComponent('攻略')
 
-const help = '^#?星原\\s*(?:帮助)?$'
+const help = '^#?星原\\s*(?:帮助|面板帮助|菜单|指令|help)?$'
 const roster = '^#?星原\\s*(?:角色列表|角色图鉴)$'
 const query = '^#?星原\\s*(.{1,50}?)\\s*(图鉴|攻略)$'
 export const commands = [help, roster, query]
@@ -22,15 +22,29 @@ const lookup = new Map(characters.flatMap(character =>
   [character.name, ...character.aliases].map(name => [name, character])
 ))
 
-const helpEntries = [
-  { title: '角色列表', command: '#星原角色列表' },
-  { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
-  { title: '角色攻略', command: '#星原小玉攻略' },
-  { title: '绑定游戏 UID', command: '#星原绑定UID 123456789' },
-  { title: '解绑游戏 UID', command: '#星原解绑UID' },
-  { title: '查看已同步角色', command: '#星原面板' },
-  { title: '查询角色面板', command: '#星原小玉面板' },
-  { title: '插件更新 · 机器人主人', command: '#星原更新' }
+const helpGroups = [
+  { title: '账号与 UID', entries: [
+    { title: '绑定并选用 UID', command: '#星原绑定uid 123456789' },
+    { title: '查看已绑定 UID', command: '#星原uid' },
+    { title: '切换 UID（可加指定 UID）', command: '#星原切换uid' },
+    { title: '删除当前或指定 UID', command: '#星原删除uid' }
+  ] },
+  { title: '角色面板', entries: [
+    { title: '已同步角色列表', command: '#星原面板' },
+    { title: '读取最新同步快照', command: '#星原更新面板' },
+    { title: '查询自己的角色', command: '#星原小玉面板' },
+    { title: '查指定 UID', command: '#星原小玉面板 123456789' },
+    { title: '查群友（使用 QQ 的 @）', command: '#星原小玉面板@某人' }
+  ] },
+  { title: '图鉴与攻略', entries: [
+    { title: '角色列表', command: '#星原角色列表' },
+    { title: '角色图鉴', command: '#星原涂山小玉图鉴' },
+    { title: '角色攻略', command: '#星原小玉攻略' }
+  ] },
+  { title: '插件管理 · 群聊主人', entries: [
+    { title: '拉取插件更新', command: '#星原更新' },
+    { title: '拉取并重新加载指令', command: '#星原强制更新' }
+  ] }
 ]
 const guideNote = '攻略可能基于旧版本，请以游戏内数据为准。'
 
@@ -59,39 +73,94 @@ function createCard (kind, heading, details) {
   return { kind, title, heading, ...details }
 }
 
+const accountCommand = /^(绑定|切换|删除|解绑)\s*(?:uid\s*)?\+?\s*(.*)$/i
+const panelTarget = /^(更新面板|面板更新|(?:面板角色|角色面板|面板)(?:列表)?|.{1,50}?\s*(?:面板|面版|详情|详细))(?:\s*(\d+))?$/
+// Match account actions separately so refresh and list aliases never become role names.
+const listActions = /^(?:面板角色|角色面板|面板)(?:列表)?$/
+const refreshActions = /^(?:更新面板|面板更新)$/
+const accountKey = qq => 'azur-promilia:account:' + qq
+
+async function changeAccount (redis, key, action, target) {
+  const saved = await redis.hGetAll(key)
+  const known = [...new Set([...(saved.uids || '').split(','), saved.uid].filter(validUid))]
+  let active = validUid(saved.uid) ? saved.uid : known[0]
+  if (!action) {
+    return known.length
+      ? '当前星原 UID：' + active + '\n已绑定：' + known.join('、')
+      : '请先发送 #星原绑定uid 你的游戏UID。'
+  }
+  const save = () => redis.hSet(key, { uid: active, uids: known.join(',') })
+  if (action === '绑定') {
+    if (!known.includes(target)) known.push(target)
+    active = target
+    await save()
+    return '已绑定星原 UID ' + active + '。'
+  }
+  if (!known.length) return '还没有绑定星原 UID。'
+  if (target && !known.includes(target)) return '这个 UID 尚未绑定到你的 QQ。'
+  if (action === '切换') {
+    if (!target && known.length === 1) return '当前只绑定了一个星原 UID：' + active
+    active = target || known[(known.indexOf(active) + 1) % known.length]
+    await save()
+    return '已切换至星原 UID ' + active + '。'
+  }
+  const removed = target || active
+  known.splice(known.indexOf(removed), 1)
+  if (!known.length) {
+    await redis.del(key)
+    return '已解除绑定。'
+  }
+  if (active === removed) active = known[0]
+  await save()
+  return '已解除绑定 ' + removed + '。当前星原 UID：' + active
+}
+
 async function accountReply (event) {
-  const message = event.msg.normalize('NFKC').trim()
-  const bind = /^#?星原\s*绑定\s*(?:uid\s*)?(.*)$/i.exec(message)
-  const unbind = /^#?星原\s*解绑(?:\s*uid)?$/i.test(message)
-  const panel = /^#?星原\s*(.{0,50}?)\s*面板$/.exec(message)
-  if (!(bind || unbind || panel)) return
+  const message = /^#?星原\s*(.*)$/.exec((event.msg || '').normalize('NFKC').trim())?.[1]
+  if (!message) return
+  const account = accountCommand.exec(message)
+  const showUid = /^(?:查看\s*)?uid$/i.test(message)
+  const panel = panelTarget.exec(message)
+  if (!(account || showUid || panel)) return
   const owner = String(event.user_id ?? '')
   const redis = globalThis.redis
-  if (!/^[0-9]{1,24}$/.test(owner) || !redis) return { text: '星原账号存储暂不可用。' }
-  const key = 'azur-promilia:account:' + owner
-  let uid
-  try {
-    if (bind) {
-      uid = bind[1].trim()
-      if (!validUid(uid)) return { text: '请发送 #星原绑定UID 后加游戏里的数字 UID。' }
-      await redis.hSet(key, 'uid', uid)
-      return { text: '已绑定星原 UID ' + uid + '。' }
+  if (account || showUid) {
+    if (!validUid(owner) || !redis) return { text: '星原账号存储暂不可用。' }
+    const [, action, raw = ''] = account || []
+    const target = raw.trim()
+    if ((action === '绑定' || target) && !validUid(target)) {
+      return { text: '请在星原 UID 指令后填写游戏里的数字 UID。' }
     }
-    if (unbind) {
-      await redis.del(key)
-      return { text: '已解除绑定。' }
+    try {
+      return { text: await changeAccount(redis, accountKey(owner), action, target) }
+    } catch {
+      return { text: '星原账号存储暂不可用，请稍后再试。' }
     }
-    uid = await redis.hGet(key, 'uid')
-  } catch {
-    return { text: '星原账号存储暂不可用，请稍后再试。' }
   }
 
+  const [, action, explicitUid] = panel
   const { AZUR_PANEL_URL, AZUR_PANEL_READ_TOKEN } = process.env
   if (!AZUR_PANEL_URL || !AZUR_PANEL_READ_TOKEN) {
     return { text: '这台机器人还没有配置星原面板服务，请联系管理员。' }
   }
-  if (!uid) return { text: '请先发送 #星原绑定UID 你的游戏UID。' }
-  if (!validUid(uid)) return { text: '绑定的 UID 无效，请重新绑定。' }
+  let uid = explicitUid
+  if (!uid) {
+    const mentions = Array.isArray(event.message) ? event.message.filter(segment =>
+      segment.type === 'at' && String(segment.qq) !== String(event.self_id)) : []
+    const mentioned = mentions[0]?.qq ?? (!event.atBot ? event.at : undefined)
+    if (mentions.length > 1 || (mentioned != null && !validUid(String(mentioned)))) {
+      return { text: '查群友面板时请只 @ 一位群友。' }
+    }
+    const qq = mentioned == null ? owner : String(mentioned)
+    if (!validUid(qq) || !redis) return { text: '星原账号存储暂不可用。' }
+    try {
+      uid = await redis.hGet(accountKey(qq), 'uid')
+    } catch {
+      return { text: '星原账号存储暂不可用，请稍后再试。' }
+    }
+    if (!uid) return { text: mentioned == null ? '请先发送 #星原绑定uid 你的游戏UID。' : '这位群友还没有绑定星原 UID。' }
+  }
+  if (!validUid(uid)) return { text: 'UID 无效，请核对游戏 UID 或重新绑定。' }
   let base
   try {
     base = panelUrl(AZUR_PANEL_URL)
@@ -112,7 +181,7 @@ async function accountReply (event) {
   if (response.status === 401 || response.status === 403) {
     return { text: '星原面板服务鉴权失败，请联系管理员检查读取令牌。' }
   }
-  if (response.status === 404) return { text: '这个 UID 暂无已同步的角色面板，请先同步星图导出文件。' }
+  if (response.status === 404) return { text: '这个 UID 暂无已同步的角色面板。请先导出星图 data.json，配置同步令牌后运行 node panel-service/sync.js "路径/data.json"。' }
   if (!response.ok) return { text: '星原面板服务暂时不可用，请稍后再试。' }
 
   let profile
@@ -124,7 +193,8 @@ async function accountReply (event) {
     return { text: '星原面板快照格式异常，请重新同步或联系管理员。' }
   }
 
-  const queryName = panel[1].trim()
+  const refresh = refreshActions.test(action)
+  const queryName = refresh || listActions.test(action) ? '' : action.replace(/(?:面板|面版|详情|详细)$/, '').trim()
   const name = lookup.get(queryName)?.name || queryName
   const row = profile.characters.find(character => character.name === name)
   if (queryName && !row) return { text: '最新快照中没有这个角色。已同步：' + profile.characters.map(character => character.name).join('、') }
@@ -136,6 +206,10 @@ async function accountReply (event) {
     timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short'
   }).format(new Date(profile.observedAt))
   const note = (profile.timeSource === 'sync' ? '同步时间' : '快照时间') + ' · ' + time + '（北京时间）'
+  if (refresh) {
+    const names = profile.characters.map(character => character.name).join('、')
+    return { text: '已读取最新快照，共 ' + profile.characters.length + ' 名角色。\n' + names + '\n' + note }
+  }
   const hint = row ? '仅展示快照已有字段，缺失属性未观测。' : '发送 #星原角色名面板 查看详情。'
   const heading = row ? row.name + ' · 角色面板' : '已同步角色'
   return {
@@ -148,7 +222,7 @@ async function accountReply (event) {
 }
 
 export async function handleQuery (event) {
-  const reply = await accountReply(event) ?? replyToCommand(event.msg)
+  const reply = await accountReply(event) ?? replyToCommand((event.msg || '').normalize('NFKC').trim())
   if (!reply) return false
 
   let image
@@ -167,10 +241,10 @@ export async function handleQuery (event) {
 }
 
 export function replyToCommand (message) {
-  if (new RegExp(help).test(message)) {
+  if (new RegExp(help, 'i').test(message)) {
     return {
-      text: ['蓝色星原：旅谣', ...helpEntries.map(entry => entry.command)].join('\n'),
-      card: createCard('help', '指令手册', { entries: helpEntries })
+      text: ['蓝色星原：旅谣', ...helpGroups.flatMap(group => [group.title, ...group.entries.map(entry => entry.command)])].join('\n'),
+      card: createCard('help', '指令手册', { groups: helpGroups })
     }
   }
 

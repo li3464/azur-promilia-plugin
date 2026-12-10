@@ -9,7 +9,7 @@ let updating = false
 let pendingReload = false
 let restartRequired = false
 
-export async function updatePlugin (reloadCommands) {
+export async function updatePlugin (reloadCommands, { force = false } = {}) {
   if (updating) return '星原插件正在更新，请稍后再试。'
   if (!existsSync(new URL('../.git', import.meta.url))) {
     return '当前是手动安装的版本，请重新下载插件更新。'
@@ -41,7 +41,7 @@ export async function updatePlugin (reloadCommands) {
       const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js', 'panel-service/protocol.js')
       restartRequired ||= Boolean(changed)
     }
-    if (!pendingReload) {
+    if (!pendingReload && !force) {
       return restartRequired
         ? '星原插件已是最新版本。插件入口或共享协议变更仍需重启 Miao-Yunzai 后生效。'
         : '星原插件已是最新版本。'

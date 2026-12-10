@@ -71,6 +71,8 @@
     }
     .note { margin-top: 16px; color: #c2d5e2; line-height: 1.55; font-size: 16px; }
     .section-title { margin-bottom: 22px; }
+    .help-group + .help-group { margin-top: 26px; }
+    .help-group-title { color: #b9e8fc; margin-bottom: 12px; font-size: 22px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .tile { padding: 19px; border: 1px solid #4b6d83; border-radius: 13px; background: #25465c88; }
     .tile h2 { margin-bottom: 8px; font-size: 21px; overflow-wrap: anywhere; }
@@ -343,6 +345,18 @@
       </article>
       {{/each}}
     </div>
+    {{else if kind === 'help'}}
+    <h1 class="section-title">{{heading}}</h1>
+    {{each groups group}}
+    <section class="help-group">
+      <h2 class="help-group-title">{{group.title}}</h2>
+      <div class="grid">
+        {{each group.entries entry}}
+        <article class="tile"><h2>{{entry.title}}</h2><p>{{entry.command}}</p></article>
+        {{/each}}
+      </div>
+    </section>
+    {{/each}}
     {{else}}
     <h1 class="section-title">{{heading}}</h1>
     {{if kind === 'panel'}}<p class="note">{{note}}</p>{{/if}}
