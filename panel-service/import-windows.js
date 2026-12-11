@@ -4,14 +4,56 @@ function Scalar($value) {
   if ($value -is [string] -or $value -is [ValueType]) { return $value }
   return $null
 }
-function Item($value) {
-  return @{
-    instance_id = Scalar $value.instance_id
-    item_id = Scalar $value.item_id
-    equipped_on = Scalar $value.equipped_on
-    level = Scalar $value.level
-    enhance_level = Scalar $value.enhance_level
+function SelectFields($value, $keys) {
+  $record = @{}
+  foreach ($key in $keys) {
+    if ($null -ne $value.$key) {
+      $scalar = Scalar $value.$key
+      if ($null -ne $scalar) { $record[$key] = $scalar }
+    }
   }
+  return $record
+}
+function PanelMeasure($value) {
+  $scalar = Scalar $value
+  if ($null -ne $scalar) { return $scalar }
+  return SelectFields $value @('key','id','attr_id','value','attr_val','attr_value','val','base','base_value','bonus','bonus_value','unit')
+}
+function Metrics($value) {
+  if ($value -is [array]) {
+    return ,@(foreach ($entry in $value) { PanelMeasure $entry })
+  }
+  if ($null -eq $value) { return $null }
+  if ($null -ne $value.attr_id -or $null -ne $value.key) { return PanelMeasure $value }
+  $record = @{}
+  foreach ($key in $value.PSObject.Properties.Name) {
+    if ($key -match '^(hp|attack|atk|defense|def|speed|crit_rate|crit_damage|energy_recharge|[0-9]{1,24})$') {
+      $record[$key] = PanelMeasure $value.$key
+    }
+  }
+  return $record
+}
+function Skills($value) {
+  if ($value -is [array]) {
+    return ,@(foreach ($entry in $value) { SelectFields $entry @('id','skill_id','level','skill_level','lv') })
+  }
+  $record = @{}
+  foreach ($key in $value.PSObject.Properties.Name) {
+    if ($key -match '^[0-9]{1,24}$') {
+      $level = Scalar $value.$key
+      if ($null -ne $level) { $record[$key] = $level }
+      else { $record[$key] = SelectFields $value.$key @('level') }
+    }
+  }
+  return $record
+}
+function Item($value) {
+  if ($null -eq $value) { return $null }
+  $record = SelectFields $value @('id','guid','item_guid','instance_id','item_id','itemid','config_id','equipped_on','level','lv','enhance_level','rank','quality','rarity','slot','kind','set_id')
+  foreach ($key in @('attrs','attributes','main_attrs','main_attr','sub_attrs','affixes')) {
+    if ($null -ne $value.$key) { $record[$key] = Metrics $value.$key }
+  }
+  return $record
 }
 try {
   $path = $env:AZUR_FILE
@@ -28,15 +70,17 @@ try {
   $rows = @(foreach ($row in $data.characters) {
     $record = @{ id = Scalar $row.id; instance_id = Scalar $row.instance_id; level = Scalar $row.level; rank = Scalar $row.rank }
     if ($data.schema_version -eq 2) {
-      foreach ($key in @('hp','attack','defense','atk','def','crit_rate','crit_damage')) {
+      foreach ($key in @('hp','attack','defense','atk','def','speed','crit_rate','crit_damage','energy_recharge')) {
         foreach ($source in @($row, $row.attributes, $row.stats)) {
           if ($null -ne $source -and $null -ne $source.$key) {
-            $record[$key] = Scalar $source.$key
+            $record[$key] = PanelMeasure $source.$key
             break
           }
         }
       }
-      if ($null -ne $row.item) { $record.item = Item $row.item }
+      if ($row.PSObject.Properties.Name -contains 'item') { $record.item = Item $row.item }
+      if ($null -ne $row.attrs) { $record.attrs = Metrics $row.attrs }
+      if ($null -ne $row.skills) { $record.skills = Skills $row.skills }
       $record.equipment = @(foreach ($entry in @($row.equipment | Select-Object -First 64)) { Item $entry })
     }
     $record
@@ -50,14 +94,43 @@ try {
   if ($data.schema_version -eq 1) {
     $safe.items = @()
     $safe.gacha = @()
-    $safe.promilia = @{ loadouts = @{ characters = @(foreach ($loadout in @($data.promilia.loadouts.characters)) {
-      if ($loadout.characterInstanceId -notin $rows.instance_id -or $null -eq $loadout.characterInstanceId) { continue }
-      @{
-        characterId = Scalar $loadout.characterId; characterInstanceId = Scalar $loadout.characterInstanceId
-        soulEssenceId = Scalar $loadout.soulEssenceId; petInstanceId = Scalar $loadout.petInstanceId
-        ornamentIds = @(foreach ($ornament in @($loadout.ornamentIds | Select-Object -First 20)) { Scalar $ornament })
+
+  }
+  $bindings = @(foreach ($loadout in @($data.promilia.loadouts.characters)) {
+    if ($null -ne $loadout.characterInstanceId -and $loadout.characterInstanceId -in $rows.instance_id) {
+      $record = SelectFields $loadout @('characterInstanceId','characterId','soulEssenceId','petInstanceId')
+      foreach ($key in @('soulEssenceId','petInstanceId')) {
+        if ($loadout.PSObject.Properties.Name -contains $key -and $null -eq $loadout.$key) { $record[$key] = $null }
       }
-    }) } }
+      if ($loadout.ornamentIds -is [array]) { $record.ornamentIds = @(foreach ($ref in @($loadout.ornamentIds | Select-Object -First 16)) { Scalar $ref }) }
+      $record
+    }
+  })
+  $ornamentRefs = @($bindings | ForEach-Object { $_.ornamentIds })
+  $safe.promilia = @{
+    loadouts = @{ characters = $bindings }
+    ornaments = @(foreach ($entry in @($data.promilia.ornaments)) {
+      if ($null -ne $entry.guid -and $entry.guid -in $ornamentRefs) { Item $entry }
+    })
+    petIndividuals = @(foreach ($entry in @($data.promilia.petIndividuals)) {
+      if ($null -ne $entry.guid -and $entry.guid -in $bindings.petInstanceId) { Item $entry }
+    })
+    heroAttributes = @{ characters = @(foreach ($entry in @($data.promilia.heroAttributes.characters)) {
+      if ($null -ne $entry.hero_guid -and $entry.hero_guid -in $rows.instance_id) {
+        $hero = SelectFields $entry @('hero_guid','hero_conf_id','type')
+        if ($null -ne $entry.attrs) { $hero.attrs = Metrics $entry.attrs }
+        if ($null -ne $entry.skills) { $hero.skills = Skills $entry.skills }
+        $hero
+      }
+    }) }
+  }
+  if ($data.schema_version -eq 1) {
+    $safe.items = @(foreach ($entry in @($data.items)) {
+      $instance = $entry.guid
+      if ($null -eq $instance) { $instance = $entry.instance_id }
+      if ($null -eq $instance) { $instance = $entry.item_guid }
+      if ($null -ne $instance -and $instance -in $bindings.soulEssenceId) { Item $entry }
+    })
   } else {
     $safe.equipment = @(foreach ($entry in @($data.equipment)) {
       if ($null -ne $entry.equipped_on -and $entry.equipped_on -in $rows.instance_id) { Item $entry }

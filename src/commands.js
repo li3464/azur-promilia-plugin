@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { fromExport, panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=3'
+import { fromExport, panelUrl, validUid, validateProfile } from '../panel-service/protocol.js?panel=4'
 import {
   accountCommand, help, importData, panelTarget, query, roster, showUid, splitCommand
 } from './command-patterns.js?import=1'
 const reloadVersion = new URL(import.meta.url).search
+const { makePanelView } = await import('./panel-view.js' + reloadVersion)
 const { privateFile, readPrivateFile } = await import('./qq-file.js' + reloadVersion)
 const { helpGroups, messages: m, shortcutNote } = await import('./messages.js' + reloadVersion)
 
@@ -414,14 +415,16 @@ function panelReply (profile, queryName, refresh, unchanged, importSummary) {
   const summary = importSummary || (refresh
     ? unchanged ? m.unchanged : m.refreshed(profile.characters.map(character => character.name))
     : '')
+  const player = makePanelView(profile, row, charactersByName, icons)
   const source = m.source
   const hint = row ? m.detailHint : m.detail
   const heading = row ? row.name + ' · 角色面板' : m.panelHeading
   return {
-    text: [heading, summary, note, ...entries.map(entry => entry.title + '：' + entry.command), source, hint].filter(Boolean).join('\n'),
+    text: [heading, summary, note, ...entries.map(entry => entry.title + '：' + entry.command),
+      ...(row?.skills || []).map(skill => '技能 #' + skill.id + ' Lv.' + skill.level), source, hint].filter(Boolean).join('\n'),
     card: createCard('panel', heading, {
-      title: createHash('sha256').update(JSON.stringify([profile.uid, row?.id, profile.observedAt, entries, summary])).digest('hex').slice(0, 16),
-      entries, note, hint, summary, source
+      title: createHash('sha256').update(JSON.stringify([profile.uid, row?.id, profile.observedAt, row || profile.characters, summary])).digest('hex').slice(0, 16),
+      entries, note, hint, summary, source, player
     })
   }
 }

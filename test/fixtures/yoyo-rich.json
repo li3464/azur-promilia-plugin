@@ -1,0 +1,36 @@
+{
+  "format": "yoyo-data",
+  "schema_version": 2,
+  "account": {"uid": "999999999999999999"},
+  "exported_at": "2026-11-28T03:00:00Z",
+  "characters": [
+    {
+      "id": "101010", "instance_id": "900000000000000001", "level": 67, "rank": 4,
+      "attributes": {
+        "hp": {"value": 6436, "base": 4500, "bonus": 1936},
+        "attack": 1370.5, "defense": 540, "crit_rate": {"value": 18.4, "unit": "%"},
+        "crit_damage": {"value": 55, "unit": "%"}
+      },
+      "skills": [{"skill_id": "10101001", "level": 6}, {"id": "10101002", "level": 8}, {"id": "10101003", "level": 4}],
+      "item": {"item_id": "10121", "level": 60, "rank": 3, "attrs": {"attack": 310}},
+      "equipment": [
+        {"kind": "weapon", "item_id": "88001", "level": 60, "enhance_level": 8, "quality": 5, "main_attrs": {"attack": 110.5}},
+        {"item_id": "88002", "level": 12, "enhance_level": 7, "quality": 4, "set_id": "91004", "main_attrs": {"hp": 120}, "sub_attrs": {"crit_rate": {"value": 2, "unit": "%"}}},
+        {"item_id": "88003", "enhance_level": 5, "quality": 4, "main_attrs": {"defense": 42}},
+        {"item_id": "88004", "enhance_level": 4, "quality": 3, "main_attrs": {"attack": 21}},
+        null
+      ]
+    },
+    {"id":"107002","instance_id":"900000000000000002","level":42,"rank":3},
+    {"id":"108005","instance_id":"900000000000000003","level":35},
+    {"id":"101003","instance_id":"900000000000000004","level":47,"rank":3},
+    {"id":"103002","instance_id":"900000000000000005","level":27,"rank":0},
+    {"id":"102001","instance_id":"900000000000000006","level":22,"rank":1},
+    {"id":"107003","instance_id":"900000000000000007","level":50},
+    {"id":"109001","instance_id":"900000000000000008","level":40,"rank":2}
+  ],
+  "promilia": {
+    "loadouts": {"characters": [{"characterId":"101010","characterInstanceId":"900000000000000001","petInstanceId":"900000000000000080"}]},
+    "petIndividuals": [{"guid":"900000000000000080","config_id":"500220","lv":52}]
+  }
+}

@@ -216,6 +216,16 @@ test('Windows 纯文本同步脚本校验参数并在 Windows 原生运行', asy
     windowsVerbatimArguments: true, timeout: 15000, windowsHide: true
   }).catch(error => assert.fail(error.stdout + '\n' + error.stderr + '\n' + JSON.stringify(payloads)))
   assert.match(v1.stdout, /characters: 2/)
+  const richFile = fileURLToPath(new URL('./fixtures/yoyo-rich.json', import.meta.url))
+  const rich = await run('cmd.exe', ['/d', '/s', '/c', '""' + cmd + '" "' + richFile + '" < nul"'], {
+    windowsVerbatimArguments: true, timeout: 15000, windowsHide: true
+  }).catch(error => assert.fail(error.stdout + '\n' + error.stderr))
+  assert.match(rich.stdout, /characters: 8/)
+  const saved = JSON.parse(await readFile(join(directory, '999999999999999999.json'), 'utf8')).characters[0]
+  assert.equal(saved.stats.find(stat => stat.key === 'hp').base, '4500')
+  assert.equal(saved.skills[0].level, 6)
+  assert.equal(saved.equipment[1].sub[0].value, '2')
+  assert.equal(saved.pet.configId, '500220')
 })
 
 

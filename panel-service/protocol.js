@@ -25,6 +25,199 @@ const shortText = (value, size) => typeof value === 'string' && value.trim().len
   value.length <= size && !/[\u0000-\u001f\u007f]/.test(value)
 const validLevel = value => Number.isInteger(value) && value >= 0 && value <= 999
 
+const statKeys = new Set(['hp', 'attack', 'defense', 'speed', 'crit_rate', 'crit_damage', 'energy_recharge'])
+const statAliases = { atk: 'attack', def: 'defense' }
+function numeric (value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  if (typeof value === 'string' && /^-?\d{1,24}(?:\.\d{1,20})?(?:e[+-]?\d{1,3})?$/i.test(value) && Number.isFinite(Number(value))) return value
+}
+
+function put (target, key, value) {
+  if (value !== undefined) target[key] = value
+}
+
+function observedNumber (input) {
+  const value = input && typeof input === 'object' ? input : { value: input }
+  const result = {}
+  for (const key of ['value', 'base', 'bonus']) put(result, key, numeric(value[key]))
+  if (value.unit === '%') result.unit = '%'
+  return ['value', 'base', 'bonus'].some(key => Object.hasOwn(result, key)) ? result : undefined
+}
+
+function cleanStats (rows, limit = 36) {
+  const result = []
+  const seen = new Set()
+  for (const row of Array.isArray(rows) ? rows.slice(0, 256) : []) {
+    const metric = observedNumber(row)
+    const key = statKeys.has(row?.key) ? row.key : undefined
+    const attrId = id(row?.id)
+    const scope = row?.scope === 0 ? '0' : id(row?.scope)
+    if (!metric || (!key && !validUid(attrId))) continue
+    const entry = { ...metric, ...(key ? { key } : { id: attrId }), ...(scope !== undefined ? { scope } : {}) }
+    const signature = JSON.stringify(entry)
+    if (!seen.has(signature)) {
+      result.push(entry)
+      seen.add(signature)
+    }
+    if (result.length === limit) break
+  }
+  return result
+}
+
+function cleanSkills (rows) {
+  const result = []
+  const seen = new Set()
+  for (const row of Array.isArray(rows) ? rows.slice(0, 128) : []) {
+    const skill = id(row?.id)
+    const scope = row?.scope === 0 ? '0' : id(row?.scope)
+    if (!validUid(skill) || !validLevel(row.level)) continue
+    const entry = { id: skill, level: row.level, ...(scope !== undefined ? { scope } : {}) }
+    const signature = JSON.stringify(entry)
+    if (!seen.has(signature)) {
+      result.push(entry)
+      seen.add(signature)
+    }
+    if (result.length === 24) break
+  }
+  return result
+}
+
+const slotKinds = new Set(['weapon', 'equipment', 'ornament'])
+function cleanItem (row) {
+  if (row === null) return null
+  if (!row || typeof row !== 'object') return
+  const result = {}
+  for (const key of ['configId', 'instanceId', 'setId']) {
+    const value = id(row[key])
+    if (validUid(value)) result[key] = value
+  }
+  for (const key of ['level', 'rank', 'enhance', 'quality', 'slot']) {
+    if (validLevel(row[key])) result[key] = row[key]
+  }
+  if (slotKinds.has(row.kind)) result.kind = row.kind
+  const main = cleanStats(row.main, 8)
+  const sub = cleanStats(row.sub, 12)
+  if (main.length) result.main = main
+  if (sub.length) result.sub = sub
+  return Object.keys(result).some(key => key !== 'kind' && key !== 'slot') ? result : undefined
+}
+
+function cleanPanel (row) {
+  const result = {}
+  if (validLevel(row.rank)) result.rank = row.rank
+  const stats = cleanStats(row.stats)
+  if (stats.length) result.stats = stats
+  const skills = cleanSkills(row.skills)
+  if (skills.length) result.skills = skills
+  put(result, 'soulEssence', cleanItem(row.soulEssence))
+  put(result, 'pet', cleanItem(row.pet))
+  if (Array.isArray(row.equipment)) {
+    const equipment = row.equipment.slice(0, 16).map(cleanItem).filter(item => item !== undefined)
+    if (equipment.length) result.equipment = equipment
+  }
+  return result
+}
+
+function rawStats (rows, scope) {
+  if (rows?.attr_id != null || (rows?.key != null && rows.value != null)) rows = [rows]
+  const source = Array.isArray(rows) ? rows.slice(0, 128) : Object.keys(rows || {}).slice(0, 128)
+    .map(key => ({ ...(typeof rows[key] === 'object' ? rows[key] : { value: rows[key] }), key }))
+  return source.map(row => {
+    if (!row || typeof row !== 'object') return {}
+    const key = statAliases[row.key] || row.key
+    return {
+      key, id: row.attr_id ?? row.id ?? row.key, scope,
+      value: row.value ?? row.attr_val ?? row.attr_value ?? row.val, base: row.base ?? row.base_value,
+      bonus: row.bonus ?? row.bonus_value, unit: row.unit
+    }
+  })
+}
+
+function rawSkills (rows, scope) {
+  const source = Array.isArray(rows) ? rows.slice(0, 64) : Object.keys(rows || {}).slice(0, 64)
+    .map(key => ({ id: key, level: typeof rows[key] === 'object' ? rows[key]?.level : rows[key] }))
+  return source.map(row => ({ id: row?.skill_id ?? row?.id, level: row?.skill_level ?? row?.level ?? row?.lv, scope }))
+}
+
+function extractItem (item = {}, instanceId, kind, slot) {
+  return cleanItem({
+    instanceId: instanceId ?? item.guid ?? item.instance_id ?? item.item_guid,
+    configId: item.item_id ?? item.config_id ?? item.itemid,
+    level: item.level ?? item.lv, rank: item.rank, enhance: item.enhance_level,
+    quality: item.quality ?? item.rarity, setId: item.set_id, slot, kind,
+    main: rawStats(item.main_attrs ?? item.main_attr ?? item.attrs ?? item.attributes ?? [], undefined),
+    sub: rawStats(item.sub_attrs ?? item.affixes ?? [], undefined)
+  })
+}
+
+function indexInstances (rows) {
+  const result = new Map()
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!row || typeof row !== 'object') continue
+    const key = id(row.guid ?? row.instance_id ?? row.item_guid ?? (row.item_id != null ? row.id : undefined))
+    if (validUid(key)) result.set(key, row)
+  }
+  return result
+}
+
+function joinedItem (reference, index, kind, slot) {
+  if (reference === null || reference === 0 || reference === '0') return null
+  const key = id(reference)
+  return validUid(key) ? extractItem(index.get(key), key, kind, slot) : undefined
+}
+
+function makeStructuredPanel (row, loadout, related, v2, equipped) {
+  const stats = []
+  const skills = []
+  if (v2) {
+    for (const key of [...statKeys, ...Object.keys(statAliases)]) {
+      const value = row[key] ?? row.attributes?.[key] ?? row.stats?.[key]
+      const metric = observedNumber(value)
+      if (metric) stats.push({ key: statAliases[key] || key, ...metric })
+    }
+    stats.push(...rawStats(row.attrs))
+    skills.push(...rawSkills(row.skills))
+  }
+  for (const entry of related.heroes.get(id(row.instance_id)) || []) {
+    if (entry.hero_conf_id != null && id(entry.hero_conf_id) !== id(row.id)) continue
+    // Separate server modules by their type. Never add together values from different contexts.
+    stats.push(...rawStats(entry.attrs, entry.type))
+    skills.push(...rawSkills(entry.skills, entry.type))
+  }
+  const { items, ornaments, pets } = related
+  const equipment = []
+  if (Array.isArray(loadout?.ornamentIds)) {
+    for (const [slot, reference] of loadout.ornamentIds.slice(0, 16).entries()) {
+      const item = joinedItem(reference, ornaments, 'ornament', slot + 1)
+      if (item !== undefined) equipment.push(item)
+    }
+  }
+  if (v2) {
+    const seen = new Set()
+    const nested = Array.isArray(row.equipment) ? row.equipment.slice(0, 32) : []
+    for (const [slot, item] of [...nested, ...equipped].entries()) {
+      if (item === null && slot < nested.length) {
+        equipment.push(null)
+        continue
+      }
+      if (!item) continue
+      const value = extractItem(item, undefined, item.kind === 'weapon' ? 'weapon' : 'equipment', item.slot)
+      if (!value) continue
+      const identity = value.instanceId || JSON.stringify(value)
+      if (seen.has(identity)) continue
+      seen.add(identity)
+      equipment.push(value)
+    }
+  }
+  return cleanPanel({
+    rank: row.rank, stats, skills, equipment,
+    soulEssence: v2 && Object.hasOwn(row, 'item')
+      ? row.item === null ? null : row.item && extractItem(row.item)
+      : joinedItem(loadout?.soulEssenceId, items),
+    pet: joinedItem(loadout?.petInstanceId, pets)
+  })
+}
+
 export function validateProfile (input, uid) {
   if (!input || input.uid !== uid || !validUid(uid) || !Array.isArray(input.characters) ||
       input.characters.length < 1 || input.characters.length > 64) throw new Error('角色快照无效或 UID 不匹配。')
@@ -44,7 +237,7 @@ export function validateProfile (input, uid) {
       if (!field || !shortText(field.label, 30) || !shortText(field.value, 100)) throw new Error('角色字段格式无效，请重新导出。')
       return { label: field.label, value: field.value }
     })
-    return { id: characterId, name: character.name, level: character.level, fields }
+    return { id: characterId, name: character.name, level: character.level, fields, ...cleanPanel(character) }
   })
   return {
     uid, observedAt: new Date(observed).toISOString(), characters,
@@ -117,6 +310,19 @@ export function fromExport (input) {
     }
   }
   const loadouts = input.promilia?.loadouts?.characters
+  const heroes = new Map()
+  const heroEntries = input.promilia?.coverage?.heroAttributes?.status === 'unobserved'
+    ? [] : input.promilia?.heroAttributes?.characters
+  for (const entry of Array.isArray(heroEntries) ? heroEntries.slice(0, 2048) : []) {
+    const key = id(entry?.hero_guid)
+    if (!validUid(key)) continue
+    if (!heroes.has(key)) heroes.set(key, [])
+    if (heroes.get(key).length < 24) heroes.get(key).push(entry)
+  }
+  const related = {
+    heroes, items: indexInstances(input.items), ornaments: indexInstances(input.promilia?.ornaments),
+    pets: indexInstances(input.promilia?.petIndividuals)
+  }
   const characters = input.characters.map(row => {
     const characterId = id(row?.id)
     const instance = id(row?.instance_id)
@@ -128,7 +334,9 @@ export function fromExport (input) {
       : undefined
     const fields = []
     if (validLevel(row?.rank)) fields.push({ label: '临阶', value: String(row.rank) })
-    if (v2) return { id: characterId, name: names[characterId] || '角色 ' + characterId, level: row.level, fields: [...fields, ...v2Fields(row, equipped.get(instance) || [])] }
+    const worn = equipped.get(instance) || []
+    const panel = makeStructuredPanel(row, loadout, related, v2, worn)
+    if (v2) return { id: characterId, name: names[characterId] || '角色 ' + characterId, level: row.level, fields: [...fields, ...v2Fields(row, worn)], ...panel }
     const essence = id(loadout?.soulEssenceId)
     if (essence && /[1-9]/.test(essence)) fields.push({ label: '灵子实例 ID', value: essence })
     const ornaments = Array.isArray(loadout?.ornamentIds) ? loadout.ornamentIds.map(id).filter(validUid) : []
@@ -138,7 +346,7 @@ export function fromExport (input) {
       if (index >= 20) break
       fields.push({ label: '饰品实例 ID', value: ornament })
     }
-    return { id: characterId, name: names[characterId] || '角色 ' + characterId, level: row?.level, fields }
+    return { id: characterId, name: names[characterId] || '角色 ' + characterId, level: row.level, fields, ...panel }
   })
   return validateProfile({ uid, observedAt: input.exported_at ?? new Date().toISOString(),
     timeSource: input.exported_at == null ? 'sync' : 'export', characters }, uid)

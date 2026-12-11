@@ -220,6 +220,73 @@
     .alternate-team h3 { margin: 0 0 8px; font-size: 20px; }
     .alternate-team .team-member { min-height: 147px; }
     .build footer { color: #b5c8be; line-height: 1.55; }
+
+    .player-panel { position: relative; margin: -30px; padding: 26px; overflow: hidden; color: #e3f1f4; background: radial-gradient(ellipse at 20% 7%, color-mix(in srgb, var(--accent) 24%, #0e1821), #101e28 45%, #0c141e 95%); --glass: rgba(10,18,28,.58); --edge: rgba(195,235,238,.16); }
+    .player-panel h1, .player-panel h2, .player-panel h3, .player-panel p { margin: 0; }
+    .player-panel .panel-top { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:13px; color:#aebecb; padding-bottom:15px; border-bottom:1px solid var(--edge); margin-bottom:14px; }
+    .player-panel .panel-top strong, .panel-kicker { color:var(--accent); letter-spacing:.08em; font-weight:700; }
+    .panel-hero { position:relative; display:flex; justify-content:flex-end; min-height:445px; isolation:isolate; }
+    .panel-art { position:absolute; inset:-8px 31% 0 -5%; z-index:-1; }
+    .panel-art::before { content:""; position:absolute; inset:8%; background:radial-gradient(ellipse, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%); }
+    .panel-art img { position:absolute; width:100%; height:100%; object-fit:contain; object-position: center 60%; filter:drop-shadow(0 4px 14px #0007); mask-image:linear-gradient(0deg, transparent, #000 21%, #000 94%, #0009), linear-gradient(90deg,#000 65%,transparent); mask-composite:intersect; }
+    .panel-art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 62%, #12243066); }
+    .panel-hero-info { width:51%; padding:12px 0 15px; }
+    .panel-hero-info h1 { font-size:52px; line-height:1.05; text-align:right; color:#f4fbfb; text-shadow:0 3px 18px #000a; font-weight:900; }
+    .panel-meta { display:flex; flex-wrap:wrap; gap:7px 10px; align-items:center; justify-content:flex-end; font-size:14px; color:#d9e7ea; font-variant-numeric:tabular-nums; margin:10px 0; }
+    .panel-badge { display:inline-block; padding:2px 8px; border:1px solid color-mix(in srgb,var(--accent) 55%, transparent); border-radius:999px; color:var(--accent); background:#10212bdd; font-size:13px; white-space:nowrap; }
+    .panel-circles { position:absolute; bottom:18px; left:5px; display:flex; gap:8px; }
+    .panel-orb { display:grid; place-content:center; text-align:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--accent); box-shadow:inset 0 0 0 3px #133442, 0 2px 12px #050f18ba; background:#142b35eb; color:var(--accent); font-weight:800; font-size:14px; }
+    .panel-glass { border:1px solid var(--edge); background: var(--glass); border-radius:14px; box-shadow:0 8px 18px #060b1180,inset 0 1px #e9ffff10; }
+    .panel-stats { padding:6px 12px; }
+    .panel-stat { display:grid; grid-template-columns:18px minmax(0,1fr) auto; gap:8px; align-items:center; min-height:35px; border-bottom:1px solid #c9f9ff14; }
+    .panel-stat:last-child { border-bottom:0; }
+    .panel-stat svg { width:16px; height:16px; color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+    .panel-stat small { color:#aebecb; font-size:11px; }
+    .panel-value { text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .panel-value b { display:block; color:#f3ffff; font-size:19px; }
+    .panel-value em, .panel-muted { color:#a0b1bd; font-size:12px; font-style:normal; }
+    .panel-snapshot-time { font-size:11px; color:#b9c8cf; text-align:right; padding-top:7px; }
+    .panel-section { margin-top:14px; }
+    .panel-section-title { display:flex; align-items:center; gap:10px; font-size:19px; margin-bottom:9px !important; }
+    .panel-section-title::before { content:""; width:3px; height:16px; border-radius:2px; background:var(--accent); }
+    .panel-ribbon { padding:12px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .panel-skills { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:12px; gap:12px 6px; }
+    .panel-skill { min-width:0; text-align:center; font-size:10px; color:#c0d3db; overflow-wrap:anywhere; }
+    .panel-skill .panel-orb { position:relative; margin:0 auto 8px; }
+    .panel-skill b { position:absolute; top:30px; right:-6px; background:#224352; border:1px solid var(--edge); border-radius:5px; color:#fff; font-size:10px; padding:1px 3px; }
+    .panel-soul { padding:13px 16px; display:grid; grid-template-columns:92px minmax(0,1fr); align-items:center; gap:16px; }
+    .panel-icon { position:relative; display:grid; place-items:center; border:1px solid #addcdc28; background:radial-gradient(ellipse at 30% 20%,#37636a,#192d3a); color:#bbf1e3; border-radius:10px; font:700 23px system-ui,sans-serif; width:42px; height:42px; overflow:hidden; flex:none; }
+    .panel-icon img { position:absolute; width:100%; height:100%; object-fit:cover; }
+    .panel-soul .panel-icon { width:92px; height:85px; font-size:36px; }
+    .panel-item-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; }
+    .panel-item-top h3, .panel-soul h3 { color:#e9f0ee; font-size:17px; line-height:1.2; overflow-wrap:anywhere; }
+    .panel-item-top small, .panel-soul small, .panel-kv small { color:#99b6c4; font-size:11px; }
+    .panel-item-top .q5, .panel-item-top .q6 { color:#ffd6a6; }
+    .panel-item-top .q4 { color:#d6b8ff; }
+    .panel-item-top .q3 { color:#98d5ff; }
+    .panel-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; }
+    .panel-tags span { padding:2px 5px; border-radius:5px; background:#22333f; color:#daebee; font-size:11px; }
+    .panel-item-id { display:block; font-size:11px; color:#a2bcc7; overflow-wrap:anywhere; margin-top:4px; }
+    .panel-gear { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .panel-item { padding:11px; min-height:114px; min-width:0; }
+    .panel-item.muted { background:#101b25aa; }
+    .panel-item.muted h3 { color:#95aab5; }
+    .panel-kv { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; border-top:1px solid #aadddd1c; padding:4px 0; font-size:12px; }
+    .panel-kv b { color:#cde9de; text-align:right; word-break:break-word; font-variant-numeric:tabular-nums; }
+    .panel-kv-list { margin-top:8px; }
+    .panel-panel-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:#9eb7c3; font-size:11px; margin-top:15px; padding-top:8px; border-top:1px solid var(--edge); }
+    .panel-panel-footer p { margin:0; }
+    .panel-roster-heading { padding:16px 18px; margin-bottom:14px; }
+    .panel-roster-heading h1 { font-size:38px; }
+    .panel-roster-heading p { margin-top:5px; color:#b9d1d8; font-size:13px; }
+    .panel-roster-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .panel-roster-char { position:relative; overflow:hidden; height:190px; min-width:0; border-top:2px solid var(--accent); background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--accent) 34%,#1a2c39),#151d28 80%); }
+    .panel-roster-char img { position:absolute; left:0; top:2px; width:100%; height:86%; object-fit:contain; object-position:center top; }
+    .panel-roster-char .panel-rank { position:absolute; right:7px; top:7px; }
+    .panel-roster-label { position:absolute; bottom:0; left:0; right:0; padding:23px 8px 8px; background:linear-gradient(transparent,#0e1925 55%); }
+    .panel-roster-label h3 { font-size:17px; overflow-wrap:anywhere; }
+    .panel-roster-label small { color:var(--accent); }
+
   </style>
 </head>
 <body>
@@ -299,6 +366,116 @@
       </section>
       <footer>{{build.sourceLabel}}<br>立绘与图标来源：蓝色星原 BWIKI</footer>
     </div>
+
+    {{else if kind === 'panel' && player}}
+    <section class="player-panel" style="--accent:{{player.who ? player.who.accent : '#66edc3'}}">
+      <div class="panel-top"><strong>蓝色星原：旅谣</strong><span>{{player.who ? '角色面板' : '角色总览'}}</span></div>
+      {{if player.who}}
+      <div class="panel-hero">
+        <div class="panel-art">
+          {{if player.who.portrait}}<img src="{{player.who.portrait}}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">{{/if}}
+        </div>
+        <div class="panel-hero-info">
+          <h1>{{player.who.name}}</h1>
+          <div class="panel-meta"><span>UID {{player.uid}} · Lv.{{player.who.level}}</span>{{if player.who.rank}}<span class="panel-badge">{{player.who.rank}}</span>{{/if}}</div>
+          <div class="panel-stats panel-glass">
+            {{each player.core stat}}
+            <div class="panel-stat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{stat.icon}}"/></svg>
+              <span>{{stat.label}}</span>
+              <div class="panel-value">{{if stat.value}}<b>{{stat.value}}</b>{{else if !stat.split}}<em>未观测</em>{{/if}}{{if stat.split}}<small>{{stat.split}}</small>{{/if}}</div>
+            </div>
+            {{/each}}
+          </div>
+          <p class="panel-snapshot-time">星原同步 · {{note}}</p>
+        </div>
+        <div class="panel-circles">
+          {{if player.who.stars}}<span class="panel-orb">{{player.who.stars}}★</span>{{/if}}
+          {{if player.who.rank}}<span class="panel-orb">{{player.who.rank}}</span>{{/if}}
+          <span class="panel-orb">{{player.who.element}}</span>
+        </div>
+      </div>
+
+      <section class="panel-section">
+        <h2 class="panel-section-title">{{player.skills.length ? '已观测技能' : '角色档案'}}</h2>
+        {{if player.skills.length}}
+        <div class="panel-skills panel-glass">{{each player.skills skill}}
+          <div class="panel-skill"><span class="panel-orb">技<b>Lv.{{skill.level}}</b></span><strong>#{{skill.id}}</strong>{{if skill.scope}}<br>{{skill.scope}}{{/if}}</div>
+        {{/each}}</div>
+        {{else}}
+        <div class="panel-ribbon panel-glass">
+          {{if player.who.elements}}<span class="panel-badge">{{player.who.elements}}</span>{{/if}}
+          {{if player.who.role}}<span>{{player.who.role}}</span>{{/if}}
+          {{if player.who.stars}}<span>{{player.who.stars}} 星</span>{{/if}}
+          <span>{{player.who.rank || '临阶未观测'}}</span><span class="panel-muted">技能等级未观测</span>
+        </div>
+        {{/if}}
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-section-title">灵子</h2>
+        <div class="panel-soul panel-glass">
+          <div class="panel-icon"><span>{{player.soul.mark}}</span>{{if player.soul.image}}<img src="{{player.soul.image}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">{{/if}}</div>
+          <div>
+            <h3>{{player.soul.title}}</h3>
+            {{if player.soul.id}}<span class="panel-item-id">{{player.soul.id}}</span>{{/if}}
+            {{if player.soul.tags.length}}<div class="panel-tags">{{each player.soul.tags tag}}<span>{{tag}}</span>{{/each}}</div>{{/if}}
+            {{if player.soul.caption}}<small>{{player.soul.caption}}</small>{{/if}}
+            {{each player.soul.entries entry}}
+            <div class="panel-kv"><span>{{entry.label}}</span><b>{{entry.value}} {{entry.split}}</b></div>
+            {{/each}}
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-section-title">配装与同行奇波</h2>
+        <div class="panel-gear">{{each player.gear item}}
+          <article class="panel-item panel-glass {{item.muted ? 'muted' : ''}}">
+            <div class="panel-item-top">
+              <div><small>{{item.label}}</small><h3 class="q{{item.quality}}">{{item.title}}</h3></div>
+              <div class="panel-icon"><span>{{item.mark}}</span>{{if item.image}}<img src="{{item.image}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">{{/if}}</div>
+            </div>
+            {{if item.tags.length}}<div class="panel-tags">{{each item.tags tag}}<span>{{tag}}</span>{{/each}}</div>{{/if}}
+            {{if item.id}}<span class="panel-item-id">{{item.id}}</span>{{/if}}
+            {{if item.set}}<span class="panel-item-id">{{item.set}}</span>{{/if}}
+            {{if item.caption}}<span class="panel-muted">{{item.caption}}</span>{{/if}}
+            {{if item.entries.length}}
+            <div class="panel-kv-list">{{each item.entries entry}}
+              <div class="panel-kv"><span><small>{{entry.tier}}</small> {{entry.label}}</span><b>{{entry.value}} {{entry.split}}</b></div>
+            {{/each}}</div>
+            {{/if}}
+          </article>
+        {{/each}}</div>
+      </section>
+      {{if player.extra.length || player.extras.length}}
+      <section class="panel-section">
+        <h2 class="panel-section-title">其他已观测字段</h2>
+        <div class="panel-glass panel-stats">
+          {{each player.extra stat}}<div class="panel-kv"><span>{{stat.label}} <small>{{stat.scope}}</small></span><b>{{stat.value}} {{stat.split}}</b></div>{{/each}}
+          {{each player.extras entry}}<div class="panel-kv"><span>{{entry.label}}</span><b>{{entry.value}}</b></div>{{/each}}
+        </div>
+      </section>
+      {{/if}}
+
+      {{else}}
+      <section class="panel-roster-heading panel-glass">
+        <h1>已同步 {{player.roster.length}} 名角色</h1>
+        <p>UID {{player.uid}} · {{note}}</p>
+        {{if summary}}<p>{{summary}}</p>{{/if}}
+      </section>
+      <div class="panel-roster-grid">
+        {{each player.roster member}}
+        <article class="panel-roster-char panel-glass" style="--accent:{{member.accent}}">
+          {{if member.portrait}}<img src="{{member.portrait}}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">{{/if}}
+          {{if member.rank}}<span class="panel-badge panel-rank">{{member.rank}}</span>{{/if}}
+          <div class="panel-roster-label"><small>{{member.element}} · Lv.{{member.level}}</small><h3>{{member.name}}</h3></div>
+        </article>
+        {{/each}}
+      </div>
+      {{/if}}
+      <div class="panel-panel-footer"><p>{{hint}}</p><p>Created By Miao-Yunzai &amp; azur-promilia-plugin</p><p>{{source}}</p></div>
+    </section>
     {{else}}
     <header>
       <span>蓝色星原：旅谣</span>
