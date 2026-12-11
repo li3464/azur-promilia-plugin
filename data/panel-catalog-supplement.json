@@ -1,0 +1,36 @@
+{
+  "gear": {
+    "1469311": {
+      "file": "tex_icon_equipment_item_weapon_4_21.png",
+      "name": "无瑕重刃",
+      "slot": "武器",
+      "source": "https://github.com/X-Zero-L/AzurPromiliaData/blob/9af959edb37ddbd432402ade149afcbf05c15963/apc/gear.json"
+    },
+    "1469411": {
+      "file": "tex_icon_equipment_item_xianzhenzhiyong_earring_4_5.png",
+      "name": "锐利之心",
+      "slot": "耳环",
+      "source": "https://github.com/X-Zero-L/AzurPromiliaData/blob/9af959edb37ddbd432402ade149afcbf05c15963/apc/gear.json"
+    },
+    "1469511": {
+      "file": "tex_icon_equipment_item_xianzhenzhiyong_ring_4_5.png",
+      "name": "英勇守望",
+      "slot": "戒指",
+      "source": "https://github.com/X-Zero-L/AzurPromiliaData/blob/9af959edb37ddbd432402ade149afcbf05c15963/apc/gear.json"
+    },
+    "1469611": {
+      "file": "tex_icon_equipment_item_weapon_4_22.png",
+      "name": "凌空",
+      "slot": "武器",
+      "source": "https://github.com/X-Zero-L/AzurPromiliaData/blob/9af959edb37ddbd432402ade149afcbf05c15963/apc/gear.json"
+    }
+  },
+  "pet": {},
+  "qualities": {
+    "1": "新手",
+    "2": "进阶",
+    "3": "精良",
+    "4": "史诗",
+    "5": "传奇"
+  }
+}

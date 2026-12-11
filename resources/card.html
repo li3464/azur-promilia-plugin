@@ -287,6 +287,76 @@
     .panel-roster-label h3 { font-size:17px; overflow-wrap:anywhere; }
     .panel-roster-label small { color:var(--accent); }
 
+
+    #container:has(.player-panel) { padding:0; background:none; }
+    .player-panel { margin:0; padding:0 17px 13px; isolation:isolate; --glass:rgba(10,16,24,.56); --edge:rgba(255,255,255,.16);
+      background: radial-gradient(ellipse at 12% 14%, color-mix(in srgb,var(--accent) 32%,transparent), transparent 50%),
+        radial-gradient(ellipse at 97% 49%, color-mix(in srgb,var(--accent) 18%,transparent), transparent 55%),
+        linear-gradient(145deg,var(--panel-top),var(--panel-mid) 45%,var(--panel-base)); }
+    .panel-atmosphere { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+    .panel-atmosphere img { position:absolute; left:-30%; top:-18%; width:155%; height:106%; object-fit:cover; opacity:.16;
+      filter:blur(32px) saturate(1.3); mask-image:linear-gradient(0deg,transparent,#000 60%); }
+    .panel-atmosphere::after { content:""; position:absolute; inset:0; background:
+      radial-gradient(circle at 18% 23%,#fff7 0 1px,transparent 2px) 0 0/59px 61px,
+      radial-gradient(circle at 70% 40%,#fff4 0 1px,transparent 2px) 3px 17px/89px 71px,
+      repeating-linear-gradient(134deg,#ffffff0d 0 1px, transparent 1px 16px); opacity:.29;
+      mask-image:linear-gradient(165deg,#000,transparent 85%); }
+    .panel-hero { min-height:397px; padding-top:7px; margin:0 -17px; }
+    .panel-art { inset:-6px 28% 0 0; }
+    .panel-art img { object-fit:contain; object-position:center 40%; filter:brightness(1.1) saturate(1.17) drop-shadow(0 4px 12px #190a143f);
+      mask-image:linear-gradient(0deg,transparent,#000 14%),linear-gradient(90deg,#000 68%,transparent); mask-composite:intersect; }
+    .panel-art::after { background:none; }
+    .panel-hero-info { width:51%; margin-right:15px; padding:14px 0 8px; }
+    .panel-hero-info h1 { font-size:50px; text-shadow:0 2px 2px #190e19,0 4px 20px #381e26b0; }
+    .panel-meta { margin:6px 0 8px; }
+    .panel-stats { padding:2px 7px; }
+    .panel-stat { min-height:27px; padding:1px 5px; grid-template-columns:16px minmax(0,1fr) minmax(0,auto) minmax(0,84px); gap:5px; }
+    .panel-stat-name { min-width:0; }
+    .panel-stat-name small { display:block; opacity:.74; font-size:9px; line-height:1.2; }
+    .panel-stat:nth-child(odd) { background:#ffffff10; }
+    .panel-stat svg { color:#edf9f8; }
+    .panel-stat .panel-value b { font-size:17px; }
+    .panel-stat .panel-split { text-align:right; font-size:9px; line-height:1.08; opacity:.91; }
+    .panel-split s, .panel-split strong { display:block; text-decoration:none; }
+    .panel-split strong { color:#a6f2a7; }
+    .panel-circles { bottom:10px; left:15px; z-index:2; gap:5px; }
+    .panel-circles .panel-orb { width:28px; height:28px; font-size:11px; border-color:#c5e6e477; opacity:.7; box-shadow:none; }
+    .panel-circles .panel-orb.unlocked { border-color:#ffe1a3; color:#ffecbf; box-shadow:0 0 9px #ffdb8677,inset 0 0 0 2px #efbb4d29; opacity:1; }
+    .panel-section { margin-top:7px; }
+    .panel-section-title { font-size:15px; margin-bottom:5px !important; }
+    .panel-inline { display:flex; align-items:stretch; gap:8px; padding:6px 9px 8px; }
+    .panel-inline .panel-skills { flex:1; grid-template-columns:repeat(5,minmax(0,1fr)); padding:2px 0; min-width:0; }
+    .panel-skill .panel-orb { width:37px;height:37px;margin:2px auto 8px;overflow:visible; box-shadow:inset 0 0 0 2px #c3ffe526, 0 0 8px var(--accent); }
+    .panel-skill .panel-orb img { width:26px;height:26px; object-fit:contain; }
+    .panel-skill b { top:26px;right:-5px; background:#111925; }
+    .panel-facts { display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:5px; width:28%; padding:4px; border-left:1px solid var(--edge); }
+    .panel-soul { padding:0; overflow:hidden; grid-template-columns:34% minmax(0,1fr); align-items:stretch; gap:0; min-height:106px; }
+    .panel-soul .panel-icon { width:100%;height:100%; min-height:106px; border:0;border-radius:0; background:radial-gradient(ellipse at 10% 30%,#fff2,transparent 83%); }
+    .panel-soul .panel-icon img { mask-image:linear-gradient(90deg,#000 62%,transparent 100%); object-fit:cover; }
+    .panel-soul > div:last-child { padding:9px 12px 8px 4px; }
+    .panel-soul h3 { color:#ffe0a5; font-size:21px; }
+    .panel-effect { margin-top:5px !important; line-height:1.35; font-size:12px; color:#f2e3c4; }
+    .panel-effect strong { color:#ffe49b; }
+    .panel-summary-grid {display:grid;grid-template-columns:1.1fr 1fr;gap:8px;}
+    .panel-summary-grid article {padding:8px 10px; min-width:0;}
+    .panel-summary-grid h3 {font-size:15px;}
+    .panel-summary-pet {display:flex;align-items:center;gap:8px;}
+    .panel-summary-pet img {width:54px;height:50px;object-fit:contain;}
+    .panel-gear {gap:7px;}
+    .panel-item {padding:7px 9px;min-height:102px;}
+    .panel-item-top .panel-icon {border:0;background:none;width:48px;height:48px;position:relative;overflow:visible;font-size:20px;}
+    .panel-item-top .panel-icon img {object-fit:contain;}
+    .panel-item-top .panel-icon svg {width:25px;height:25px;fill:none;stroke:#bcd7d8;stroke-width:1.25;}
+    .panel-item-top .panel-icon em {position:absolute;bottom:0;right:0;z-index:1;font-size:10px;font-style:normal;background:#111925;padding:1px 3px;border-radius:4px;white-space:nowrap;}
+    .panel-kv {padding:2px 0;font-size:11px;}
+    .panel-kv-list {margin-top:5px;}
+    .panel-kv:first-child b {color:#fff;}
+    .panel-panel-footer {text-align:center;display:block; margin-top:8px;}
+    .panel-panel-footer p {margin:2px 0; }
+    .panel-roster-heading { margin-top:13px; }
+    .panel-roster-char > .panel-roster-fallback { position:absolute; inset:16px 0 32px; display:grid; place-items:center; font-size:54px; color:var(--accent); opacity:.45; font-weight:800; }
+    .panel-gear-card .panel-icon { filter:drop-shadow(0 1px 5px #0008); }
+    .panel-top { padding-top:12px; }
   </style>
 </head>
 <body>
@@ -368,8 +438,9 @@
     </div>
 
     {{else if kind === 'panel' && player}}
-    <section class="player-panel" style="--accent:{{player.who ? player.who.accent : '#66edc3'}}">
-      <div class="panel-top"><strong>蓝色星原：旅谣</strong><span>{{player.who ? '角色面板' : '角色总览'}}</span></div>
+    <section class="player-panel" style="--accent:{{player.theme.accent}};--panel-top:{{player.theme.top}};--panel-mid:{{player.theme.mid}};--panel-base:{{player.theme.base}}">
+      <div class="panel-atmosphere">{{if player.who && player.who.portrait}}<img src="{{player.who.portrait}}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">{{/if}}</div>
+
       {{if player.who}}
       <div class="panel-hero">
         <div class="panel-art">
@@ -382,34 +453,29 @@
             {{each player.core stat}}
             <div class="panel-stat">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{stat.icon}}"/></svg>
-              <span>{{stat.label}}</span>
-              <div class="panel-value">{{if stat.value}}<b>{{stat.value}}</b>{{else if !stat.split}}<em>未观测</em>{{/if}}{{if stat.split}}<small>{{stat.split}}</small>{{/if}}</div>
+              <span class="panel-stat-name">{{stat.label}}{{if stat.scope}}<small>{{stat.scope}}</small>{{/if}}</span>
+              <div class="panel-value">{{if stat.value}}<b>{{stat.value}}</b>{{else if !stat.split}}<em>—</em>{{/if}}</div>
+              <small class="panel-split">{{if stat.base}}<s>{{stat.base}}</s>{{/if}}{{if stat.bonus}}<strong>{{stat.bonus}}</strong>{{/if}}</small>
             </div>
             {{/each}}
           </div>
-          <p class="panel-snapshot-time">星原同步 · {{note}}</p>
+          <p class="panel-snapshot-time">数据源：星原同步 · {{player.shortTime}}</p>
         </div>
         <div class="panel-circles">
-          {{if player.who.stars}}<span class="panel-orb">{{player.who.stars}}★</span>{{/if}}
-          {{if player.who.rank}}<span class="panel-orb">{{player.who.rank}}</span>{{/if}}
-          <span class="panel-orb">{{player.who.element}}</span>
+          {{each player.nodes node}}<span class="panel-orb {{node.active ? 'unlocked' : ''}}">{{node.index}}</span>{{/each}}
         </div>
       </div>
 
-      <section class="panel-section">
-        <h2 class="panel-section-title">{{player.skills.length ? '已观测技能' : '角色档案'}}</h2>
-        {{if player.skills.length}}
-        <div class="panel-skills panel-glass">{{each player.skills skill}}
-          <div class="panel-skill"><span class="panel-orb">技<b>Lv.{{skill.level}}</b></span><strong>#{{skill.id}}</strong>{{if skill.scope}}<br>{{skill.scope}}{{/if}}</div>
+      <section class="panel-section panel-inline panel-glass">
+        <div class="panel-skills">{{each player.skills skill}}
+          <div class="panel-skill"><div>{{skill.label}}</div><span class="panel-orb">{{if skill.image}}<img src="{{skill.image}}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{{else}}✧{{/if}}<b>{{skill.level}}</b></span><strong>{{skill.name}}</strong></div>
         {{/each}}</div>
-        {{else}}
-        <div class="panel-ribbon panel-glass">
+        <div class="panel-facts">
           {{if player.who.elements}}<span class="panel-badge">{{player.who.elements}}</span>{{/if}}
-          {{if player.who.role}}<span>{{player.who.role}}</span>{{/if}}
-          {{if player.who.stars}}<span>{{player.who.stars}} 星</span>{{/if}}
-          <span>{{player.who.rank || '临阶未观测'}}</span><span class="panel-muted">技能等级未观测</span>
+          {{if player.who.role}}<span class="panel-badge">{{player.who.role}}</span>{{/if}}
+          {{if player.who.stars}}<span class="panel-badge">{{player.who.stars}} 星</span>{{/if}}
+          <span class="panel-badge">{{player.who.rank || '临阶未观测'}}</span>
         </div>
-        {{/if}}
       </section>
 
       <section class="panel-section">
@@ -421,20 +487,26 @@
             {{if player.soul.id}}<span class="panel-item-id">{{player.soul.id}}</span>{{/if}}
             {{if player.soul.tags.length}}<div class="panel-tags">{{each player.soul.tags tag}}<span>{{tag}}</span>{{/each}}</div>{{/if}}
             {{if player.soul.caption}}<small>{{player.soul.caption}}</small>{{/if}}
-            {{each player.soul.entries entry}}
-            <div class="panel-kv"><span>{{entry.label}}</span><b>{{entry.value}} {{entry.split}}</b></div>
-            {{/each}}
+            {{each player.soul.entries entry}}<div class="panel-kv"><span>{{entry.label}}</span><b>{{entry.value}} {{entry.split}}</b></div>{{/each}}
+            {{if player.soul.effect.length}}<p class="panel-effect">{{each player.soul.effect part}}{{if part.numeric}}<strong>{{part.text}}</strong>{{else}}{{part.text}}{{/if}}{{/each}}</p>{{/if}}
           </div>
         </div>
       </section>
 
+      <section class="panel-section panel-summary-grid">
+        <article class="panel-glass"><span class="panel-kicker">配装观测</span><h3>{{player.worn}} 件已观测</h3>{{each player.sets setLine}}<p class="panel-muted">{{setLine}}</p>{{/each}}</article>
+        <article class="panel-glass panel-summary-pet">
+          {{if player.pet.image}}<img src="{{player.pet.image}}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{{/if}}
+          <div><span class="panel-kicker">同行奇波</span><h3>{{player.pet.title}}</h3><div class="panel-tags">{{each player.pet.tags tag}}<span>{{tag}}</span>{{/each}}</div></div>
+        </article>
+      </section>
       <section class="panel-section">
-        <h2 class="panel-section-title">配装与同行奇波</h2>
+        <h2 class="panel-section-title">装备与饰品</h2>
         <div class="panel-gear">{{each player.gear item}}
           <article class="panel-item panel-glass {{item.muted ? 'muted' : ''}}">
             <div class="panel-item-top">
               <div><small>{{item.label}}</small><h3 class="q{{item.quality}}">{{item.title}}</h3></div>
-              <div class="panel-icon"><span>{{item.mark}}</span>{{if item.image}}<img src="{{item.image}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">{{/if}}</div>
+              <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="{{item.glyph}}"/></svg>{{if item.image}}<img src="{{item.image}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">{{/if}}{{if item.badge}}<em>{{item.badge}}</em>{{/if}}</div>
             </div>
             {{if item.tags.length}}<div class="panel-tags">{{each item.tags tag}}<span>{{tag}}</span>{{/each}}</div>{{/if}}
             {{if item.id}}<span class="panel-item-id">{{item.id}}</span>{{/if}}
@@ -467,7 +539,7 @@
       <div class="panel-roster-grid">
         {{each player.roster member}}
         <article class="panel-roster-char panel-glass" style="--accent:{{member.accent}}">
-          {{if member.portrait}}<img src="{{member.portrait}}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">{{/if}}
+          <span class="panel-roster-fallback" aria-hidden="true">{{member.element}}</span>{{if member.portrait}}<img src="{{member.portrait}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">{{/if}}
           {{if member.rank}}<span class="panel-badge panel-rank">{{member.rank}}</span>{{/if}}
           <div class="panel-roster-label"><small>{{member.element}} · Lv.{{member.level}}</small><h3>{{member.name}}</h3></div>
         </article>

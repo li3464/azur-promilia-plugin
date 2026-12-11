@@ -1,0 +1,605 @@
+{
+  "format": "yoyo-data",
+  "schema_version": 1,
+  "exported_at": "2026-11-28T03:00:00Z",
+  "account": {
+    "uid": "19999999999",
+    "nickname": "TEST ONLY"
+  },
+  "characters": [
+    {
+      "id": "103002",
+      "instance_id": "90071992547409931",
+      "level": 70,
+      "rank": 6,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "101010",
+      "instance_id": "90071992547409932",
+      "level": 67,
+      "rank": 5,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "101003",
+      "instance_id": "90071992547409933",
+      "level": 64,
+      "rank": 4,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "101007",
+      "instance_id": "90071992547409934",
+      "level": 61,
+      "rank": 3,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "101008",
+      "instance_id": "90071992547409935",
+      "level": 58,
+      "rank": 2,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "101014",
+      "instance_id": "90071992547409936",
+      "level": 55,
+      "rank": 1,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "102001",
+      "instance_id": "90071992547409937",
+      "level": 52,
+      "rank": 0,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "107002",
+      "instance_id": "90071992547409938",
+      "level": 49,
+      "rank": 0,
+      "system_skill_levels": [
+        6,
+        10,
+        8,
+        5,
+        4
+      ]
+    }
+  ],
+  "items": [
+    {
+      "index": 75,
+      "item_id": 10001,
+      "equipped_on": "90071992547409931",
+      "level": 52,
+      "rank": 4,
+      "advance": 2
+    },
+    {
+      "index": 76,
+      "item_id": 10122,
+      "equipped_on": "90071992547409932",
+      "level": 70,
+      "rank": 4,
+      "advance": 2
+    }
+  ],
+  "gacha": [],
+  "promilia": {
+    "schema_version": 1,
+    "export_revision": 3,
+    "coverage": {},
+    "shops": [],
+    "inventory": [],
+    "currencies": [],
+    "handbook": [],
+    "loadouts": {
+      "characters": [
+        {
+          "characterId": "103002",
+          "characterInstanceId": "90071992547409931",
+          "soulEssenceId": "75",
+          "petInstanceId": "200",
+          "ornamentIds": [
+            "157",
+            "158",
+            "159",
+            "160",
+            "161"
+          ],
+          "observedAt": 1795834800
+        },
+        {
+          "characterId": "101010",
+          "characterInstanceId": "90071992547409932",
+          "soulEssenceId": "76",
+          "petInstanceId": "201",
+          "ornamentIds": [
+            "162",
+            "163",
+            "164",
+            "165",
+            "166"
+          ],
+          "observedAt": 1795834800
+        }
+      ]
+    },
+    "ornaments": [
+      {
+        "guid": "157",
+        "id": 1469011,
+        "lv": 5,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409931",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "attack",
+          "value": 128
+        }
+      },
+      {
+        "guid": "158",
+        "id": 1465911,
+        "lv": 6,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409931",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "defense",
+          "value": 129
+        }
+      },
+      {
+        "guid": "159",
+        "id": 1466011,
+        "lv": 7,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409931",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "hp",
+          "value": 130
+        }
+      },
+      {
+        "guid": "160",
+        "id": 1467011,
+        "lv": 8,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409931",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "crit_rate",
+          "value": 131
+        }
+      },
+      {
+        "guid": "161",
+        "id": 1467211,
+        "lv": 9,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409931",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "hp",
+          "value": 132
+        }
+      },
+      {
+        "guid": "162",
+        "id": 1469111,
+        "lv": 5,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409932",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "attack",
+          "value": 128
+        }
+      },
+      {
+        "guid": "163",
+        "id": 1466711,
+        "lv": 6,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409932",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "defense",
+          "value": 129
+        }
+      },
+      {
+        "guid": "164",
+        "id": 1466811,
+        "lv": 7,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409932",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "hp",
+          "value": 130
+        }
+      },
+      {
+        "guid": "165",
+        "id": 1467511,
+        "lv": 8,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409932",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "crit_rate",
+          "value": 131
+        }
+      },
+      {
+        "guid": "166",
+        "id": 1467711,
+        "lv": 9,
+        "quality": 4,
+        "grade": 3,
+        "wear_hero": "90071992547409932",
+        "affixes": [
+          {
+            "type": 1,
+            "id": 901,
+            "val": 812
+          },
+          {
+            "type": 2,
+            "id": 902,
+            "val": 3400
+          }
+        ],
+        "infos": [
+          {
+            "type": 1,
+            "key": 3,
+            "val": 0
+          }
+        ],
+        "main_attr": {
+          "key": "hp",
+          "value": 132
+        }
+      }
+    ],
+    "petIndividuals": [
+      {
+        "guid": "200",
+        "config_id": 500140,
+        "lv": 52,
+        "rank": 0
+      },
+      {
+        "guid": "201",
+        "config_id": 500140,
+        "lv": 52,
+        "rank": 0
+      }
+    ],
+    "heroAttributes": {
+      "characters": [
+        {
+          "type": 1,
+          "hero_conf_id": "103002",
+          "hero_guid": "90071992547409931",
+          "modules": [
+            {
+              "module_type": 2,
+              "sub_modules": [
+                {
+                  "sub_module_id": 1,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 218
+                      }
+                    ]
+                  }
+                },
+                {
+                  "sub_module_id": 2,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "module_type": 3,
+              "sub_modules": [
+                {
+                  "sub_module_id": 1,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 80
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 1,
+          "hero_conf_id": "101010",
+          "hero_guid": "90071992547409932",
+          "modules": [
+            {
+              "module_type": 2,
+              "sub_modules": [
+                {
+                  "sub_module_id": 1,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 218
+                      }
+                    ]
+                  }
+                },
+                {
+                  "sub_module_id": 2,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "module_type": 3,
+              "sub_modules": [
+                {
+                  "sub_module_id": 1,
+                  "attrs": {
+                    "attrs": [
+                      {
+                        "attr_id": 901,
+                        "attr_val": 80
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

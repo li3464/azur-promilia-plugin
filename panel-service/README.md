@@ -89,3 +89,9 @@ QQ 发送 `#星原绑定uid 游戏UID` 添加并选用账号。用 `#星原uid` 
 使用 `Authorization: Bearer <令牌>`。请求正文包含字符串 `uid`、ISO 8601 字符串 `observedAt` 和 `characters` 数组。角色条目包含 `id`、`name`、整数 `level` 和 `fields` 数组。每个额外字段的 `label`、`value` 为字符串。没有观测到的字段可以省略，或者提交空的 `fields`。
 
 知道 UID 且能使用这台机器人的人可以查询已分享的快照。QQ 解绑只解除该 QQ 的关联。停止分享时先停止同步，再用 `DELETE` 删除服务中的快照。
+
+### 星图配装和图鉴
+
+导入器识别星图 revision 2/3 的灵子实例 `items[].index`、五槽装备、原生词条、角色技能等级、奇波配置与服务器属性模块。网页导入和插件使用共享解析器，Windows 脚本上传经过筛选的相同字段。旧快照仍可查询，重新导入原始 `data.json` 才能恢复旧解析器舍弃的字段。
+
+游戏配置名称、来源和图标地址存于 `data/panel-catalog.json`。运行 `python scripts/sync-bwiki-catalog.py` 可更新索引，加 `--refresh` 刷新 HTTP 缓存。查询时从本地读取配置，首次渲染图标仍需能访问图鉴图片 CDN。图鉴估算与实测属性分别标注。服务器属性按原始类型、模块与子模块展示，缺少可核对枚举或单位的值保留原 ID 和原值。

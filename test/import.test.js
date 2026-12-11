@@ -226,6 +226,14 @@ test('Windows 纯文本同步脚本校验参数并在 Windows 原生运行', asy
   assert.equal(saved.skills[0].level, 6)
   assert.equal(saved.equipment[1].sub[0].value, '2')
   assert.equal(saved.pet.configId, '500220')
+  const revision3 = fileURLToPath(new URL('./fixtures/yoyo-v1-panel.json', import.meta.url))
+  const v3 = await run('cmd.exe', ['/d', '/s', '/c', '""' + cmd + '" "' + revision3 + '" < nul"'], {
+    windowsVerbatimArguments: true, timeout: 15000, windowsHide: true
+  }).catch(error => assert.fail(error.stdout + '\n' + error.stderr))
+  assert.match(v3.stdout, /characters: 8/)
+  const v3Saved = JSON.parse(await readFile(join(directory, '19999999999.json'), 'utf8'))
+  const original = JSON.parse(await readFile(revision3, 'utf8'))
+  assert.deepEqual(v3Saved.characters, fromExport(original).characters)
 })
 
 

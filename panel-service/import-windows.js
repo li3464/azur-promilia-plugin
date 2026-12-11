@@ -17,9 +17,10 @@ function SelectFields($value, $keys) {
 function PanelMeasure($value) {
   $scalar = Scalar $value
   if ($null -ne $scalar) { return $scalar }
-  return SelectFields $value @('key','id','attr_id','value','attr_val','attr_value','val','base','base_value','bonus','bonus_value','unit')
+  return SelectFields $value @('key','type','id','attr_id','value','attr_val','attr_value','val','base','base_value','bonus','bonus_value','unit')
 }
 function Metrics($value) {
+  if ($value.attrs -is [array]) { $value = $value.attrs }
   if ($value -is [array]) {
     return ,@(foreach ($entry in $value) { PanelMeasure $entry })
   }
@@ -35,7 +36,7 @@ function Metrics($value) {
 }
 function Skills($value) {
   if ($value -is [array]) {
-    return ,@(foreach ($entry in $value) { SelectFields $entry @('id','skill_id','level','skill_level','lv') })
+    return ,@(foreach ($entry in $value) { SelectFields $entry @('id','skill_id','slot','level','skill_level','lv') })
   }
   $record = @{}
   foreach ($key in $value.PSObject.Properties.Name) {
@@ -49,9 +50,19 @@ function Skills($value) {
 }
 function Item($value) {
   if ($null -eq $value) { return $null }
-  $record = SelectFields $value @('id','guid','item_guid','instance_id','item_id','itemid','config_id','equipped_on','level','lv','enhance_level','rank','quality','rarity','slot','kind','set_id')
-  foreach ($key in @('attrs','attributes','main_attrs','main_attr','sub_attrs','affixes')) {
+  $record = SelectFields $value @('id','index','guid','item_guid','instance_id','item_id','itemid','config_id','equipped_on','wear_hero','level','lv','enhance_level','rank','advance','grade','quality','rarity','slot','kind','set_id')
+  foreach ($key in @('attrs','attributes','main_attrs','main_attr','sub_attrs')) {
     if ($null -ne $value.$key) { $record[$key] = Metrics $value.$key }
+  }
+  if ($value.affixes -is [array]) {
+    $record.affixes = @(foreach ($affix in $value.affixes) {
+      SelectFields $affix @('type','id','attr_id','val','value')
+    })
+  }
+  if ($value.infos -is [array]) {
+    $record.infos = @(foreach ($info in $value.infos) {
+      SelectFields $info @('type','key','val')
+    })
   }
   return $record
 }
@@ -69,6 +80,9 @@ try {
   }
   $rows = @(foreach ($row in $data.characters) {
     $record = @{ id = Scalar $row.id; instance_id = Scalar $row.instance_id; level = Scalar $row.level; rank = Scalar $row.rank }
+    if ($row.system_skill_levels -is [array]) {
+      $record.system_skill_levels = @(foreach ($entry in $row.system_skill_levels) { Scalar $entry })
+    }
     if ($data.schema_version -eq 2) {
       foreach ($key in @('hp','attack','defense','atk','def','speed','crit_rate','crit_damage','energy_recharge')) {
         foreach ($source in @($row, $row.attributes, $row.stats)) {
@@ -81,6 +95,12 @@ try {
       if ($row.PSObject.Properties.Name -contains 'item') { $record.item = Item $row.item }
       if ($null -ne $row.attrs) { $record.attrs = Metrics $row.attrs }
       if ($null -ne $row.skills) { $record.skills = Skills $row.skills }
+      if ($row.slots -is [array]) {
+        $record.slots = @(foreach ($entry in $row.slots) {
+          if ($entry -is [ValueType]) { Scalar $entry }
+          else { SelectFields $entry @('id','skill_id','slot','level','skill_level','lv') }
+        })
+      }
       $record.equipment = @(foreach ($entry in @($row.equipment | Select-Object -First 64)) { Item $entry })
     }
     $record
@@ -120,16 +140,29 @@ try {
         $hero = SelectFields $entry @('hero_guid','hero_conf_id','type')
         if ($null -ne $entry.attrs) { $hero.attrs = Metrics $entry.attrs }
         if ($null -ne $entry.skills) { $hero.skills = Skills $entry.skills }
+        $hero.modules = @(foreach ($module in @($entry.modules | Select-Object -First 48)) {
+          $record = SelectFields $module @('module_type')
+          if ($null -ne $module.attrs) { $record.attrs = Metrics $module.attrs }
+          if ($null -ne $module.skills) { $record.skills = Skills $module.skills }
+          $record.sub_modules = @(foreach ($sub in @($module.sub_modules | Select-Object -First 48)) {
+            $subRecord = SelectFields $sub @('sub_module_id')
+            if ($null -ne $sub.attrs) { $subRecord.attrs = Metrics $sub.attrs }
+            if ($null -ne $sub.skills) { $subRecord.skills = Skills $sub.skills }
+            $subRecord
+          })
+          $record
+        })
         $hero
       }
     }) }
   }
   if ($data.schema_version -eq 1) {
     $safe.items = @(foreach ($entry in @($data.items)) {
-      $instance = $entry.guid
+      $instance = $entry.index
+      if ($null -eq $instance) { $instance = $entry.guid }
       if ($null -eq $instance) { $instance = $entry.instance_id }
       if ($null -eq $instance) { $instance = $entry.item_guid }
-      if ($null -ne $instance -and $instance -in $bindings.soulEssenceId) { Item $entry }
+      if (($null -ne $instance -and $instance -in $bindings.soulEssenceId) -or ($null -ne $entry.equipped_on -and $entry.equipped_on -in $rows.instance_id)) { Item $entry }
     })
   } else {
     $safe.equipment = @(foreach ($entry in @($data.equipment)) {

@@ -51,14 +51,14 @@ test('完整角色海报只展示真实观测，显示拆分、百分号、技�
   const profile = fromExport(rich)
   const panel = profile.characters[0]
   const view = makePanelView(profile, panel, lore, icons)
-  assert.equal(view.who.accent, '#66edc3')
+  assert.equal(view.who.accent, '#78edc9')
   assert.equal(view.who.rank, '4临')
   assert.ok(view.who.portrait)
   assert.equal(view.core.find(stat => stat.label === '生命值').split, '基础 4,500 · 加成 1,936')
   assert.equal(view.core.find(stat => stat.label === '暴击率').value, '18.4%')
   assert.equal(view.core.find(stat => stat.label === '速度').value, '')
   assert.equal(view.soul.title, '折纸寄情')
-  assert.equal(view.skills.length, 3)
+  assert.equal(view.skills.filter(skill => skill.level !== '—').length, 3)
   assert.equal(view.gear.length, 6)
   assert.equal(view.gear[4].title, '空槽位')
   assert.equal(view.gear[5].title, '星云伊欧')
@@ -87,4 +87,49 @@ test('兼容旧快照：保留明确零值和无法匹配的旧字段，未观�
   absent.characters[0].item = null
   const latest = fromExport(absent)
   assert.equal(makePanelView(latest, latest.characters[0], lore, icons).soul.title, '暂未装备灵子')
+})
+
+const stars = await read('./fixtures/yoyo-v1-panel.json')
+const catalog = await read('../data/panel-catalog.json')
+
+test('星图真实字段形状：index 关联正确角色，五槽配置与词条、技能、原始模块完整保留', () => {
+  const input = structuredClone(stars)
+  input.items.push({ index: input.items[0].index, item_id: 10122, equipped_on: input.characters[1].instance_id })
+  const snapshot = fromExport(input)
+  const ruby = snapshot.characters[0]
+  const rubyView = makePanelView(snapshot, ruby, lore, icons)
+  assert.equal(ruby.soulEssence.configId, '10001')
+  assert.equal(ruby.soulEssence.advance, 2)
+  assert.deepEqual(ruby.equipment.map(item => item.configId), input.promilia.ornaments.slice(0, 5).map(row => String(row.id)))
+  assert.equal(ruby.equipment[0].grade, 3)
+  assert.deepEqual(ruby.equipment[0].sub[0], { id: '901', value: '812', codeType: '1', origin: 'affix' })
+  assert.deepEqual(ruby.equipment[0].sub[2], { id: '3', value: '0', codeType: '1', origin: 'info' })
+  assert.deepEqual(ruby.skills.map(skill => [skill.slot, skill.level]), [[1, 6], [2, 10], [3, 8], [4, 5], [5, 4]])
+  assert.deepEqual(ruby.stats.map(stat => [stat.scope, stat.module, stat.subModule, stat.value]), [
+    ['1', '2', '1', '218'], ['1', '2', '2', '0'], ['1', '3', '1', '80']
+  ])
+  assert.match(rubyView.core[0].label, /#901/)
+  assert.match(rubyView.core[0].scope, /2/)
+  assert.equal(rubyView.core[1].value, '0')
+  assert.equal(rubyView.pet.title, '炎晶甲')
+  assert.match(rubyView.pet.image, /^https:/)
+  assert.deepEqual(rubyView.gear.slice(0, 5).map(item => item.label), ['武器', '上装', '下装', '耳环', '戒指'])
+  assert.ok(rubyView.gear.slice(0, 5).every(item => item.image && !item.title.includes('#')))
+  assert.ok(rubyView.skills.every(skill => skill.image && skill.name))
+  assert.deepEqual(importProfile(snapshot), snapshot)
+  delete input.promilia.heroAttributes
+  input.promilia.export_revision = 2
+  const older = fromExport(input)
+  assert.equal(older.characters[0].stats, undefined)
+  assert.equal(older.characters[0].skills[1].level, 10)
+})
+
+test('BWIKI 离线图鉴为首发角色提供五个技能及图标，并能匹配真实配装配置', () => {
+  assert.equal(Object.keys(catalog.skills).length, 22)
+  assert.ok(Object.values(catalog.skills).every(role => role.slots.length === 5 && role.slots.every(skill => skill.image)))
+  assert.ok(Object.keys(catalog.soul).length >= 70)
+  assert.ok(Object.keys(catalog.gear).length >= 140)
+  assert.ok(Object.keys(catalog.pet).length >= 200)
+  assert.equal(catalog.pet['500140'].name, '炎晶甲')
+  assert.match(catalog.pet['500140'].image, /^https:/)
 })

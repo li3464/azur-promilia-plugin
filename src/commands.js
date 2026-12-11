@@ -421,7 +421,7 @@ function panelReply (profile, queryName, refresh, unchanged, importSummary) {
   const heading = row ? row.name + ' · 角色面板' : m.panelHeading
   return {
     text: [heading, summary, note, ...entries.map(entry => entry.title + '：' + entry.command),
-      ...(row?.skills || []).map(skill => '技能 #' + skill.id + ' Lv.' + skill.level), source, hint].filter(Boolean).join('\n'),
+      ...(row?.skills || []).map(skill => '技能 ' + (skill.slot ? '槽位 ' + skill.slot : '#' + skill.id) + ' Lv.' + skill.level), source, hint].filter(Boolean).join('\n'),
     card: createCard('panel', heading, {
       title: createHash('sha256').update(JSON.stringify([profile.uid, row?.id, profile.observedAt, row || profile.characters, summary])).digest('hex').slice(0, 16),
       entries, note, hint, summary, source, player
