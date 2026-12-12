@@ -69,11 +69,11 @@ function displayNumber (raw, unit = '') {
   return formatted + (unit || '')
 }
 
-function statLine (row) {
+function statLine (row, index = 0) {
   const section = row.origin || 'hero'
   const known = catalog.attributes?.[section]?.[row.id]
   const label = attributes[row.key]?.[0] || known?.name ||
-    (section === 'affix' ? '词条' : section === 'info' ? '信息' : '属性') + ' #' + (row.id ?? '—')
+    (section === 'affix' ? '附加词条 ' : section === 'info' ? '附加信息 ' : '战斗属性记录 ') + (index + 1)
   const value = raw => {
     if (raw == null) return ''
     if (known?.divisor) return displayNumber(Number(raw) / known.divisor, known.unit || row.unit)
@@ -81,12 +81,10 @@ function statLine (row) {
   }
   const base = value(row.base)
   const bonus = value(row.bonus)
-  const scope = [row.scope != null && '类型 ' + row.scope, row.module != null && '模块 ' + row.module,
-    row.subModule != null && '子模块 ' + row.subModule, row.codeType != null && '类型 ' + row.codeType].filter(Boolean).join(' · ')
   return {
     label, icon: attributes[row.key]?.[1] || neutralIcon,
     value: value(row.value), base, bonus: bonus && (bonus.startsWith('-') ? bonus : '+' + bonus),
-    split: [base && '基础 ' + base, bonus && '加成 ' + bonus].filter(Boolean).join(' · '), scope
+    split: [base && '基础 ' + base, bonus && '加成 ' + bonus].filter(Boolean).join(' · ')
   }
 }
 
@@ -113,10 +111,11 @@ function itemView (item, type, slot, icons) {
   const base = { label, mark: type === 'soul' ? '灵' : '✧', glyph: glyphs[equipmentSlots.indexOf(slot)] || neutralIcon,
     effect: [], tags: [], entries: [] }
   if (item === null) return { ...base, title: type === 'soul' ? '暂未装备灵子' : '空槽位', muted: true }
-  if (!item) return { ...base, title: '未观测', muted: true }
+  if (!item) return { ...base, title: label, muted: true, caption: '待同步' }
   const data = catalogRecord(type, item.configId)
   const name = data.name
-  const title = name || (item.configId ? label + ' #' + item.configId : label)
+  const title = name || label
+  const badge = item.enhance != null ? '+' + item.enhance : item.level != null ? 'Lv.' + item.level : ''
   const tags = [
     item.level != null && 'Lv.' + item.level,
     item.rank != null && '阶位 ' + item.rank,
@@ -126,10 +125,10 @@ function itemView (item, type, slot, icons) {
     item.quality != null && ((type === 'gear' && catalog.qualities?.[item.quality]) || '品质 ' + item.quality),
     data.element,
     data.rarity
-  ].filter(Boolean)
+  ].filter(tag => tag && (type === 'soul' || tag !== badge))
   const entries = [
-    ...(item.main || []).map(metric => ({ ...statLine(metric), tier: '主' })),
-    ...(item.sub || []).map(metric => ({ ...statLine(metric), tier: '副' }))
+    ...(item.main || []).map((metric, index) => ({ ...statLine(metric, index), tier: '主' })),
+    ...(item.sub || []).map((metric, index) => ({ ...statLine(metric, index), tier: '副' }))
   ]
   if (type === 'soul' && !entries.length && item.level >= 1 && item.level <= 100 && data.base) {
     for (const key of ['hp', 'attack', 'defense']) {
@@ -152,12 +151,11 @@ function itemView (item, type, slot, icons) {
   return {
     ...base, title, tags, entries, image: data.image || icons[name],
     effect: passive ? passive.split(/(\d+(?:\.\d+)?%?)/).map((text, index) => ({text, numeric: index % 2 === 1})) : [],
-    id: item.configId ? name ? '#' + item.configId : '' : item.instanceId ? '实例 #' + item.instanceId : '',
-    badge: item.enhance != null ? '+' + item.enhance : item.level != null ? 'Lv.' + item.level : '',
+    badge,
     quality: item.quality ?? '',
-    set: data.set || (item.setId ? '套装 #' + item.setId : ''),
+    set: data.set,
     setName: data.set,
-    caption: !name && !tags.length && !entries.length ? '仅观测到装备标识' : ''
+    caption: type === 'soul' && !name && !entries.length ? '已装备 · 详情待同步' : ''
   }
 }
 
@@ -185,6 +183,7 @@ export function makePanelView (profile, row, charactersByName, icons) {
   }
   const who = identity(row, charactersByName.get(row.name))
   const { core, extra } = observedStats(row)
+  const hasStats = core.some(stat => stat.value || stat.split)
   const soul = Object.hasOwn(row, 'soulEssence') ? row.soulEssence : legacyItem(row.fields, '灵子')
   const pet = Object.hasOwn(row, 'pet') ? row.pet : legacyItem(row.fields, '奇波')
   const equipment = row.equipment || row.fields.flatMap(field => {
@@ -214,16 +213,16 @@ export function makePanelView (profile, row, charactersByName, icons) {
     return { label, level: observed?.level ?? '—', name: known?.name || '', image: known?.image }
   })
   for (const skill of row.skills || []) {
-    if (!skill.slot || skill.slot > 5) skills.push({ label: '已观测', level: skill.level, name: skill.id ? '#' + skill.id : '槽 ' + skill.slot })
+    if (!skill.slot || skill.slot > 5) skills.push({ label: '已观测', level: skill.level, name: skill.slot ? '技能位 ' + skill.slot : '' })
   }
   const time = new Intl.DateTimeFormat('zh-CN', {
     timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   }).format(new Date(profile.observedAt)).replace(/\//g, '-')
   const rank = grade(row)
   return {
-    uid: profile.uid, who, theme: palette(who.element), shortTime: time, core, extra,
+    uid: profile.uid, who, theme: palette(who.element), shortTime: time, core, extra, hasStats,
     nodes: [...Array(6)].map((_, index) => ({ index: index + 1, active: rank != null && Number(rank) > index })),
-    soul: itemView(soul, 'soul', '', icons), gear, pet: petView, sets, worn: equipment.filter(Boolean).length, skills,
+    soul: itemView(soul, 'soul', '', icons), gear, sets, skills,
     extras: row.fields.filter(field => !legacyKeys.has(field.label) &&
       !['临阶', '灵子', '装备', '灵子实例 ID', '奇波实例 ID', '饰品实例 ID'].includes(field.label))
   }

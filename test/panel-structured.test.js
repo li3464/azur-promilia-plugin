@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { fromExport, importProfile, validateProfile } from '../panel-service/protocol.js'
@@ -62,7 +62,7 @@ test('完整角色海报只展示真实观测，显示拆分、百分号、技�
   assert.equal(view.gear.length, 6)
   assert.equal(view.gear[4].title, '空槽位')
   assert.equal(view.gear[5].title, '星云伊欧')
-  assert.equal(view.gear[1].set, '套装 #91004')
+  assert.equal(view.gear[1].set, undefined)
   assert.equal(makePanelView(profile, null, lore, icons).roster.length, 8)
 })
 
@@ -80,8 +80,9 @@ test('兼容旧快照：保留明确零值和无法匹配的旧字段，未观�
   const view = makePanelView(profile, profile.characters[0], lore, icons)
   assert.equal(view.who.rank, '0临')
   assert.equal(view.core[0].value, '0')
-  assert.equal(view.soul.id, '实例 #90071992547409931')
-  assert.ok(view.gear.every(item => item.title === '未观测'))
+  assert.equal(view.soul.caption, '已装备 · 详情待同步')
+  assert.equal(view.soul.id, undefined)
+  assert.ok(view.gear.every(item => item.muted))
   assert.deepEqual(view.extras, [{ label: '旧版字段', value: '仍可读' }])
   const absent = structuredClone(rich)
   absent.characters[0].item = null
@@ -108,11 +109,11 @@ test('星图真实字段形状：index 关联正确角色，五槽配置与词�
   assert.deepEqual(ruby.stats.map(stat => [stat.scope, stat.module, stat.subModule, stat.value]), [
     ['1', '2', '1', '218'], ['1', '2', '2', '0'], ['1', '3', '1', '80']
   ])
-  assert.match(rubyView.core[0].label, /#901/)
-  assert.match(rubyView.core[0].scope, /2/)
+  assert.equal(rubyView.core[0].label, '战斗属性记录 1')
+  assert.equal(rubyView.hasStats, true)
   assert.equal(rubyView.core[1].value, '0')
-  assert.equal(rubyView.pet.title, '炎晶甲')
-  assert.match(rubyView.pet.image, /^https:/)
+  assert.equal(rubyView.gear[5].title, '炎晶甲')
+  assert.match(rubyView.gear[5].image, /^https:/)
   assert.deepEqual(rubyView.gear.slice(0, 5).map(item => item.label), ['武器', '上装', '下装', '耳环', '戒指'])
   assert.ok(rubyView.gear.slice(0, 5).every(item => item.image && !item.title.includes('#')))
   assert.ok(rubyView.skills.every(skill => skill.image && skill.name))
@@ -132,4 +133,33 @@ test('BWIKI 离线图鉴为首发角色提供五个技能及图标，并能匹�
   assert.ok(Object.keys(catalog.pet).length >= 200)
   assert.equal(catalog.pet['500140'].name, '炎晶甲')
   assert.match(catalog.pet['500140'].image, /^https:/)
+})
+
+test('稀疏面板保留槽位和角标，完整面板仅隐藏已经显示的角标信息', () => {
+  const profile = fromExport(stars)
+  const ruby = profile.characters[0]
+  const row = { ...ruby, stats: [],
+    soulEssence: { instanceId: '75' },
+    equipment: [{ slot: 1, instanceId: '157', level: 0, quality: 4 },
+      { slot: 2, level: 60, enhance: 8 }]
+  }
+  const sparse = makePanelView(profile, row, lore, icons)
+  assert.equal(sparse.hasStats, false)
+  assert.deepEqual(sparse.sets, [])
+  assert.equal(sparse.soul.caption, '已装备 · 详情待同步')
+  assert.equal(sparse.soul.image, undefined)
+  assert.equal(sparse.soul.entries.length + sparse.soul.effect.length, 0)
+  assert.deepEqual(sparse.gear.map(item => item.label), ['武器', '上装', '下装', '耳环', '戒指', '同行奇波'])
+  assert.equal(sparse.gear[0].title, '武器')
+  assert.equal(sparse.gear[0].badge, 'Lv.0')
+  assert.deepEqual(sparse.gear[0].tags, ['史诗'])
+  assert.equal(sparse.gear[1].badge, '+8')
+  assert.deepEqual(sparse.gear[1].tags, ['Lv.60'])
+  assert.equal(sparse.gear[5].badge, 'Lv.52')
+  assert.ok(!sparse.gear[5].tags.includes('Lv.52'))
+  assert.doesNotMatch(JSON.stringify([sparse.soul, ...sparse.gear]), /#75|#157|#500140/)
+  const full = makePanelView(profile, ruby, lore, icons)
+  assert.ok(full.hasStats && full.sets.some(line => line.includes('2 件')))
+  assert.ok(full.soul.image && full.soul.entries.length && full.soul.effect.length)
+  assert.ok(full.gear[0].entries.length)
 })

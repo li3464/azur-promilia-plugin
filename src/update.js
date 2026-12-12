@@ -51,7 +51,7 @@ export async function updatePlugin (reloadCommands, { force = false } = {}) {
     const after = await git('rev-parse', 'HEAD')
     if (before !== after) {
       pendingReload = true
-      const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js', 'src/command-patterns.js', 'src/messages.js', 'panel-service/protocol.js')
+      const changed = await git('diff', '--name-only', before, after, '--', 'index.js', 'src/runtime.js', 'src/update.js', 'src/panel-view.js', 'src/command-patterns.js', 'src/messages.js', 'panel-service/protocol.js')
       restartRequired ||= Boolean(changed)
     }
     if (!pendingReload && !force) {
