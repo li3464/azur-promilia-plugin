@@ -26,6 +26,7 @@
       "instance_id": "90071992547409932",
       "level": 67,
       "rank": 5,
+      "hero_grade": 3,
       "system_skill_levels": [
         6,
         10,
@@ -518,7 +519,7 @@
                   {"attr_id": 7, "attr_val": 1250},
                   {"attr_id": 8, "attr_val": 15000},
                   {"attr_id": 229, "attr_val": 1750000},
-                  {"attr_id": 230, "attr_val": 160},
+                  {"attr_id": 230, "attr_val": 5600000},
                   {"attr_id": 105, "attr_val": 625},
                   {"attr_id": 21, "attr_val": 500},
                   {"attr_id": 23, "attr_val": 0}
@@ -832,7 +833,7 @@
                   {"attr_id": 7, "attr_val": 1250},
                   {"attr_id": 8, "attr_val": 15000},
                   {"attr_id": 229, "attr_val": 1750000},
-                  {"attr_id": 230, "attr_val": 160},
+                  {"attr_id": 230, "attr_val": 5600000},
                   {"attr_id": 105, "attr_val": 625},
                   {"attr_id": 21, "attr_val": 500},
                   {"attr_id": 23, "attr_val": 0}

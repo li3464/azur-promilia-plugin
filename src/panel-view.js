@@ -59,16 +59,11 @@ function catalogRecord (type, configId) {
   return catalog[type]?.[configId] || {}
 }
 
-function grade (row) {
-  return row.rank ?? row.fields.find(field => field.label === '临阶')?.value
-}
-
 function identity (row, lore) {
   const element = lore?.elements?.[0] || '无'
-  const rank = grade(row)
   return {
     name: row.name, level: row.level, element, accent: palette(element).accent,
-    rank: rank == null ? '' : rank + '临', portrait: lore?.portrait,
+    grade: row.grade == null ? '' : row.grade + '弦', portrait: lore?.portrait,
     role: lore?.role, stars: lore?.rarity, elements: lore?.elements?.join(' / ')
   }
 }
@@ -99,6 +94,33 @@ function statLine (row, index = 0) {
   }
 }
 
+const splitKeys = new Set(['hp', 'attack', 'defense'])
+const integerKeys = new Set([...splitKeys, 'overlimit', 'stagger'])
+const percentKeys = new Set(['crit_rate', 'crit_damage', 'damage_bonus', 'energy_recharge', 'healing_bonus'])
+const medals = [
+  ['I', 'M12 3Q13 10 21 12Q13 14 12 21Q11 14 3 12Q11 10 12 3Z M10 12h4m-2-2v4'],
+  ['II', 'M15 4a8 8 0 1 0 5 12 7 7 0 0 1-5-12Z M17 6v6m-3-3h6m1 3v4m-2-2h4'],
+  ['III', 'M12 3 3 19h18L12 3ZM12 8l5 8H7l5-8ZM12 12v3m-1.5-1.5h3'],
+  ['IV', 'M12 3 21 12 12 21 3 12ZM12 5l3 4-3 3-3-3 3-4Zm0 7 3 3-3 4-3-4 3-3Zm0 0 4-3 3 3-3 3-4-3Zm0 0-4-3-3 3 3 3 4-3Z'],
+  ['V', 'M12 3l2.5 6 6.5.7-5 4.3 1.5 6.5-5.5-3.6-5.5 3.6 1.5-6.5-5-4.3 6.5-.7L12 3Z M12 9v6m-3-3h6'],
+  ['VI', 'M12 3l2 5 6-2-3 5 4 4-6 1-3 5-3-5-6-1 4-4-3-5 6 2 2-5ZM12 8l4 4-4 4-4-4 4-4Z']
+]
+
+function formatCore (metric) {
+  const { key, value, base, bonus } = metric
+  if (metric.unit === '%' || percentKeys.has(key) || key.startsWith('damage_')) {
+    const raw = String(value ?? '').replace(/%$/, '')
+    return statLine({ key, unit: '%', value: raw !== '' && Number.isFinite(Number(raw)) ? Number(raw).toFixed(1) : undefined })
+  }
+  if (!integerKeys.has(key)) return statLine({ key, value })
+  const total = value == null ? undefined : Math.round(Number(value))
+  if (!splitKeys.has(key)) return statLine({ key, value: total })
+  const roundedBase = base == null ? undefined : Math.round(Number(base))
+  const roundedBonus = bonus == null ? undefined
+    : total != null && roundedBase != null ? total - roundedBase : Math.round(Number(bonus))
+  return statLine({ key, value: total, base: roundedBase, bonus: roundedBonus })
+}
+
 function observedStats (row, elements) {
   const provided = new Map(row.fields.filter(field => legacyKeys.has(field.label)).map(field => {
     const key = legacyKeys.get(field.label)
@@ -116,7 +138,7 @@ function observedStats (row, elements) {
   }
   return keys.map(key => {
     const metric = provided.get(key)
-    return metric ? statLine(metric) : { label: attributes[key][0], icon: attributes[key][1] || neutralIcon, value: '', split: '' }
+    return metric ? formatCore(metric) : { label: attributes[key][0], icon: attributes[key][1] || neutralIcon, value: '', split: '' }
   })
 }
 
@@ -229,10 +251,9 @@ export function makePanelView (profile, row, charactersByName, icons) {
   const time = new Intl.DateTimeFormat('zh-CN', {
     timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   }).format(new Date(profile.observedAt)).replace(/\//g, '-')
-  const rank = grade(row)
   return {
     uid: profile.uid, who, theme: palette(who.element), shortTime: time, core, hasStats,
-    nodes: [...Array(6)].map((_, index) => ({ index: index + 1, active: rank != null && Number(rank) > index })),
+    nodes: medals.map(([roman, path], index) => ({ roman, path, active: row.grade != null && row.grade > index })),
     soul: itemView(soul, 'soul', '', icons), gear, sets, skills
   }
 }

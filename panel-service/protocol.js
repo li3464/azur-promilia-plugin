@@ -23,6 +23,7 @@ export function panelUrl (value) {
 
 const shortText = (value, size) => typeof value === 'string' && value.trim().length > 0 &&
   value.length <= size && !/[\u0000-\u001f\u007f]/.test(value)
+const validGrade = value => Number.isInteger(value) && value >= 0 && value <= 6
 const validLevel = value => Number.isInteger(value) && value >= 0 && value <= 999
 
 // Player-panel subset of the public hero-loadout attribute table.
@@ -75,7 +76,7 @@ function summarizeCombat (totals) {
   for (const [code, key] of Object.entries(combatRatios)) {
     if (totals.has(Number(code))) result.push({ key, value: rounded(totals.get(Number(code)) / 100), unit: '%' })
   }
-  if (totals.has(230)) result.push({ key: 'stagger', value: rounded(totals.get(230)) })
+  if (totals.has(230)) result.push({ key: 'stagger', value: rounded(totals.get(230) / 10000) })
   return result
 }
 
@@ -85,7 +86,7 @@ export function combatAffix (code) {
   if (combatBases[number]) return { key: combatBases[number], divisor: 10000 }
   if (tripletBases.includes(number - 1000)) return { key: combatBases[number - 1000], divisor: 100, unit: '%' }
   if (tripletBases.includes(number - 2000)) return { key: combatBases[number - 2000], divisor: 1 }
-  if (number === 230) return { key: 'stagger', divisor: 1 }
+  if (number === 230) return { key: 'stagger', divisor: 10000 }
 }
 const statAliases = { atk: 'attack', def: 'defense' }
 function numeric (value) {
@@ -177,6 +178,7 @@ function cleanItem (row) {
 function cleanPanel (row) {
   const result = {}
   if (validLevel(row.rank)) result.rank = row.rank
+  if (validGrade(row.grade)) result.grade = row.grade
   const stats = cleanStats(row.stats)
   if (stats.length) result.stats = stats
   const skills = cleanSkills(row.skills)
@@ -325,7 +327,7 @@ function makeStructuredPanel (row, loadout, related, v2, equipped) {
     }
   }
   return cleanPanel({
-    rank: row.rank, stats, skills, equipment,
+    rank: row.rank, grade: row.hero_grade ?? row.grade ?? row.constellation, stats, skills, equipment,
     soulEssence: v2 && Object.hasOwn(row, 'item')
       ? row.item === null ? null : row.item && extractItem(row.item)
       : soul,

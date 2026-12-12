@@ -50,7 +50,7 @@ test('完整角色海报只展示真实观测，显示拆分、百分号、技�
   const panel = profile.characters[0]
   const view = makePanelView(profile, panel, lore, icons)
   assert.equal(view.who.accent, '#78edc9')
-  assert.equal(view.who.rank, '4临')
+  assert.equal(view.who.grade, '')
   assert.ok(view.who.portrait)
   assert.equal(view.core.find(stat => stat.label === '生命值').split, '基础 4,500 · 加成 1,936')
   assert.equal(view.core.find(stat => stat.label === '暴击率').value, '18.4%')
@@ -76,7 +76,7 @@ test('兼容旧快照：保留明确零值和无法匹配的旧字段，未观�
   const profile = validateProfile(stored, stored.uid)
   assert.deepEqual(profile.characters, stored.characters)
   const view = makePanelView(profile, profile.characters[0], lore, icons)
-  assert.equal(view.who.rank, '0临')
+  assert.equal(view.who.grade, '')
   assert.equal(view.core[0].value, '0')
   assert.equal(view.soul.caption, '已装备 · 详情待同步')
   assert.equal(view.soul.id, undefined)
@@ -110,13 +110,13 @@ test('星图真实字段形状：index 关联正确角色，五槽配置与词�
   assert.deepEqual(stat('defense'), { key: 'defense', value: '600', base: '500', bonus: '100' })
   assert.deepEqual(stat('overlimit'), { key: 'overlimit', value: '220', base: '175', bonus: '45' })
   for (const [key, value] of Object.entries({ crit_rate: '13', crit_damage: '150', damage_fire: '8.25',
-    energy_recharge: '6.25', healing_bonus: '0', stagger: '160', physical_penetration: '45' })) {
+    energy_recharge: '6.25', healing_bonus: '0', stagger: '560', physical_penetration: '45' })) {
     assert.equal(stat(key).value, value)
   }
   assert.ok(ruby.stats.every(metric => metric.key && !metric.id))
   assert.equal(rubyView.core[0].value, '7,240')
   assert.equal(rubyView.core[0].bonus, '+1,240')
-  assert.equal(rubyView.core.find(metric => metric.label === '火属性伤害增幅').value, '8.25%')
+  assert.equal(rubyView.core.find(metric => metric.label === '火属性伤害增幅').value, '8.3%')
   assert.equal(rubyView.gear[0].entries.find(metric => metric.label === '暴击率').value, '12.5%')
   assert.equal(rubyView.skills.length, 5)
   assert.ok(rubyView.sets.every(line => !line.includes('×1')))
@@ -179,4 +179,49 @@ test('稀疏面板保留槽位和角标，完整面板仅隐藏已经显示的�
   assert.ok(full.hasStats && full.sets.some(line => line.includes('2 件')))
   assert.ok(full.soul.image && full.soul.entries.length && full.soul.effect.length)
   assert.ok(full.gear[0].entries.length)
+})
+
+test('破韧值原始缩放、面板精度及显式定弦与突破档位独立', () => {
+  const input = structuredClone(stars)
+  const ruby = input.characters[0]
+  ruby.hero_grade = 2
+  input.promilia.ornaments[0].affixes.push({ type: 1, id: 230, val: 5600000 })
+  const profile = fromExport(input)
+  const row = profile.characters[0]
+  assert.equal(row.rank, 6)
+  assert.equal(row.grade, 2)
+  row.stats = [
+    { key: 'hp', value: '6179.2144', base: '5310.2144', bonus: '869' },
+    { key: 'attack', value: '1530.3918', base: '1116.7198', bonus: '413.672' },
+    { key: 'overlimit', value: '284.42', base: '244.42', bonus: '40' },
+    { key: 'crit_rate', value: '5', unit: '%' },
+    { key: 'energy_recharge', value: '4.75', unit: '%' },
+    row.stats.find(metric => metric.key === 'stagger')
+  ]
+  const view = makePanelView(profile, row, lore, icons)
+  const label = name => view.core.find(metric => metric.label === name)
+  assert.equal(label('生命值').value, '6,179')
+  assert.equal(label('生命值').bonus, '+869')
+  assert.equal(label('攻击力').base, '1,117')
+  assert.equal(label('攻击力').bonus, '+413')
+  assert.equal(label('超限强度').value, '284')
+  assert.equal(label('超限强度').split, '')
+  assert.equal(label('暴击率').value, '5.0%')
+  assert.equal(label('能量回复').value, '4.8%')
+  assert.equal(label('破韧值').value, '560')
+  assert.equal(view.gear[0].entries.find(metric => metric.label === '破韧值').value, '560')
+  assert.equal(view.who.grade, '2弦')
+  assert.deepEqual(view.nodes.map(node => node.active), [true, true, false, false, false, false])
+  assert.equal(new Set(view.nodes.map(node => node.path)).size, 6)
+  delete ruby.hero_grade
+  const legacy = fromExport(input)
+  const unknown = makePanelView(legacy, legacy.characters[0], lore, icons)
+  assert.equal(unknown.who.grade, '')
+  assert.ok(unknown.nodes.every(node => !node.active))
+  assert.deepEqual(makePanelView(legacy, null, lore, icons).roster.slice(0, 2).map(member => member.grade), ['', '3弦'])
+  const v2 = structuredClone(rich)
+  Object.assign(v2.characters[0], { stagger: 560, hero_grade: 0 })
+  const direct = fromExport(v2).characters[0]
+  assert.equal(direct.stats.find(metric => metric.key === 'stagger').value, '560')
+  assert.equal(direct.grade, 0)
 })

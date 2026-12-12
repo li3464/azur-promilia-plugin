@@ -319,8 +319,18 @@
     .panel-split s, .panel-split strong { display:block; text-decoration:none; }
     .panel-split strong { color:#a6f2a7; }
     .panel-circles { bottom:10px; left:15px; z-index:2; gap:5px; }
-    .panel-circles .panel-orb { width:28px; height:28px; font-size:11px; border-color:#c5e6e477; opacity:.7; box-shadow:none; }
-    .panel-circles .panel-orb.unlocked { border-color:#ffe1a3; color:#ffecbf; box-shadow:0 0 9px #ffdb8677,inset 0 0 0 2px #efbb4d29; opacity:1; }
+    .panel-medal { position:relative; width:38px; height:38px; display:grid; place-items:center;
+      color:#d5e1ea; background:radial-gradient(circle at 40% 24%,#7892ac48,#263646bb 55%,#111722dd);
+      border:1px solid #d4e1e2a0; border-radius:50%; box-shadow:0 2px 6px #0909109e,inset 0 0 0 1px #101723; }
+    .panel-medal .medal-ring { fill:none; stroke:currentColor; stroke-width:.65; opacity:.8; }
+    .panel-medal .medal-mark { fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+    .panel-medal svg { width:34px; height:34px; }
+    .panel-medal b { position:absolute; bottom:0; right:0; padding:0 2px; background:#17212e; border-radius:3px;
+      font:700 7px/10px Georgia,serif; color:inherit; }
+    .panel-medal.unlocked { color:#fff0b0; border-color:#ffe395;
+      background:radial-gradient(circle at 42% 35%,color-mix(in srgb,var(--accent) 63%,#283342),#172639 77%);
+      box-shadow:0 0 11px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 0 8px #ffdc799e; }
+    .panel-medal.unlocked .medal-mark { filter:drop-shadow(0 0 2px #f8d775); }
     .panel-section { margin-top:7px; }
     .panel-section-title { font-size:15px; margin-bottom:5px !important; }
     .panel-inline { display:flex; align-items:stretch; gap:8px; padding:6px 9px 8px; }
@@ -451,7 +461,7 @@
         </div>
         <div class="panel-hero-info">
           <h1>{{player.who.name}}</h1>
-          <div class="panel-meta"><span>UID {{player.uid}} · Lv.{{player.who.level}}</span>{{if player.who.rank}}<span class="panel-badge">{{player.who.rank}}</span>{{/if}}</div>
+          <div class="panel-meta"><span>UID {{player.uid}} · Lv.{{player.who.level}}</span>{{if player.who.grade}}<span class="panel-badge">{{player.who.grade}}</span>{{/if}}</div>
           {{if player.hasStats}}
           <div class="panel-stats panel-glass">
             {{each player.core stat}}
@@ -467,7 +477,13 @@
           <p class="panel-snapshot-time">数据源：星原同步 · {{player.shortTime}}</p>
         </div>
         <div class="panel-circles">
-          {{each player.nodes node}}<span class="panel-orb {{node.active ? 'unlocked' : ''}}">{{node.index}}</span>{{/each}}
+          {{each player.nodes node}}<span class="panel-medal {{node.active ? 'unlocked' : ''}}">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="medal-ring" cx="16" cy="16" r="13"/>
+              <path class="medal-ring" d="M16 1.6 17 3l-1 1.4L15 3Zm0 26 1 1.4-1 1.4-1-1.4ZM1.6 16 3 15l1.4 1L3 17Zm26 0 1.4-1 1.4 1-1.4 1Z"/>
+              <path class="medal-mark" transform="translate(4 4)" d="{{node.path}}"/>
+            </svg><b>{{node.roman}}</b>
+          </span>{{/each}}
         </div>
       </div>
 
@@ -531,7 +547,7 @@
         {{each player.roster member}}
         <article class="panel-roster-char panel-glass" style="--accent:{{member.accent}}">
           <span class="panel-roster-fallback" aria-hidden="true">{{member.element}}</span>{{if member.portrait}}<img src="{{member.portrait}}" referrerpolicy="no-referrer" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">{{/if}}
-          {{if member.rank}}<span class="panel-badge panel-rank">{{member.rank}}</span>{{/if}}
+          {{if member.grade}}<span class="panel-badge panel-rank">{{member.grade}}</span>{{/if}}
           <div class="panel-roster-label"><small>{{member.element}} · Lv.{{member.level}}</small><h3>{{member.name}}</h3></div>
         </article>
         {{/each}}

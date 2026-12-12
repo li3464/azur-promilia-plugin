@@ -28,7 +28,7 @@ function Metrics($value) {
   if ($null -ne $value.attr_id -or $null -ne $value.key) { return PanelMeasure $value }
   $record = @{}
   foreach ($key in $value.PSObject.Properties.Name) {
-    if ($key -match '^(hp|attack|atk|defense|def|speed|crit_rate|crit_damage|energy_recharge|[0-9]{1,24})$') {
+    if ($key -match '^(hp|attack|atk|defense|def|speed|crit_rate|crit_damage|energy_recharge|stagger|[0-9]{1,24})$') {
       $record[$key] = PanelMeasure $value.$key
     }
   }
@@ -80,11 +80,14 @@ try {
   }
   $rows = @(foreach ($row in $data.characters) {
     $record = @{ id = Scalar $row.id; instance_id = Scalar $row.instance_id; level = Scalar $row.level; rank = Scalar $row.rank }
+    foreach ($key in @('hero_grade','grade','constellation')) {
+      if ($null -ne $row.$key) { $record[$key] = Scalar $row.$key }
+    }
     if ($row.system_skill_levels -is [array]) {
       $record.system_skill_levels = @(foreach ($entry in $row.system_skill_levels) { Scalar $entry })
     }
     if ($data.schema_version -eq 2) {
-      foreach ($key in @('hp','attack','defense','atk','def','speed','crit_rate','crit_damage','energy_recharge')) {
+      foreach ($key in @('hp','attack','defense','atk','def','speed','crit_rate','crit_damage','energy_recharge','stagger')) {
         foreach ($source in @($row, $row.attributes, $row.stats)) {
           if ($null -ne $source -and $null -ne $source.$key) {
             $record[$key] = PanelMeasure $source.$key
