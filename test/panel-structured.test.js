@@ -39,9 +39,7 @@ test('公测导出 revision 3 以实例关联灵子、饰品、奇波及同角�
   assert.equal(panel.equipment[1].sub[0].value, '2.25')
   assert.equal(panel.pet.configId, '500313')
   assert.equal(panel.pet.level, 25)
-  assert.deepEqual(panel.stats, [
-    { id: '991', value: '90071992547409990', scope: '0' }, { id: '991', value: '42', scope: '2' }
-  ])
+  assert.equal(panel.stats, undefined)
   assert.deepEqual(panel.skills.map(skill => skill.level), [7, 8])
   assert.doesNotMatch(JSON.stringify(profile), /PRIVATE|other-inventory/)
   assert.deepEqual(importProfile(profile), profile)
@@ -56,9 +54,9 @@ test('完整角色海报只展示真实观测，显示拆分、百分号、技�
   assert.ok(view.who.portrait)
   assert.equal(view.core.find(stat => stat.label === '生命值').split, '基础 4,500 · 加成 1,936')
   assert.equal(view.core.find(stat => stat.label === '暴击率').value, '18.4%')
-  assert.equal(view.core.find(stat => stat.label === '速度').value, '')
+  assert.ok(!view.core.some(stat => stat.label === '速度'))
   assert.equal(view.soul.title, '折纸寄情')
-  assert.equal(view.skills.filter(skill => skill.level !== '—').length, 3)
+  assert.equal(view.skills.length, 5)
   assert.equal(view.gear.length, 6)
   assert.equal(view.gear[4].title, '空槽位')
   assert.equal(view.gear[5].title, '星云伊欧')
@@ -83,7 +81,7 @@ test('兼容旧快照：保留明确零值和无法匹配的旧字段，未观�
   assert.equal(view.soul.caption, '已装备 · 详情待同步')
   assert.equal(view.soul.id, undefined)
   assert.ok(view.gear.every(item => item.muted))
-  assert.deepEqual(view.extras, [{ label: '旧版字段', value: '仍可读' }])
+  assert.equal(view.extras, undefined)
   const absent = structuredClone(rich)
   absent.characters[0].item = null
   const latest = fromExport(absent)
@@ -104,14 +102,25 @@ test('星图真实字段形状：index 关联正确角色，五槽配置与词�
   assert.deepEqual(ruby.equipment.map(item => item.configId), input.promilia.ornaments.slice(0, 5).map(row => String(row.id)))
   assert.equal(ruby.equipment[0].grade, 3)
   assert.deepEqual(ruby.equipment[0].sub[0], { id: '901', value: '812', codeType: '1', origin: 'affix' })
-  assert.deepEqual(ruby.equipment[0].sub[2], { id: '3', value: '0', codeType: '1', origin: 'info' })
-  assert.deepEqual(ruby.skills.map(skill => [skill.slot, skill.level]), [[1, 6], [2, 10], [3, 8], [4, 5], [5, 4]])
-  assert.deepEqual(ruby.stats.map(stat => [stat.scope, stat.module, stat.subModule, stat.value]), [
-    ['1', '2', '1', '218'], ['1', '2', '2', '0'], ['1', '3', '1', '80']
-  ])
-  assert.equal(rubyView.core[0].label, '战斗属性记录 1')
+  assert.deepEqual(ruby.equipment[0].sub.find(metric => metric.origin === 'info'), { id: '3', value: '0', codeType: '1', origin: 'info' })
+  assert.deepEqual(ruby.skills.map(skill => [skill.slot, skill.level]), [[1, 6], [2, 10], [3, 8], [4, 5], [5, 4], [6, 9]])
+  const stat = key => ruby.stats.find(metric => metric.key === key)
+  assert.deepEqual(stat('hp'), { key: 'hp', value: '7240', base: '6000', bonus: '1240' })
+  assert.deepEqual(stat('attack'), { key: 'attack', value: '1505', base: '1100', bonus: '405' })
+  assert.deepEqual(stat('defense'), { key: 'defense', value: '600', base: '500', bonus: '100' })
+  assert.deepEqual(stat('overlimit'), { key: 'overlimit', value: '220', base: '175', bonus: '45' })
+  for (const [key, value] of Object.entries({ crit_rate: '13', crit_damage: '150', damage_fire: '8.25',
+    energy_recharge: '6.25', healing_bonus: '0', stagger: '160', physical_penetration: '45' })) {
+    assert.equal(stat(key).value, value)
+  }
+  assert.ok(ruby.stats.every(metric => metric.key && !metric.id))
+  assert.equal(rubyView.core[0].value, '7,240')
+  assert.equal(rubyView.core[0].bonus, '+1,240')
+  assert.equal(rubyView.core.find(metric => metric.label === '火属性伤害增幅').value, '8.25%')
+  assert.equal(rubyView.gear[0].entries.find(metric => metric.label === '暴击率').value, '12.5%')
+  assert.equal(rubyView.skills.length, 5)
+  assert.ok(rubyView.sets.every(line => !line.includes('×1')))
   assert.equal(rubyView.hasStats, true)
-  assert.equal(rubyView.core[1].value, '0')
   assert.equal(rubyView.gear[5].title, '炎晶甲')
   assert.match(rubyView.gear[5].image, /^https:/)
   assert.deepEqual(rubyView.gear.slice(0, 5).map(item => item.label), ['武器', '上装', '下装', '耳环', '戒指'])
@@ -120,6 +129,14 @@ test('星图真实字段形状：index 关联正确角色，五槽配置与词�
   assert.deepEqual(importProfile(snapshot), snapshot)
   delete input.promilia.heroAttributes
   input.promilia.export_revision = 2
+  const oldView = makePanelView(snapshot, { ...ruby, stats: [{ id: '5', value: '60000000', scope: '1' }] }, lore, icons)
+  assert.equal(oldView.hasStats, false)
+  const noSets = makePanelView(snapshot, { ...ruby, equipment: ruby.equipment.slice(0, 2) }, lore, icons)
+  assert.deepEqual(noSets.sets, [])
+  const setGear = ruby.equipment[1]
+  const fourPieces = Array.from({ length: 4 }, (_, index) => ({ ...setGear, slot: index + 1 }))
+  const fourSet = makePanelView(snapshot, { ...ruby, equipment: fourPieces }, lore, icons)
+  assert.match(fourSet.sets[0], /×4.*2 件.*4 件/)
   const older = fromExport(input)
   assert.equal(older.characters[0].stats, undefined)
   assert.equal(older.characters[0].skills[1].level, 10)

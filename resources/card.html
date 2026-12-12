@@ -521,16 +521,6 @@
           </article>
         {{/each}}</div>
       </section>
-      {{if player.extra.length || player.extras.length}}
-      <section class="panel-section">
-        <h2 class="panel-section-title">其他已观测字段</h2>
-        <div class="panel-glass panel-stats">
-          {{each player.extra stat}}<div class="panel-kv"><span>{{stat.label}}</span><b>{{stat.value}} {{stat.split}}</b></div>{{/each}}
-          {{each player.extras entry}}<div class="panel-kv"><span>{{entry.label}}</span><b>{{entry.value}}</b></div>{{/each}}
-        </div>
-      </section>
-      {{/if}}
-
       {{else}}
       <section class="panel-roster-heading panel-glass">
         <h1>已同步 {{player.roster.length}} 名角色</h1>

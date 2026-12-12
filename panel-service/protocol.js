@@ -25,7 +25,68 @@ const shortText = (value, size) => typeof value === 'string' && value.trim().len
   value.length <= size && !/[\u0000-\u001f\u007f]/.test(value)
 const validLevel = value => Number.isInteger(value) && value >= 0 && value <= 999
 
-const statKeys = new Set(['hp', 'attack', 'defense', 'speed', 'crit_rate', 'crit_damage', 'energy_recharge'])
+// Player-panel subset of the public hero-loadout attribute table.
+export const combatBases = {
+  1: 'attack', 3: 'defense', 5: 'hp', 107: 'physical_penetration', 229: 'overlimit'
+}
+export const combatRatios = {
+  7: 'crit_rate', 8: 'crit_damage', 21: 'damage_bonus', 23: 'healing_bonus',
+  29: 'defense_penetration', 105: 'energy_recharge', 231: 'overlimit_crit',
+  51: 'damage_neutral', 52: 'damage_fire', 53: 'damage_wind', 54: 'damage_earth',
+  55: 'damage_wood', 56: 'damage_ice', 57: 'damage_water', 58: 'damage_thunder',
+  59: 'damage_light', 60: 'damage_dark'
+}
+const statKeys = new Set([...Object.values(combatBases), ...Object.values(combatRatios), 'stagger', 'speed'])
+
+const scaledBases = Object.keys(combatBases).map(Number)
+const tripletBases = scaledBases.filter(code => code !== 107)
+const combatIds = new Set([...scaledBases, ...Object.keys(combatRatios).map(Number), 230,
+  ...tripletBases.map(code => code + 1000), ...tripletBases.map(code => code + 2000)])
+const rounded = value => Number(value.toFixed(4))
+
+function addCombatMetrics (totals, wrapper) {
+  const attrs = wrapper?.attrs ?? wrapper
+  if (!attrs || typeof attrs !== 'object') return
+  const entries = Array.isArray(attrs) ? attrs
+    : attrs.attr_id != null ? [attrs] : Object.entries(attrs).map(([attr_id, attr_val]) => ({ attr_id, attr_val }))
+  for (const entry of entries) {
+    const code = Number(id(entry?.attr_id ?? entry?.id))
+    const value = numeric(entry?.attr_val ?? entry?.value ?? entry?.val)
+    if (value !== undefined && combatIds.has(code)) totals.set(code, (totals.get(code) ?? 0) + Number(value))
+  }
+}
+
+function summarizeCombat (totals) {
+  const result = []
+  for (const code of scaledBases) {
+    const key = combatBases[code]
+    const pctCode = code + 1000
+    const flatCode = code + 2000
+    const flat = totals.get(flatCode)
+    if (!totals.has(code)) {
+      if (flat !== undefined) result.push({ key, bonus: rounded(flat) })
+      continue
+    }
+    const base = totals.get(code) / 10000
+    const bonus = base * (totals.get(pctCode) ?? 0) / 10000 + (flat ?? 0)
+    result.push({ key, value: rounded(base + bonus), base: rounded(base),
+      bonus: totals.has(pctCode) || totals.has(flatCode) ? rounded(bonus) : undefined })
+  }
+  for (const [code, key] of Object.entries(combatRatios)) {
+    if (totals.has(Number(code))) result.push({ key, value: rounded(totals.get(Number(code)) / 100), unit: '%' })
+  }
+  if (totals.has(230)) result.push({ key: 'stagger', value: rounded(totals.get(230)) })
+  return result
+}
+
+export function combatAffix (code) {
+  const number = Number(code)
+  if (combatRatios[number]) return { key: combatRatios[number], divisor: 100, unit: '%' }
+  if (combatBases[number]) return { key: combatBases[number], divisor: 10000 }
+  if (tripletBases.includes(number - 1000)) return { key: combatBases[number - 1000], divisor: 100, unit: '%' }
+  if (tripletBases.includes(number - 2000)) return { key: combatBases[number - 2000], divisor: 1 }
+  if (number === 230) return { key: 'stagger', divisor: 1 }
+}
 const statAliases = { atk: 'attack', def: 'defense' }
 function numeric (value) {
   if (typeof value === 'number' && Number.isFinite(value)) return String(value)
@@ -201,7 +262,7 @@ function makeStructuredPanel (row, loadout, related, v2, equipped) {
       const metric = observedNumber(value)
       if (metric) stats.push({ key: statAliases[key] || key, ...metric })
     }
-    stats.push(...rawStats(row.attrs))
+    stats.push(...rawStats(row.attrs).filter(metric => statKeys.has(metric.key)))
     skills.push(...rawSkills(row.skills))
     if (Array.isArray(row.slots)) {
       for (const [index, entry] of row.slots.slice(0, 24).entries()) {
@@ -210,21 +271,22 @@ function makeStructuredPanel (row, loadout, related, v2, equipped) {
       }
     }
   }
+  const totals = new Map()
   for (const entry of related.heroes.get(id(row.instance_id)) || []) {
     if (entry.hero_conf_id != null && id(entry.hero_conf_id) !== id(row.id)) continue
-    // Separate server modules by their type. Never add together values from different contexts.
-    stats.push(...rawStats(entry.attrs, entry.type))
+    const combat = entry.type === 1 || entry.type === '1'
+    if (combat) addCombatMetrics(totals, entry.attrs)
     skills.push(...rawSkills(entry.skills, entry.type))
-    for (const module of Array.isArray(entry.modules) ? entry.modules.slice(0, 48) : []) {
-      const context = { module: module?.module_type }
-      stats.push(...rawStats(module?.attrs, entry.type, context))
+    for (const module of Array.isArray(entry.modules) ? entry.modules : []) {
+      if (combat) addCombatMetrics(totals, module?.attrs)
       skills.push(...rawSkills(module?.skills, entry.type))
-      for (const sub of Array.isArray(module?.sub_modules) ? module.sub_modules.slice(0, 48) : []) {
-        stats.push(...rawStats(sub?.attrs, entry.type, { ...context, subModule: sub?.sub_module_id }))
+      for (const sub of Array.isArray(module?.sub_modules) ? module.sub_modules : []) {
+        if (combat) addCombatMetrics(totals, sub?.attrs)
         skills.push(...rawSkills(sub?.skills, entry.type))
       }
     }
   }
+  stats.unshift(...summarizeCombat(totals))
   const { items, wornSouls, ornaments, pets } = related
   const unit = id(row.instance_id)
   const soulRef = loadout?.soulEssenceId

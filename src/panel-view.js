@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { combatAffix } from '../panel-service/protocol.js'
 
 const themes = {
   风: ['#78edc9', '#1d6662', '#154b4d', '#0e333c'],
@@ -23,12 +24,22 @@ const attributes = {
   hp: ['生命值', 'M12 20s-8-4.7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.3-8 10-8 10Z'],
   attack: ['攻击力', 'M4 20l6-6m-6 1 5 5M8 12 18 3l3 0v3L11 16Z'],
   defense: ['防御力', 'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z'],
-  speed: ['速度', 'm13 2-9 12h7l-1 8 10-12h-7Z'],
   crit_rate: ['暴击率', 'M12 3v5m0 8v5M3 12h5m8 0h5m-5-4 3-3M5 19l3-3m8 0 3 3M5 5l3 3'],
   crit_damage: ['暴击伤害', 'm12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z'],
-  energy_recharge: ['能量回复', 'M20 9A8 8 0 1 0 21 14m-6-5h5V4']
+  overlimit: ['超限强度'],
+  stagger: ['破韧值'],
+  damage_bonus: ['伤害增幅'],
+  energy_recharge: ['能量回复', 'M20 9A8 8 0 1 0 21 14m-6-5h5V4'],
+  healing_bonus: ['治疗加成'],
+  physical_penetration: ['物理防御穿透'],
+  defense_penetration: ['防御百分比穿透'],
+  overlimit_crit: ['超限会心率']
 }
 const neutralIcon = 'M12 3 21 12 12 21 3 12Z'
+const elementalKeys = { 无: 'neutral', 火: 'fire', 风: 'wind', 地: 'earth', 木: 'wood',
+  冰: 'ice', 水: 'water', 雷: 'thunder', 光: 'light', 暗: 'dark' }
+for (const [element, key] of Object.entries(elementalKeys)) attributes['damage_' + key] = [element + '属性伤害增幅']
+const defaultStats = ['hp', 'attack', 'defense', 'crit_rate', 'crit_damage', 'overlimit', 'damage_bonus', 'energy_recharge', 'healing_bonus']
 const legacyKeys = new Map([
   ...Object.entries(attributes).map(([key, [label]]) => [label, key]),
   ['攻击', 'attack'], ['防御', 'defense']
@@ -71,12 +82,12 @@ function displayNumber (raw, unit = '') {
 
 function statLine (row, index = 0) {
   const section = row.origin || 'hero'
-  const known = catalog.attributes?.[section]?.[row.id]
-  const label = attributes[row.key]?.[0] || known?.name ||
-    (section === 'affix' ? '附加词条 ' : section === 'info' ? '附加信息 ' : '战斗属性记录 ') + (index + 1)
+  const known = section === 'affix' ? combatAffix(row.id) : undefined
+  const label = attributes[row.key ?? known?.key]?.[0] ||
+    (section === 'affix' ? '附加词条 ' : section === 'info' ? '附加信息 ' : '属性 ') + (index + 1)
   const value = raw => {
     if (raw == null) return ''
-    if (known?.divisor) return displayNumber(Number(raw) / known.divisor, known.unit || row.unit)
+    if (known?.divisor) return displayNumber(Number((Number(raw) / known.divisor).toFixed(4)), known.unit || row.unit)
     return displayNumber(raw, row.unit || known?.unit)
   }
   const base = value(row.base)
@@ -88,22 +99,25 @@ function statLine (row, index = 0) {
   }
 }
 
-function observedStats (row) {
-  const legacy = row.fields.filter(field => legacyKeys.has(field.label)).map(field => ({
-    key: legacyKeys.get(field.label), value: field.value
+function observedStats (row, elements) {
+  const provided = new Map(row.fields.filter(field => legacyKeys.has(field.label)).map(field => {
+    const key = legacyKeys.get(field.label)
+    return [key, { key, value: field.value }]
   }))
-  const provided = row.stats || []
-  const core = Object.entries(attributes).map(([key, [label, icon]]) => {
-    const fromSnapshot = provided.find(metric => metric.key === key && metric.scope == null) || legacy.find(metric => metric.key === key)
-    return fromSnapshot ? statLine(fromSnapshot) : { label, icon, value: '', split: '' }
-  })
-  const extra = provided.filter(metric => !metric.key || metric.scope != null).map(statLine)
-  if (extra.length && core.every(line => !line.value && !line.split)) {
-    // Raw module IDs still convey observed data. Mixed modules are not summed or relabeled as totals.
-    const sample = extra.slice(0, 7)
-    return { core: sample, extra: extra.slice(7) }
+  for (const metric of row.stats || []) {
+    if (metric.scope == null && Object.hasOwn(attributes, metric.key)) provided.set(metric.key, metric)
   }
-  return { core, extra }
+  const keys = [...defaultStats]
+  if (provided.has('stagger')) keys.splice(6, 0, 'stagger')
+  const damageIndex = keys.indexOf('damage_bonus')
+  for (const element of elements) {
+    const key = 'damage_' + elementalKeys[element]
+    if (Number(provided.get(key)?.value) > 0) keys.splice(damageIndex + 1, 0, key)
+  }
+  return keys.map(key => {
+    const metric = provided.get(key)
+    return metric ? statLine(metric) : { label: attributes[key][0], icon: attributes[key][1] || neutralIcon, value: '', split: '' }
+  })
 }
 
 function itemView (item, type, slot, icons) {
@@ -182,7 +196,7 @@ export function makePanelView (profile, row, charactersByName, icons) {
     roster: profile.characters.map(character => identity(character, charactersByName.get(character.name)))
   }
   const who = identity(row, charactersByName.get(row.name))
-  const { core, extra } = observedStats(row)
+  const core = observedStats(row, charactersByName.get(row.name)?.elements || [])
   const hasStats = core.some(stat => stat.value || stat.split)
   const soul = Object.hasOwn(row, 'soulEssence') ? row.soulEssence : legacyItem(row.fields, '灵子')
   const pet = Object.hasOwn(row, 'pet') ? row.pet : legacyItem(row.fields, '奇波')
@@ -201,10 +215,10 @@ export function makePanelView (profile, row, charactersByName, icons) {
   gear.push(petView, ...slots.filter(item => !equipmentSlots.includes(item.label)))
   const counts = new Map()
   for (const item of slots) if (item.setName) counts.set(item.setName, (counts.get(item.setName) || 0) + 1)
-  const sets = [...counts].map(([name, count]) => {
+  const sets = [...counts].flatMap(([name, count]) => {
     const effects = catalog.sets?.[name]
     const active = [2,4].filter(size => count >= size && effects?.[size]).map(size => size + ' 件：' + effects[size])
-    return name + ' ×' + count + (active.length ? ' · ' + active.join(' / ') : '')
+    return active.length ? [name + ' ×' + count + ' · ' + active.join(' / ')] : []
   })
   const knownSkills = catalog.skills?.[row.id]?.slots || []
   const skills = skillTypes.map((label, index) => {
@@ -212,18 +226,13 @@ export function makePanelView (profile, row, charactersByName, icons) {
     const observed = row.skills?.find(skill => skill.slot === index + 1)
     return { label, level: observed?.level ?? '—', name: known?.name || '', image: known?.image }
   })
-  for (const skill of row.skills || []) {
-    if (!skill.slot || skill.slot > 5) skills.push({ label: '已观测', level: skill.level, name: skill.slot ? '技能位 ' + skill.slot : '' })
-  }
   const time = new Intl.DateTimeFormat('zh-CN', {
     timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   }).format(new Date(profile.observedAt)).replace(/\//g, '-')
   const rank = grade(row)
   return {
-    uid: profile.uid, who, theme: palette(who.element), shortTime: time, core, extra, hasStats,
+    uid: profile.uid, who, theme: palette(who.element), shortTime: time, core, hasStats,
     nodes: [...Array(6)].map((_, index) => ({ index: index + 1, active: rank != null && Number(rank) > index })),
-    soul: itemView(soul, 'soul', '', icons), gear, sets, skills,
-    extras: row.fields.filter(field => !legacyKeys.has(field.label) &&
-      !['临阶', '灵子', '装备', '灵子实例 ID', '奇波实例 ID', '饰品实例 ID'].includes(field.label))
+    soul: itemView(soul, 'soul', '', icons), gear, sets, skills
   }
 }

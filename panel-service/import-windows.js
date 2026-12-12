@@ -140,11 +140,11 @@ try {
         $hero = SelectFields $entry @('hero_guid','hero_conf_id','type')
         if ($null -ne $entry.attrs) { $hero.attrs = Metrics $entry.attrs }
         if ($null -ne $entry.skills) { $hero.skills = Skills $entry.skills }
-        $hero.modules = @(foreach ($module in @($entry.modules | Select-Object -First 48)) {
+        $hero.modules = @(foreach ($module in @($entry.modules)) {
           $record = SelectFields $module @('module_type')
           if ($null -ne $module.attrs) { $record.attrs = Metrics $module.attrs }
           if ($null -ne $module.skills) { $record.skills = Skills $module.skills }
-          $record.sub_modules = @(foreach ($sub in @($module.sub_modules | Select-Object -First 48)) {
+          $record.sub_modules = @(foreach ($sub in @($module.sub_modules)) {
             $subRecord = SelectFields $sub @('sub_module_id')
             if ($null -ne $sub.attrs) { $subRecord.attrs = Metrics $sub.attrs }
             if ($null -ne $sub.skills) { $subRecord.skills = Skills $sub.skills }
