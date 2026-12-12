@@ -80,8 +80,11 @@ try {
   }
   $rows = @(foreach ($row in $data.characters) {
     $record = @{ id = Scalar $row.id; instance_id = Scalar $row.instance_id; level = Scalar $row.level; rank = Scalar $row.rank }
-    foreach ($key in @('hero_grade','grade','constellation')) {
+    foreach ($key in @('hero_grade','grade','constellation','favorability_level','favorability_lv','favorability','favor_lv')) {
       if ($null -ne $row.$key) { $record[$key] = Scalar $row.$key }
+    }
+    if ($null -ne $row.native.favorability_lv) {
+      $record.native = SelectFields $row.native @('favorability_lv')
     }
     if ($row.system_skill_levels -is [array]) {
       $record.system_skill_levels = @(foreach ($entry in $row.system_skill_levels) { Scalar $entry })
@@ -136,7 +139,10 @@ try {
       if ($null -ne $entry.guid -and $entry.guid -in $ornamentRefs) { Item $entry }
     })
     petIndividuals = @(foreach ($entry in @($data.promilia.petIndividuals)) {
-      if ($null -ne $entry.guid -and $entry.guid -in $bindings.petInstanceId) { Item $entry }
+      if ($null -ne $entry.guid -and $entry.guid -in $bindings.petInstanceId) {
+        $pet = Item $entry
+        $pet + (SelectFields $entry @('favor_lv','favorability_level','favor'))
+      }
     })
     heroAttributes = @{ characters = @(foreach ($entry in @($data.promilia.heroAttributes.characters)) {
       if ($null -ne $entry.hero_guid -and $entry.hero_guid -in $rows.instance_id) {

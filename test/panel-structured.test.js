@@ -8,7 +8,7 @@ const read = async path => JSON.parse(await readFile(new URL(path, import.meta.u
 const rich = await read('./fixtures/yoyo-rich.json')
 const v1 = await read('./fixtures/yoyo-v1.json')
 const lore = new Map((await read('../data/characters.json')).map(character => [character.name, character]))
-const { icons } = await read('../data/wiki.json')
+const { icons, builds } = await read('../data/wiki.json')
 
 test('公测导出 revision 3 以实例关联灵子、饰品、奇波及同角色属性模块', () => {
   const input = structuredClone(v1)
@@ -224,4 +224,52 @@ test('破韧值原始缩放、面板精度及显式定弦与突破档位独立',
   const direct = fromExport(v2).characters[0]
   assert.equal(direct.stats.find(metric => metric.key === 'stagger').value, '560')
   assert.equal(direct.grade, 0)
+})
+
+test('好感与奇波亲密度保留零值、字段优先级和缺失状态，旧快照可直接读取', () => {
+  const input = structuredClone(stars)
+  const profile = fromExport(input)
+  const [ruby, xiaoyu] = profile.characters
+  assert.equal(Object.hasOwn(ruby, 'favorability'), false)
+  assert.equal(xiaoyu.favorability, 8)
+  assert.equal(ruby.pet.favor, 6)
+  assert.equal(Object.hasOwn(xiaoyu.pet, 'favor'), false)
+  const view = makePanelView(profile, ruby, lore, icons, builds)
+  assert.equal(view.who.favorText, '好感 未导出')
+  assert.equal(view.gear[5].tags.filter(tag => tag === '亲密 Lv.6').length, 1)
+  assert.ok(!view.gear[5].tags.includes(view.gear[5].badge))
+  assert.deepEqual(importProfile(profile), profile)
+  const v2 = structuredClone(rich)
+  const row = v2.characters[0]
+  Object.assign(row, { native: { favorability_lv: 9, secret: 'private' }, favor_lv: 4 })
+  assert.equal(fromExport(v2).characters[0].favorability, 9)
+  for (const [key, value] of [['favorability', 7], ['favorability_lv', 99], ['favorability_level', 0]]) {
+    row[key] = value
+    assert.equal(fromExport(v2).characters[0].favorability, value)
+  }
+  assert.doesNotMatch(JSON.stringify(fromExport(v2)), /private/)
+  for (const invalid of [-1, 100, 1.5, '8']) {
+    input.characters[0].favorability_level = invalid
+    input.promilia.petIndividuals[0].favor_lv = invalid
+    const current = fromExport(input).characters[0]
+    assert.equal(current.favorability, undefined)
+    assert.equal(current.pet.favor, undefined)
+  }
+})
+
+test('22 名角色档案均有元素、职业、星级与定位，技能区仅渲染一份档案', async () => {
+  const profile = fromExport(stars)
+  assert.equal(lore.size, 22)
+  for (const name of lore.keys()) {
+    const { who } = makePanelView(profile, { name, fields: [] }, lore, icons, builds)
+    assert.ok(who.role && who.elements && who.stars && who.subtitle?.trim(), name)
+  }
+  const [ruby, xiaoyu] = profile.characters.map(row => makePanelView(profile, row, lore, icons, builds).who)
+  assert.equal(ruby.subtitle, '火队主攻')
+  assert.equal(xiaoyu.subtitle, '风光超限 · 站场主攻')
+  assert.equal(xiaoyu.favorText, '好感 Lv.8')
+  const template = await readFile(new URL('../resources/card.html', import.meta.url), 'utf8')
+  for (const key of ['elements', 'role', 'stars', 'subtitle', 'favorText']) {
+    assert.equal(template.split('{{player.who.' + key + '}}').length - 1, 1)
+  }
 })

@@ -156,7 +156,9 @@ function cleanSkills (rows) {
 }
 
 const slotKinds = new Set(['weapon', 'equipment', 'ornament'])
-function cleanItem (row) {
+const validFavor = value => Number.isInteger(value) && value >= 0 && value <= 99
+
+function cleanItem (row, kind) {
   if (row === null) return null
   if (!row || typeof row !== 'object') return
   const result = {}
@@ -168,6 +170,7 @@ function cleanItem (row) {
     if (validLevel(row[key])) result[key] = row[key]
   }
   if (slotKinds.has(row.kind)) result.kind = row.kind
+  if (kind === 'pet' && validFavor(row.favor)) result.favor = row.favor
   const main = cleanStats(row.main, 8)
   const sub = cleanStats(row.sub, 12)
   if (main.length) result.main = main
@@ -179,12 +182,13 @@ function cleanPanel (row) {
   const result = {}
   if (validLevel(row.rank)) result.rank = row.rank
   if (validGrade(row.grade)) result.grade = row.grade
+  if (validFavor(row.favorability)) result.favorability = row.favorability
   const stats = cleanStats(row.stats)
   if (stats.length) result.stats = stats
   const skills = cleanSkills(row.skills)
   if (skills.length) result.skills = skills
   put(result, 'soulEssence', cleanItem(row.soulEssence))
-  put(result, 'pet', cleanItem(row.pet))
+  put(result, 'pet', cleanItem(row.pet, 'pet'))
   if (Array.isArray(row.equipment)) {
     const equipment = row.equipment.slice(0, 16).map(cleanItem).filter(item => item !== undefined)
     if (equipment.length) result.equipment = equipment
@@ -220,6 +224,7 @@ function extractItem (item = {}, instanceId, kind, slot) {
     instanceId: instanceId ?? item.index ?? item.guid ?? item.instance_id ?? item.item_guid,
     configId: item.item_id ?? item.config_id ?? item.itemid ?? (kind === 'ornament' ? item.id : undefined),
     level: item.level ?? item.lv, rank: item.rank, enhance: item.enhance_level,
+    favor: item.favor_lv ?? item.favorability_level ?? item.favor,
     quality: item.quality ?? item.rarity, setId: item.set_id, slot, kind, grade: item.grade, advance: item.advance,
     main: rawStats(item.main_attrs ?? item.main_attr ?? item.attrs ?? item.attributes ?? [], undefined),
     sub: [
@@ -231,7 +236,7 @@ function extractItem (item = {}, instanceId, kind, slot) {
         id: row?.key, key: row?.key, value: row?.val, codeType: row?.type, origin: 'info'
       })) : [])
     ]
-  })
+  }, kind)
 }
 
 function instanceKey (row) {
@@ -328,10 +333,12 @@ function makeStructuredPanel (row, loadout, related, v2, equipped) {
   }
   return cleanPanel({
     rank: row.rank, grade: row.hero_grade ?? row.grade ?? row.constellation, stats, skills, equipment,
+    favorability: row.favorability_level ?? row.favorability_lv ?? row.favorability ??
+      row.native?.favorability_lv ?? row.favor_lv,
     soulEssence: v2 && Object.hasOwn(row, 'item')
       ? row.item === null ? null : row.item && extractItem(row.item)
       : soul,
-    pet: joinedItem(loadout?.petInstanceId, pets)
+    pet: joinedItem(loadout?.petInstanceId, pets, 'pet')
   })
 }
 

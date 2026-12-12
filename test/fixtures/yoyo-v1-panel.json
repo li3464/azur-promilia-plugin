@@ -27,6 +27,7 @@
       "level": 67,
       "rank": 5,
       "hero_grade": 3,
+      "favorability_level": 8,
       "system_skill_levels": [
         6,
         10,
@@ -494,6 +495,7 @@
     "petIndividuals": [
       {
         "guid": "200",
+        "favor_lv": 6,
         "config_id": 500140,
         "lv": 52,
         "rank": 0

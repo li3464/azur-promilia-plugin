@@ -59,12 +59,15 @@ function catalogRecord (type, configId) {
   return catalog[type]?.[configId] || {}
 }
 
-function identity (row, lore) {
+function identity (row, lore, build) {
   const element = lore?.elements?.[0] || '无'
   return {
     name: row.name, level: row.level, element, accent: palette(element).accent,
     grade: row.grade == null ? '' : row.grade + '弦', portrait: lore?.portrait,
-    role: lore?.role, stars: lore?.rarity, elements: lore?.elements?.join(' / ')
+    role: lore?.role, stars: lore?.rarity, elements: lore?.elements?.join(' / '),
+    subtitle: lore?.guideCard?.subtitle || build?.subtitle,
+    hasFavor: row.favorability != null,
+    favorText: row.favorability == null ? '好感 未导出' : '好感 Lv.' + row.favorability
   }
 }
 
@@ -160,6 +163,7 @@ function itemView (item, type, slot, icons) {
     item.enhance != null && '+' + item.enhance,
     item.quality != null && ((type === 'gear' && catalog.qualities?.[item.quality]) || '品质 ' + item.quality),
     data.element,
+    type === 'pet' && item.favor != null && '亲密 Lv.' + item.favor,
     data.rarity
   ].filter(tag => tag && (type === 'soul' || tag !== badge))
   const entries = [
@@ -212,12 +216,12 @@ function oldItem (value, kind) {
   }
 }
 
-export function makePanelView (profile, row, charactersByName, icons) {
+export function makePanelView (profile, row, charactersByName, icons, builds = {}) {
   if (!row) return {
     uid: profile.uid, theme: palette('风'),
     roster: profile.characters.map(character => identity(character, charactersByName.get(character.name)))
   }
-  const who = identity(row, charactersByName.get(row.name))
+  const who = identity(row, charactersByName.get(row.name), builds[row.name])
   const core = observedStats(row, charactersByName.get(row.name)?.elements || [])
   const hasStats = core.some(stat => stat.value || stat.split)
   const soul = Object.hasOwn(row, 'soulEssence') ? row.soulEssence : legacyItem(row.fields, '灵子')

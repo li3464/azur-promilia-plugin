@@ -415,7 +415,7 @@ function panelReply (profile, queryName, refresh, unchanged, importSummary) {
   const summary = importSummary || (refresh
     ? unchanged ? m.unchanged : m.refreshed(profile.characters.map(character => character.name))
     : '')
-  const player = makePanelView(profile, row, charactersByName, icons)
+  const player = makePanelView(profile, row, charactersByName, icons, builds)
   const source = m.source
   const hint = row ? m.detailHint : m.detail
   const heading = row ? row.name + ' · 角色面板' : m.panelHeading
